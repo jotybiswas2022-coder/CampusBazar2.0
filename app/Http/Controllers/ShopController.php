@@ -41,8 +41,9 @@ class ShopController extends Controller
         $categories = Category::withCount('products')->orderBy('name')->get();
         $locations = \App\Support\BangladeshLocations::all();
         $selectedLocation = $request->input('location');
+        $totalProducts = Product::active()->count();
 
-        return view('frontend.shop.index', compact('products', 'categories', 'locations', 'selectedLocation'));
+        return view('frontend.shop.index', compact('products', 'categories', 'locations', 'selectedLocation', 'totalProducts'));
     }
 
     public function show(Product $product)
