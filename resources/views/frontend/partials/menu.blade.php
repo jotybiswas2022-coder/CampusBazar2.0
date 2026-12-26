@@ -54,9 +54,19 @@ use Illuminate\Support\Str;
                 </li>
                 @auth
                 <li class="nav-item">
-                    <a class="nav-link chatbox-navlink-top {{ request()->is('orders*') || request()->is('sales') ? 'active-navlink-chatbox' : '' }}" href="{{ route('orders.index') }}">
+                    <a class="nav-link chatbox-navlink-top {{ request()->is('orders*') ? 'active-navlink-chatbox' : '' }}" href="{{ route('orders.index') }}">
                         <i class="bi bi-receipt"></i>
                         <span>Orders</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link chatbox-navlink-top {{ request()->is('sales*') ? 'active-navlink-chatbox' : '' }}" href="{{ route('orders.sales') }}">
+                        <i class="bi bi-bag-check"></i>
+                        <span>Sales</span>
+                        @php $awaitingSales = auth()->user()->awaitingSalesCount(); @endphp
+                        @if($awaitingSales > 0)
+                            <span class="cb-cart-count cb-unread-count">{{ $awaitingSales }}</span>
+                        @endif
                     </a>
                 </li>
                 <li class="nav-item">
@@ -1607,11 +1617,20 @@ body.chatbox-message-active {
     .chatbox-auth-right .chatbox-signup-button { width: 100%; justify-content: center; }
 }
 @media (min-width: 992px) and (max-width: 1199.98px) {
-    .navbar .chatbox-navlink-top { padding: 8px 9px; font-size: 0.82rem; gap: 5px; }
-    .cb-nav-links { gap: 0.15rem; }
-    .chatbox-brand-text { font-size: 1.2rem; }
-    .chatbox-brand-icon-wrap { width: 38px; height: 38px; }
-    .chatbox-brand-link { gap: 9px; }
+    .navbar .chatbox-navlink-top { padding: 7px 6px; font-size: 0.78rem; gap: 4px; }
+    .cb-nav-links .chatbox-navlink-top i { font-size: 0.9rem; }
+    .cb-nav-links { gap: 0.05rem; }
+    .chatbox-auth-right { margin-left: 0.1rem; }
+    .chatbox-brand-text { font-size: 1.1rem; }
+    .chatbox-brand-icon-wrap { width: 36px; height: 36px; }
+    .chatbox-brand-link { gap: 8px; }
+}
+@media (min-width: 992px) and (max-width: 1040px) {
+    .navbar .chatbox-navlink-top { padding: 7px 4px; font-size: 0.74rem; gap: 3px; }
+    .cb-nav-links .chatbox-navlink-top i { font-size: 0.85rem; }
+    .chatbox-brand-text { font-size: 1rem; }
+    .chatbox-brand-icon-wrap { width: 32px; height: 32px; }
+    .chatbox-brand-link { gap: 7px; }
 }
 @media (max-width: 576px) {
     .chatbox-brand-text { font-size: 1.12rem; }

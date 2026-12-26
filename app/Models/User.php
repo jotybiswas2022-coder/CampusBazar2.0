@@ -70,6 +70,14 @@ class User extends Authenticatable
             ->latest('last_message_at');
     }
 
+    public function awaitingSalesCount(): int
+    {
+        return OrderItem::where('seller_id', $this->id)
+            ->whereNull('sold_at')
+            ->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled'))
+            ->count();
+    }
+
     public function unreadMessages(): int
     {
         return Message::whereHas('conversation', function ($q) {

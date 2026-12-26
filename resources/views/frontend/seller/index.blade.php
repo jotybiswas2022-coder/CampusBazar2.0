@@ -14,9 +14,18 @@
                 <h1 class="cb-page-title">My listings</h1>
                 <p class="cb-page-sub">Sell your old books, notes and extra gear.</p>
             </div>
-            <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-amber">
-                <i class="bi bi-plus-lg"></i> List a new item
-            </a>
+            <div class="d-flex gap-2 flex-wrap">
+                @php $awaitingSales = auth()->user()->awaitingSalesCount(); @endphp
+                <a href="{{ route('orders.sales') }}" class="cb-btn cb-btn-line">
+                    <i class="bi bi-bag-check"></i> My sales
+                    @if($awaitingSales > 0)
+                        <span class="cb-cart-count cb-unread-count">{{ $awaitingSales }}</span>
+                    @endif
+                </a>
+                <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-amber">
+                    <i class="bi bi-plus-lg"></i> List a new item
+                </a>
+            </div>
         </div>
 
         @include('frontend.partials.flash')
