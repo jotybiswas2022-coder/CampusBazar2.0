@@ -308,40 +308,6 @@
         </div>
     </section>
 
-    <!-- ================= DEAL BANNER ================= -->
-    <section class="cb-section">
-        <div class="container">
-            <div class="cb-deal">
-                <div class="cb-deal-glow"></div>
-                <div class="row align-items-center g-4 position-relative">
-                    <div class="col-lg-7">
-                        <span class="cb-deal-tag"><i class="bi bi-lightning-charge-fill"></i> Semester kickoff deal</span>
-                        <h2 class="cb-deal-title">Starter kit for a new semester</h2>
-                        <p class="cb-deal-text">
-                            Any 3 textbooks + notebook set + a calculator pouch.
-                            Save up to 30% and get free delivery to your campus.
-                        </p>
-                        <div class="cb-deal-actions">
-                            <a href="#" class="cb-btn cb-btn--amber">Grab the deal</a>
-                            <a href="#" class="cb-btn cb-btn--ghost">See what's inside</a>
-                        </div>
-                        <div class="cb-deal-timer">
-                            <span>Ends in</span>
-                            <strong id="cbTimer">02d : 14h : 36m</strong>
-                        </div>
-                    </div>
-                    <div class="col-lg-5">
-                        <div class="cb-deal-art">
-                            <div class="cb-deal-card"><i class="bi bi-book"></i><span>Textbooks</span></div>
-                            <div class="cb-deal-card"><i class="bi bi-journal-text"></i><span>Notebooks</span></div>
-                            <div class="cb-deal-card"><i class="bi bi-calculator"></i><span>Calculator</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ================= WHY US ================= -->
     <section class="cb-section cb-section--soft">
         <div class="container">
@@ -1420,99 +1386,6 @@
         .cb-products-more { margin-top: 1.5rem; }
     }
 
-    /* ---------- Deal ---------- */
-    .cb-deal {
-        position: relative;
-        overflow: hidden;
-        border-radius: 26px;
-        padding: 3rem;
-        background: linear-gradient(120deg, #0B1220 0%, #0F3D3A 58%, #0D5F5A 100%);
-        color: #fff;
-    }
-    .cb-deal-glow {
-        position: absolute;
-        width: 420px;
-        height: 420px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(45, 212, 191, 0.45), rgba(45, 212, 191, 0) 70%);
-        top: -160px;
-        right: -40px;
-    }
-    .cb-deal-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #1E293B;
-        background: var(--cb-amber);
-        border-radius: 999px;
-        padding: 0.35rem 0.85rem;
-    }
-    .cb-deal-title {
-        font-size: clamp(1.6rem, 3vw, 2.4rem);
-        font-weight: 800;
-        margin: 1rem 0 0.75rem;
-        color: #fff;
-    }
-    .cb-deal-text {
-        color: #C7D2FE;
-        font-size: 0.95rem;
-        line-height: 1.7;
-        max-width: 48ch;
-        margin-bottom: 1.5rem;
-    }
-    .cb-deal-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .cb-deal-timer {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin-top: 1.5rem;
-        font-size: 0.8rem;
-        color: #5EEAD4;
-    }
-    .cb-deal-timer strong {
-        color: #fff;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 0.95rem;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
-        padding: 0.35rem 0.7rem;
-    }
-    .cb-deal-art {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        align-items: center;
-    }
-    .cb-deal-card {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        width: 100%;
-        max-width: 270px;
-        padding: 0.9rem 1.1rem;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.09);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        backdrop-filter: blur(6px);
-        font-weight: 600;
-        font-size: 0.9rem;
-    }
-    .cb-deal-card:nth-child(2) { transform: translateX(18px); }
-    .cb-deal-card i {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        display: grid;
-        place-items: center;
-        background: rgba(251, 191, 36, 0.2);
-        color: var(--cb-amber);
-    }
-
     /* ---------- Why ---------- */
     .cb-why {
         height: 100%;
@@ -1666,10 +1539,6 @@
         .cb-float--delivery { right: 2%; bottom: 16%; }
         .cb-float--students { left: 2%; bottom: 2%; }
         .cb-section { padding: 3.25rem 0; }
-        .cb-deal { padding: 2rem 1.5rem; }
-        .cb-deal-card:nth-child(2) { transform: none; }
-        .cb-deal-art { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-        .cb-deal-card { max-width: 200px; }
     }
 
     @media (max-width: 767.98px) {
