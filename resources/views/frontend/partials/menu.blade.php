@@ -1359,19 +1359,22 @@ body.chatbox-message-active {
 .cb-topbar a { color: #FDE68A; text-decoration: none; font-weight: 600; }
 .cb-topbar a:hover { color: #fff; }
 
-/* floating rounded navbar shell */
+/* full-width glass navbar shell */
 .chatbox-top-navbar.cb-nav-shell {
     --chatbox-navbar-height: 72px;
     position: sticky;
-    top: 12px;
+    top: 0;
     z-index: 1050;
-    margin: 12px 16px 0;
+    margin: 0;
     min-height: 72px;
-    border-radius: 20px;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
     background:
         radial-gradient(700px 90px at 50% -30%, rgba(94, 234, 212, 0.3), transparent 70%),
         linear-gradient(135deg, rgba(13, 95, 90, 0.96) 0%, rgba(8, 58, 54, 0.97) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow:
         0 18px 40px rgba(7, 42, 39, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -1382,7 +1385,7 @@ body.chatbox-message-active {
 .chatbox-top-navbar.cb-nav-shell::before {
     content: '';
     position: absolute;
-    left: 24px; right: 24px; bottom: 0;
+    left: 0; right: 0; bottom: 0;
     height: 2px;
     border-radius: 2px;
     background: linear-gradient(90deg, transparent, #F59E0B 20%, #FDE68A 50%, #F59E0B 80%, transparent);
@@ -1555,9 +1558,9 @@ body.chatbox-message-active {
 /* responsive */
 @media (max-width: 991.98px) {
     .chatbox-top-navbar.cb-nav-shell {
-        top: 8px;
-        margin: 8px 10px 0;
-        border-radius: 16px;
+        top: 0;
+        margin: 0;
+        border-radius: 0;
         min-height: 64px;
     }
     .chatbox-top-navbar.cb-nav-shell .container-fluid {
@@ -1601,7 +1604,6 @@ body.chatbox-message-active {
     .chatbox-brand-icon { font-size: 1.15rem; }
     .cb-cart-btn { width: 36px; height: 36px; border-radius: 10px; }
     .chatbox-toggler { padding: 6px 8px; }
-    .chatbox-top-navbar.cb-nav-shell { margin: 8px 8px 0; }
 }
 @media (max-width: 767.98px) {
     .cb-topbar .container-fluid { padding: 0.4rem 0.75rem; }
