@@ -2,6 +2,16 @@
 use Illuminate\Support\Str;
 @endphp
 
+<!-- Top announcement bar -->
+<div class="cb-topbar">
+    <div class="container-fluid">
+        <div class="cb-topbar-inner">
+            <span class="cb-topbar-left"><i class="bi bi-truck"></i> Free campus delivery on orders over ৳ 1,000</span>
+            <span class="cb-topbar-right"><i class="bi bi-cash-coin"></i> Cash on Delivery available &nbsp;&middot;&nbsp; <a href="{{ route('contact.page') }}">Need help?</a></span>
+        </div>
+    </div>
+</div>
+
 <!-- Top Bar -->
 <nav class="navbar navbar-expand-lg chatbox-top-navbar py-2">
     <div class="container-fluid">
@@ -11,11 +21,19 @@ use Illuminate\Support\Str;
             </div>
             <span class="chatbox-brand-text d-flex flex-column lh-1">Campus Bazar<span class="chatbox-brand-sub">Student Marketplace</span></span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3 cb-nav-mobile-actions">
+            <a href="{{ route('cart.index') }}" class="cb-cart-btn" aria-label="Cart">
+                <i class="bi bi-bag"></i>
+                <span class="cb-cart-count">{{ \App\Http\Controllers\CartController::count() }}</span>
+            </a>
+            <button class="navbar-toggler chatbox-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 cb-nav-links">
                 <li class="nav-item">
                     <a class="nav-link chatbox-navlink-top {{ request()->is('/') ? 'active-navlink-chatbox' : '' }}" href="{{ url('/') }}">
                         <i class="bi bi-house"></i>
@@ -28,13 +46,13 @@ use Illuminate\Support\Str;
                         <span>Shop</span>
                     </a>
                 </li>
-                @auth
                 <li class="nav-item">
                     <a class="nav-link chatbox-navlink-top cb-nav-sell {{ request()->is('sell*') ? 'active-navlink-chatbox' : '' }}" href="{{ route('seller.products') }}">
-                        <i class="bi bi-tag"></i>
-                        <span>Sell</span>
+                        <i class="bi bi-tag-fill"></i>
+                        <span>Sell Item</span>
                     </a>
                 </li>
+                @auth
                 <li class="nav-item">
                     <a class="nav-link chatbox-navlink-top {{ request()->is('orders*') || request()->is('sales') ? 'active-navlink-chatbox' : '' }}" href="{{ route('orders.index') }}">
                         <i class="bi bi-receipt"></i>
@@ -66,7 +84,7 @@ use Illuminate\Support\Str;
                         <span>Contact</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-lg-none">
                     <a class="nav-link chatbox-navlink-top {{ request()->is('cart') || request()->is('checkout') ? 'active-navlink-chatbox' : '' }}" href="{{ route('cart.index') }}">
                         <i class="bi bi-bag"></i>
                         <span>Cart</span>
@@ -105,6 +123,7 @@ use Illuminate\Support\Str;
         </div>
     </div>
 </nav>
+
 
 <style>
     /* Connectly - Global Styles */
@@ -1319,55 +1338,83 @@ body.chatbox-message-active {
     text-align: center;
 }
 
-/* ===== HEADER REDESIGN: premium teal navbar ===== */
-/* ===== HEADER REDESIGN: premium teal navbar ===== */
-:root { --cb-navbar-h: 76px; }
-.chatbox-top-navbar { --chatbox-navbar-height: 76px; }
+/* ===== PREMIUM HEADER ===== */
+/* announcement bar */
+.cb-topbar {
+    background: linear-gradient(90deg, #0B1220 0%, #0F3D3A 50%, #0B1220 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #CBD5E1;
+    font-size: 0.76rem;
+    letter-spacing: 0.01em;
+}
+.cb-topbar .container-fluid { padding: 0.42rem 1.25rem; }
+.cb-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.cb-topbar i { color: #F59E0B; margin-right: 0.3rem; }
+.cb-topbar a { color: #FDE68A; text-decoration: none; font-weight: 600; }
+.cb-topbar a:hover { color: #fff; }
+@media (max-width: 767.98px) {
+    .cb-topbar .container-fluid { padding: 0.4rem 0.75rem; }
+    .cb-topbar-inner { justify-content: center; text-align: center; }
+    .cb-topbar-right { display: none; }
+}
 
+/* navbar shell */
 .chatbox-top-navbar {
+    --chatbox-navbar-height: 76px;
     background:
-        radial-gradient(1200px 60px at 50% -20%, rgba(255,255,255,0.18), transparent 60%),
-        linear-gradient(135deg, #0F766E 0%, #0B5E57 45%, #0D5F5A 100%);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 4px 24px rgba(15, 118, 110, 0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+        radial-gradient(900px 80px at 50% -40%, rgba(94, 234, 212, 0.28), transparent 70%),
+        linear-gradient(135deg, #0F766E 0%, #0B5A54 48%, #0D5F5A 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 28px rgba(7, 42, 39, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     min-height: 76px;
     position: sticky;
     top: 0;
     z-index: 1050;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: none;
 }
-/* amber accent line */
 .chatbox-top-navbar::before {
     content: '';
     position: absolute;
     left: 0; right: 0; bottom: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent 0%, #F59E0B 20%, #FBBF24 50%, #F59E0B 80%, transparent 100%);
-    opacity: 0.9;
+    background: linear-gradient(90deg, transparent 0%, #F59E0B 18%, #FDE68A 50%, #F59E0B 82%, transparent 100%);
+    opacity: 0.95;
 }
-.chatbox-top-navbar .container-fluid { padding-left: 1.25rem; padding-right: 1.25rem; }
+.chatbox-top-navbar .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
 
 /* brand */
-.chatbox-brand-link { gap: 12px; }
+.chatbox-brand-link { gap: 12px; text-decoration: none; }
 .chatbox-brand-icon-wrap {
-    width: 42px; height: 42px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.3);
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 13px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     position: relative;
+    flex-shrink: 0;
 }
 .chatbox-brand-icon-wrap::after {
     content: '';
     position: absolute;
     right: -3px; bottom: -3px;
-    width: 12px; height: 12px;
+    width: 13px; height: 13px;
     border-radius: 50%;
     background: #F59E0B;
     border: 2px solid #0F766E;
-    box-shadow: 0 0 8px rgba(245,158,11,0.6);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
 }
-.chatbox-brand-icon { font-size: 1.35rem; }
+.chatbox-brand-icon { color: #fff; font-size: 1.4rem; line-height: 1; }
 .chatbox-brand-text {
     background: none;
     -webkit-background-clip: unset;
@@ -1377,36 +1424,67 @@ body.chatbox-message-active {
     font-size: 1.4rem;
     font-weight: 800;
     letter-spacing: -0.6px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    position: relative;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
 }
 .chatbox-brand-sub {
     display: block;
-    font-size: 0.62rem;
-    font-weight: 500;
-    letter-spacing: 1.2px;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
-    margin-top: -2px;
+    color: #A7F3D0;
+    margin-top: 2px;
 }
 .chatbox-brand-link:hover { transform: translateY(-1px); }
 .chatbox-brand-link:hover .chatbox-brand-icon-wrap { transform: rotate(-6deg) scale(1.06); }
+.chatbox-brand-link:hover .chatbox-brand-icon-wrap::after { box-shadow: 0 0 14px rgba(245, 158, 11, 0.9); }
 
-/* toggler */
+/* mobile actions (cart + toggler) */
+.cb-nav-mobile-actions { display: flex; align-items: center; gap: 0.5rem; }
+.cb-cart-btn {
+    position: relative;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: background 0.2s ease;
+}
+.cb-cart-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.cb-cart-btn .cb-cart-count {
+    position: absolute;
+    top: -6px; right: -6px;
+    min-width: 19px; height: 19px; line-height: 19px;
+    padding: 0 5px;
+    font-size: 0.64rem;
+}
+@media (min-width: 992px) {
+    .cb-nav-mobile-actions { display: none !important; }
+}
+.chatbox-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 11px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.chatbox-toggler:hover { background: rgba(255, 255, 255, 0.18); }
+.chatbox-toggler:focus { box-shadow: none; }
 .chatbox-toggler .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.95)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
-.chatbox-toggler { border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 10px; }
-.chatbox-toggler:hover { background: rgba(255,255,255,0.12); }
 
 /* nav links */
 .navbar .chatbox-navlink-top {
-    color: rgba(255,255,255,0.88);
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 500;
     font-size: 0.875rem;
     padding: 9px 15px;
     border-radius: 10px;
-    transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
@@ -1415,7 +1493,7 @@ body.chatbox-message-active {
     position: absolute;
     inset: 0;
     border-radius: 10px;
-    background: rgba(255,255,255,0.14);
+    background: rgba(255, 255, 255, 0.14);
     opacity: 0;
     transition: opacity 0.25s ease;
     z-index: 0;
@@ -1426,74 +1504,101 @@ body.chatbox-message-active {
 .navbar .chatbox-navlink-top:hover::before { opacity: 1; }
 .navbar .chatbox-navlink-top:hover i { transform: translateY(-1px); }
 
-/* active link */
+/* active link = amber accent pill */
 .navbar .active-navlink-chatbox {
     color: #0F172A !important;
-    background: #fff !important;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
 }
 .navbar .active-navlink-chatbox::before { display: none; }
 .navbar .active-navlink-chatbox i,
 .navbar .active-navlink-chatbox span { color: #0F172A !important; }
+.navbar .active-navlink-chatbox:hover i { transform: none; }
 
-/* Sell accent */
-.cb-nav-sell:not(.active-navlink-chatbox) {
-    background: rgba(245,158,11,0.18);
-    border: 1px solid rgba(245,158,11,0.4);
-    color: #FDE68A;
+/* Sell Item accent button */
+.navbar .chatbox-navlink-top.cb-nav-sell {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    color: #0F172A !important;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(245, 158, 11, 0.35);
 }
-.cb-nav-sell:not(.active-navlink-chatbox):hover {
-    background: rgba(245,158,11,0.28);
-    color: #fff;
-}
-.cb-nav-sell i { color: #FBBF24; }
+.navbar .chatbox-navlink-top.cb-nav-sell i { color: #0F172A !important; }
+.navbar .chatbox-navlink-top.cb-nav-sell:hover { filter: brightness(1.06); color: #0F172A !important; }
+.navbar .chatbox-navlink-top.cb-nav-sell:hover::before { opacity: 0; }
+.navbar .chatbox-navlink-top.cb-nav-sell.active-navlink-chatbox { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(245, 158, 11, 0.45); }
 
-/* cart count */
-.cb-cart-count { background: #F59E0B; color: #0F172A; font-weight: 800; box-shadow: 0 2px 6px rgba(245,158,11,0.4); }
+/* badges */
+.cb-cart-count {
+    background: #F59E0B;
+    color: #0F172A;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+}
+.cb-unread-count { background: #EF4444 !important; color: #fff !important; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4); }
 
 /* auth */
-.chatbox-login-link { color: #fff !important; }
-.chatbox-login-link:hover { color: #FDE68A !important; background: rgba(255,255,255,0.12) !important; }
+.chatbox-login-link {
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+.chatbox-login-link:hover { color: #fff !important; background: rgba(255, 255, 255, 0.15) !important; }
 .chatbox-signup-button {
     background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
     color: #0F172A !important;
     font-weight: 700;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 6px 18px rgba(245,158,11,0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4) !important;
 }
 .chatbox-signup-button:hover {
     color: #0F172A !important;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(245,158,11,0.5) !important;
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.5) !important;
 }
 .chatbox-signup-button::before { background: linear-gradient(135deg, #D97706, #B45309); }
-.chatbox-logout-btn { color: rgba(255,255,255,0.9) !important; }
-.chatbox-logout-btn:hover { background: rgba(239,68,68,0.18) !important; color: #FCA5A5 !important; }
+.chatbox-signup-button i, .chatbox-signup-button span { color: #0F172A !important; }
+.chatbox-logout-btn { color: rgba(255, 255, 255, 0.92) !important; }
+.chatbox-logout-btn:hover { background: rgba(239, 68, 68, 0.2) !important; color: #FCA5A5 !important; }
 
-/* mobile */
+/* mobile panel */
 @media (max-width: 991.98px) {
     .chatbox-top-navbar .navbar-collapse {
-        background: linear-gradient(180deg, rgba(13,95,90,0.99), rgba(11,78,73,0.99));
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(11, 74, 68, 0.99), rgba(8, 52, 48, 0.99));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
         padding: 0.85rem;
         margin-top: 0.6rem;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.3);
-        backdrop-filter: blur(12px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
     }
-    .chatbox-top-navbar .navbar-nav { text-align: left; gap: 4px; }
-    .navbar .chatbox-navlink-top { color: rgba(255,255,255,0.92); width: 100%; padding: 11px 14px; }
-    .navbar .chatbox-navlink-top:hover { background: rgba(255,255,255,0.12); color: #fff; }
-    .navbar .active-navlink-chatbox { background: #fff !important; color: #0F172A !important; }
-    .cb-nav-sell:not(.active-navlink-chatbox) { background: rgba(245,158,11,0.22); border-color: rgba(245,158,11,0.45); }
-    .chatbox-auth-right { flex-direction: column; align-items: stretch; gap: 6px; margin-top: 0.5rem; }
+    .chatbox-top-navbar .navbar-nav { text-align: left; gap: 5px; }
+    .navbar .chatbox-navlink-top {
+        color: rgba(255, 255, 255, 0.92);
+        width: 100%;
+        padding: 11px 14px;
+        justify-content: flex-start;
+    }
+    .navbar .chatbox-navlink-top:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .navbar .cb-nav-sell { margin: 4px 0; justify-content: center; }
+    .navbar .active-navlink-chatbox { justify-content: flex-start; }
+    .chatbox-auth-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 0.6rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
     .chatbox-auth-right .nav-item { width: 100%; }
     .chatbox-auth-right .chatbox-navlink-top,
     .chatbox-auth-right .chatbox-signup-button { width: 100%; justify-content: center; }
 }
 @media (max-width: 576px) {
-    .chatbox-brand-text { font-size: 1.2rem; }
+    .chatbox-brand-text { font-size: 1.18rem; }
     .chatbox-brand-sub { display: none; }
     .chatbox-brand-icon-wrap { width: 38px; height: 38px; }
+    .chatbox-top-navbar .container-fluid { padding-left: 0.85rem; padding-right: 0.85rem; }
+    .chatbox-top-navbar { min-height: 66px; }
 }
 </style>
