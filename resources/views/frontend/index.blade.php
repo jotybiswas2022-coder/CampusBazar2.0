@@ -421,26 +421,6 @@
         </div>
     </section>
 
-    <!-- ================= NEWSLETTER ================= -->
-    <section class="cb-section">
-        <div class="container">
-            <div class="cb-news">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-7">
-                        <h2 class="cb-news-title">New stock, straight to your inbox</h2>
-                        <p class="cb-news-text">Get an alert when your course books arrive, plus student-only discount codes.</p>
-                    </div>
-                    <div class="col-lg-5">
-                        <form class="cb-news-form" onsubmit="return false;">
-                            <input type="email" placeholder="you@student.edu" aria-label="Email address">
-                            <button type="submit">Subscribe</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
 </div>
 
 <style>
@@ -1760,52 +1740,6 @@
         .cb-review-verified { font-size: 0.6rem; padding: 0.2rem 0.45rem; }
     }
 
-    /* ---------- Newsletter ---------- */
-    .cb-news {
-        border-radius: 24px;
-        border: 1px solid var(--cb-line);
-        background: linear-gradient(135deg, #F0FDFA, #F8FAFC 55%, #FEF9E7);
-        padding: 2.5rem;
-    }
-    .cb-news-title {
-        font-size: clamp(1.3rem, 2.4vw, 1.8rem);
-        font-weight: 800;
-        color: var(--cb-ink);
-        margin: 0 0 0.5rem;
-    }
-    .cb-news-text {
-        color: var(--cb-muted);
-        font-size: 0.92rem;
-        margin: 0;
-    }
-    .cb-news-form {
-        display: flex;
-        gap: 0.5rem;
-        background: #fff;
-        border: 1px solid var(--cb-line);
-        border-radius: 14px;
-        padding: 0.4rem;
-        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
-    }
-    .cb-news-form input {
-        flex: 1;
-        min-width: 0;
-        border: 0;
-        outline: none;
-        background: transparent;
-        padding: 0.6rem 0.8rem;
-        font-size: 0.9rem;
-    }
-    .cb-news-form button {
-        border: 0;
-        border-radius: 10px;
-        padding: 0.75rem 1.35rem;
-        background: linear-gradient(135deg, var(--cb-primary), var(--cb-primary-dark));
-        color: #fff;
-        font-weight: 700;
-        font-size: 0.88rem;
-    }
-
     /* ---------- Responsive ---------- */
     @media (max-width: 991.98px) {
         .cb-hero { padding: 2.75rem 0 3.25rem; }
@@ -1846,8 +1780,6 @@
         .cb-float--students { display: none; }
         .cb-float--rating { top: 0; left: 0; }
         .cb-float--delivery { bottom: 2%; right: 0; }
-        .cb-news { padding: 1.5rem; }
-        .cb-news-form { flex-direction: column; }
         .cb-section-head { margin-bottom: 1.5rem; }
     }
 </style>
