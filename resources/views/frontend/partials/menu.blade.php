@@ -1473,12 +1473,18 @@ body.chatbox-message-active {
     color: rgba(255, 255, 255, 0.88);
     font-weight: 500;
     font-size: 0.865rem;
-    padding: 9px 14px;
+    padding: 9px 12px;
     border-radius: 11px;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
+
+/* even spacing + tidy alignment */
+.cb-nav-links { align-items: center; gap: 0.3rem; }
+.cb-nav-links > .nav-item { display: flex; }
+.cb-nav-links .chatbox-navlink-top { justify-content: center; white-space: nowrap; }
+.chatbox-auth-right { margin-left: 0.35rem; }
 .navbar .chatbox-navlink-top::before {
     content: '';
     position: absolute;
@@ -1575,15 +1581,18 @@ body.chatbox-message-active {
         margin-top: 0.65rem;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
-    .chatbox-top-navbar .navbar-nav { text-align: left; gap: 4px; }
+    .chatbox-top-navbar .navbar-nav { text-align: left; gap: 5px; }
+    .cb-nav-links { align-items: stretch; gap: 5px; padding-top: 0; }
+    .cb-nav-links > .nav-item { width: 100%; }
     .navbar .chatbox-navlink-top {
         color: rgba(255, 255, 255, 0.92);
         width: 100%;
         padding: 11px 14px;
         justify-content: flex-start;
+        gap: 0.5rem;
     }
     .navbar .chatbox-navlink-top:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-    .navbar .chatbox-navlink-top.cb-nav-sell { margin: 4px 0; justify-content: center; }
+    .navbar .chatbox-navlink-top.cb-nav-sell { margin: 0; justify-content: center; }
     .navbar .active-navlink-chatbox { background: #fff !important; color: #0F766E !important; }
     .chatbox-auth-right {
         flex-direction: column;
@@ -1596,6 +1605,13 @@ body.chatbox-message-active {
     .chatbox-auth-right .nav-item { width: 100%; }
     .chatbox-auth-right .chatbox-navlink-top,
     .chatbox-auth-right .chatbox-signup-button { width: 100%; justify-content: center; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar .chatbox-navlink-top { padding: 8px 9px; font-size: 0.82rem; gap: 5px; }
+    .cb-nav-links { gap: 0.15rem; }
+    .chatbox-brand-text { font-size: 1.2rem; }
+    .chatbox-brand-icon-wrap { width: 38px; height: 38px; }
+    .chatbox-brand-link { gap: 9px; }
 }
 @media (max-width: 576px) {
     .chatbox-brand-text { font-size: 1.12rem; }
