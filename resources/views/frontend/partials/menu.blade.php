@@ -1312,10 +1312,78 @@ body.chatbox-message-active {
     padding: 0 6px;
     border-radius: 999px;
     background: #F59E0B;
-    color: #1E293B;
+    color: #0F172A;
     font-size: 0.7rem;
     font-weight: 800;
     line-height: 20px;
     text-align: center;
+}
+
+/* ===== HEADER REDESIGN: teal navbar ===== */
+.chatbox-top-navbar {
+    background: linear-gradient(135deg, #0F766E 0%, #0D5F5A 100%);
+    border-bottom: 1px solid #0D5F5A;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+}
+.chatbox-top-navbar .container-fluid { padding-left: 1rem; padding-right: 1rem; }
+
+.chatbox-brand-text {
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: #fff;
+    background-clip: unset;
+    color: #fff;
+}
+.chatbox-brand-text::after { background: #F59E0B; }
+.chatbox-brand-icon-wrap { background: rgba(255,255,255,0.18); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.chatbox-brand-link:hover .chatbox-brand-icon-wrap { background: rgba(255,255,255,0.28); }
+
+.chatbox-toggler .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar .chatbox-navlink-top { color: rgba(255,255,255,0.85); }
+.navbar .chatbox-navlink-top:hover { color: #fff; background: rgba(255,255,255,0.12); }
+.navbar .chatbox-navlink-top:hover::before { opacity: 0; }
+.navbar .active-navlink-chatbox {
+    color: #0F172A !important;
+    background: #F59E0B !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+.navbar .active-navlink-chatbox i,
+.navbar .active-navlink-chatbox span { color: #0F172A !important; }
+
+.chatbox-login-link { color: #fff !important; }
+.chatbox-login-link:hover { color: #F59E0B !important; background: rgba(255,255,255,0.12) !important; }
+.chatbox-signup-button {
+    background: #F59E0B !important;
+    color: #0F172A !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35) !important;
+}
+.chatbox-signup-button:hover { color: #0F172A !important; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45) !important; }
+.chatbox-signup-button::before { background: #D97706; }
+.chatbox-logout-btn { color: #fff !important; }
+.chatbox-logout-btn:hover { background: rgba(255,255,255,0.12) !important; color: #FCA5A5 !important; }
+
+/* mobile collapse panel */
+@media (max-width: 991.98px) {
+    .chatbox-top-navbar .navbar-collapse {
+        background: rgba(13, 95, 90, 0.98);
+        border-radius: 12px;
+        padding: 0.75rem;
+        margin-top: 0.5rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .chatbox-top-navbar .navbar-nav { text-align: left; }
+    .navbar .chatbox-navlink-top { color: rgba(255,255,255,0.9); width: 100%; }
+    .navbar .chatbox-navlink-top:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .chatbox-auth-right { flex-direction: column; align-items: stretch; }
+    .chatbox-auth-right .nav-item { width: 100%; }
+    .chatbox-auth-right .chatbox-navlink-top,
+    .chatbox-auth-right .chatbox-signup-button { width: 100%; justify-content: center; }
+}
+@media (max-width: 576px) {
+    .chatbox-brand-text { font-size: 1.15rem; }
+    .chatbox-brand-icon-wrap { width: 34px; height: 34px; }
 }
 </style>
