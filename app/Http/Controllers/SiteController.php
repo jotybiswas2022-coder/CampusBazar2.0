@@ -26,7 +26,9 @@ class SiteController extends Controller
 
     public function contact()
     {
-        return view('frontend.contact');
+        $account = \App\Models\User::where('is_admin', 1)->orderByDesc('id')->first();
+
+        return view('frontend.contact', compact('account'));
     }
 
     public function contactSubmit(Request $request)
@@ -38,6 +40,10 @@ class SiteController extends Controller
         ]);
 
         \App\Models\Contact::create($data);
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Your message was sent successfully!']);
+        }
 
         return redirect()->route('contact.page')->with('success', 'Your message was sent successfully!');
     }
