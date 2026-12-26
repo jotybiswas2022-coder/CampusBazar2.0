@@ -612,19 +612,6 @@
         color: #FBBF24;
         white-space: nowrap;
     }
-    .cb-mark::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0.02em;
-        height: 0.22em;
-        border-radius: 4px;
-        background: linear-gradient(90deg, rgba(245, 158, 11, 0.55), rgba(45, 212, 191, 0.35));
-        z-index: -1;
-        filter: blur(5px);
-    }
-
     .cb-hero-sub {
         font-size: clamp(0.95rem, 1.4vw, 1.05rem);
         line-height: 1.75;
