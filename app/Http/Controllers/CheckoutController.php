@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Conversation;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -81,6 +82,7 @@ class CheckoutController extends Controller
 
             foreach ($cart as $id => $qty) {
                 $product = $products->get($id);
+                $lineTotal = $product->price * $qty;
 
                 $order->items()->create([
                     'product_id' => $product->id,
@@ -88,8 +90,35 @@ class CheckoutController extends Controller
                     'title' => $product->title,
                     'price' => $product->price,
                     'qty' => $qty,
-                    'subtotal' => $product->price * $qty,
+                    'subtotal' => $lineTotal,
                 ]);
+
+                // Notify the seller in chat so they can deliver the item themselves.
+                if ($product->seller_id && $product->seller_id !== $order->buyer_id) {
+                    $conversation = Conversation::firstOrCreate([
+                        'buyer_id' => $order->buyer_id,
+                        'seller_id' => $product->seller_id,
+                        'product_id' => $product->id,
+                    ]);
+
+                    $noteLine = $order->note ? "\nNote: " . $order->note : '';
+                    $body = "New order {$order->code}\n"
+                        . "Item: {$product->title} ({$qty} x \u{09F3}{$product->price} = \u{09F3}{$lineTotal})\n"
+                        . "Buyer: {$order->receiver_name}\n"
+                        . "Phone: {$order->phone}\n"
+                        . "Campus: {$order->campus}\n"
+                        . "Address: {$order->address}"
+                        . $noteLine . "\n"
+                        . 'Please deliver the item, then confirm the sale in My sales.';
+
+                    $conversation->messages()->create([
+                        'sender_id' => $order->buyer_id,
+                        'body' => $body,
+                    ]);
+
+                    $conversation->last_message_at = now();
+                    $conversation->save();
+                }
 
                 // The item stays on sale until its seller confirms that it is sold.
                 // Stock and status change in OrderController::confirmSale().
