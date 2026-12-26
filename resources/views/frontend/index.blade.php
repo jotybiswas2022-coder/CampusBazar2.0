@@ -363,38 +363,60 @@
     </section>
 
     <!-- ================= REVIEWS ================= -->
-    <section class="cb-section">
+    <section class="cb-section cb-section--soft cb-reviews-section" id="reviews">
         <div class="container">
             <div class="cb-section-head">
                 <div>
                     <span class="cb-kicker">Student voices</span>
                     <h2 class="cb-h2">Reviews from the campus</h2>
-                </div>
-                <div class="cb-score">
-                    <strong>4.9</strong>
-                    <div>
-                        <span class="cb-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
-                        <small>From 2,400+ reviews</small>
-                    </div>
+                    <p class="cb-sub">Real words from students who shop here every semester.</p>
                 </div>
             </div>
 
-            <div class="row g-3 g-lg-4">
-                @foreach ($reviews as $r)
-                <div class="col-md-4">
-                    <div class="cb-review">
-                        <div class="cb-review-quote">&ldquo;</div>
-                        <p class="cb-review-text">{{ $r['text'] }}</p>
-                        <div class="cb-review-user">
-                            <span class="cb-review-avatar">{{ $r['initial'] }}</span>
-                            <div>
-                                <strong>{{ $r['name'] }}</strong>
-                                <small>{{ $r['dept'] }}</small>
-                            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-4">
+                    <div class="cb-rating-panel">
+                        <span class="cb-rating-glow"></span>
+                        <span class="cb-rating-label"><i class="bi bi-star-fill"></i> Average rating</span>
+                        <div class="cb-rating-big">4.9<span>/5</span></div>
+                        <div class="cb-rating-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="cb-rating-note">From 2,400+ verified student reviews</p>
+
+                        <div class="cb-rating-bars">
+                            <div class="cb-rating-row"><span>5 <i class="bi bi-star-fill"></i></span><div class="cb-rating-bar"><i style="width:92%"></i></div><b>92%</b></div>
+                            <div class="cb-rating-row"><span>4 <i class="bi bi-star-fill"></i></span><div class="cb-rating-bar"><i style="width:6%"></i></div><b>6%</b></div>
+                            <div class="cb-rating-row"><span>3 <i class="bi bi-star-fill"></i></span><div class="cb-rating-bar"><i style="width:2%"></i></div><b>2%</b></div>
+                        </div>
+
+                        <div class="cb-rating-badge">
+                            <i class="bi bi-patch-check-fill"></i> Verified student buyers
                         </div>
                     </div>
                 </div>
-                @endforeach
+
+                <div class="col-lg-8">
+                    <div class="cb-review-grid">
+                        @foreach ($reviews as $r)
+                        <div class="cb-review-card">
+                            <span class="cb-review-mark"><i class="bi bi-quote"></i></span>
+                            <div class="cb-review-stars">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="cb-review-text">{{ $r['text'] }}</p>
+                            <div class="cb-review-user">
+                                <span class="cb-review-avatar">{{ $r['initial'] }}</span>
+                                <div class="cb-review-who">
+                                    <strong>{{ $r['name'] }}</strong>
+                                    <small>{{ $r['dept'] }}</small>
+                                </div>
+                                <span class="cb-review-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1533,47 +1555,156 @@
     }
 
     /* ---------- Reviews ---------- */
-    .cb-score {
+    .cb-reviews-section { padding: 3.25rem 0; }
+
+    .cb-rating-panel {
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem 1.65rem;
+        border-radius: 22px;
+        background: linear-gradient(160deg, #F0FDFA 0%, #CCFBF1 60%, #FEF3C7 140%);
+        border: 1px solid #99F6E4;
+        box-shadow: 0 18px 40px rgba(15, 118, 110, 0.12);
+    }
+    .cb-rating-glow {
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.35), rgba(245, 158, 11, 0) 70%);
+        top: -110px;
+        right: -80px;
+        pointer-events: none;
+    }
+    .cb-rating-label {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0F766E;
+    }
+    .cb-rating-label i { color: #F59E0B; font-size: 0.72rem; }
+    .cb-rating-big {
+        position: relative;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 3.6rem;
+        font-weight: 800;
+        color: #0F172A;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        margin: 0.65rem 0 0.35rem;
+    }
+    .cb-rating-big span { font-size: 1.2rem; color: #0F766E; font-weight: 700; margin-left: 2px; }
+    .cb-rating-stars { position: relative; color: #F59E0B; font-size: 1rem; letter-spacing: 2px; }
+    .cb-rating-note {
+        position: relative;
+        font-size: 0.8rem;
+        color: #475569;
+        margin: 0.45rem 0 1.1rem;
+    }
+    .cb-rating-bars {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        margin-bottom: 1.15rem;
+    }
+    .cb-rating-row {
         display: flex;
         align-items: center;
-        gap: 0.7rem;
+        gap: 0.55rem;
+        font-size: 0.72rem;
+        color: #475569;
     }
-    .cb-score strong {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 2rem;
-        color: var(--cb-ink);
-        line-height: 1;
+    .cb-rating-row span { display: inline-flex; align-items: center; gap: 0.2rem; width: 28px; flex-shrink: 0; font-weight: 700; }
+    .cb-rating-row span i { color: #F59E0B; font-size: 0.58rem; }
+    .cb-rating-bar {
+        flex: 1;
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(15, 118, 110, 0.14);
+        overflow: hidden;
     }
-    .cb-stars { color: #F59E0B; font-size: 0.8rem; display: block; }
-    .cb-score small { color: var(--cb-muted); font-size: 0.74rem; }
-
-    .cb-review {
-        position: relative;
+    .cb-rating-bar i {
+        display: block;
         height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #F59E0B, #FBBF24);
+    }
+    .cb-rating-row b { width: 34px; text-align: right; font-weight: 700; color: #0F172A; }
+    .cb-rating-badge {
+        position: relative;
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        align-self: flex-start;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #0F172A;
+        background: #fff;
+        border: 1px solid rgba(15, 118, 110, 0.18);
+        border-radius: 999px;
+        padding: 0.45rem 0.85rem;
+        box-shadow: 0 6px 16px rgba(15, 118, 110, 0.1);
+    }
+    .cb-rating-badge i { color: #0F766E; }
+
+    .cb-review-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        height: 100%;
+    }
+    .cb-review-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
         background: #fff;
         border: 1px solid var(--cb-line);
-        border-radius: 18px;
-        padding: 1.75rem 1.5rem 1.5rem;
+        border-radius: 20px;
+        padding: 1.35rem 1.4rem 1.25rem;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .cb-review-quote {
-        font-family: Georgia, serif;
-        font-size: 3rem;
+    .cb-review-card:first-child { grid-column: span 2; }
+    .cb-review-card:hover {
+        transform: translateY(-4px);
+        border-color: #99F6E4;
+        box-shadow: 0 20px 42px rgba(15, 118, 110, 0.12);
+    }
+    .cb-review-mark {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.9rem;
+        font-size: 3.2rem;
         line-height: 1;
         color: #CCFBF1;
-        margin-bottom: 0.25rem;
+        pointer-events: none;
     }
+    .cb-review-stars { color: #F59E0B; font-size: 0.78rem; letter-spacing: 1px; margin-bottom: 0.65rem; }
     .cb-review-text {
+        position: relative;
         font-size: 0.9rem;
         line-height: 1.75;
-        color: var(--cb-text);
-        margin-bottom: 1.25rem;
+        color: #334155;
+        margin: 0 0 1.15rem;
     }
+    .cb-review-card:first-child .cb-review-text { font-size: 1rem; max-width: 60ch; }
     .cb-review-user {
+        margin-top: auto;
         display: flex;
         align-items: center;
         gap: 0.65rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--cb-line);
+        padding-top: 0.9rem;
+        border-top: 1px solid #F1F5F9;
     }
     .cb-review-avatar {
         width: 40px;
@@ -1581,18 +1712,53 @@
         border-radius: 50%;
         display: grid;
         place-items: center;
-        font-weight: 700;
+        font-weight: 800;
+        font-size: 0.9rem;
         color: #fff;
         background: linear-gradient(135deg, #14B8A6, #0D5F5A);
         flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
     }
-    .cb-review-user strong {
-        display: block;
-        font-size: 0.86rem;
-        color: var(--cb-ink);
-        line-height: 1.3;
+    .cb-review-card:nth-child(2) .cb-review-avatar { background: linear-gradient(135deg, #F59E0B, #B45309); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25); }
+    .cb-review-card:nth-child(3) .cb-review-avatar { background: linear-gradient(135deg, #22C55E, #15803D); box-shadow: 0 4px 10px rgba(34, 197, 94, 0.25); }
+    .cb-review-who { min-width: 0; }
+    .cb-review-who strong { display: block; font-size: 0.86rem; color: var(--cb-ink); line-height: 1.3; }
+    .cb-review-who small { font-size: 0.74rem; color: var(--cb-muted); }
+    .cb-review-verified {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: #B45309;
+        background: #FEF3C7;
+        border-radius: 999px;
+        padding: 0.25rem 0.55rem;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
-    .cb-review-user small { font-size: 0.75rem; color: var(--cb-muted); }
+
+    @media (max-width: 991.98px) {
+        .cb-reviews-section { padding: 2.5rem 0; }
+        .cb-rating-panel { height: auto; }
+        .cb-rating-big { font-size: 3rem; }
+    }
+    @media (max-width: 575.98px) {
+        .cb-reviews-section { padding: 2rem 0; }
+        .cb-rating-panel { padding: 1.35rem 1.2rem; border-radius: 18px; }
+        .cb-rating-big { font-size: 2.6rem; }
+        .cb-review-grid { grid-template-columns: 1fr; gap: 0.65rem; }
+        .cb-review-card:first-child { grid-column: auto; }
+        .cb-review-card { padding: 1rem 1rem 0.9rem; border-radius: 16px; }
+        .cb-review-card:first-child .cb-review-text { font-size: 0.9rem; }
+        .cb-review-text { font-size: 0.84rem; margin-bottom: 0.85rem; }
+        .cb-review-mark { font-size: 2.4rem; }
+        .cb-review-avatar { width: 34px; height: 34px; font-size: 0.8rem; }
+        .cb-review-who strong { font-size: 0.8rem; }
+        .cb-review-who small { font-size: 0.68rem; }
+        .cb-review-verified { font-size: 0.6rem; padding: 0.2rem 0.45rem; }
+    }
 
     /* ---------- Newsletter ---------- */
     .cb-news {
