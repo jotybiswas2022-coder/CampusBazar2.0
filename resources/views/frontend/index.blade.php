@@ -1780,7 +1780,46 @@
         .cb-float--students { display: none; }
         .cb-float--rating { top: 0; left: 0; }
         .cb-float--delivery { bottom: 2%; right: 0; }
-        .cb-section-head { margin-bottom: 1.5rem; }
+        .cb-section-head { margin-bottom: 1.25rem; }
+
+        /* mobile breathing room: more side padding, calmer type scale */
+        .cb-home .container { padding-left: 1.2rem; padding-right: 1.2rem; }
+        .cb-home .row.g-3 { --bs-gutter-x: 0.75rem; }
+        .cb-hero { padding: 1.85rem 0 2.25rem; }
+        .cb-eyebrow { font-size: 0.7rem; padding: 0.34rem 0.75rem 0.34rem 0.35rem; }
+        .cb-hero-title { font-size: 1.7rem; margin: 0.9rem 0 0.75rem; }
+        .cb-hero-sub { font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.15rem; }
+        .cb-search-box { padding: 0.55rem; }
+        .cb-search-box input { font-size: 0.85rem; padding: 0.45rem 0.35rem; }
+        .cb-search-box select { font-size: 0.78rem; }
+        .cb-search-box button { padding: 0.62rem 0.8rem; font-size: 0.8rem; }
+        .cb-search-tags { font-size: 0.7rem; gap: 0.35rem; margin-top: 0.65rem; }
+        .cb-search-tags a { padding: 0.2rem 0.6rem; }
+        .cb-hero-cta { margin-top: 1.05rem; gap: 0.45rem; }
+        .cb-hero-cta .cb-btn { padding: 0.6rem 0.7rem; font-size: 0.78rem; gap: 0.35rem; }
+        .cb-stats { margin-top: 1.35rem; padding-top: 1rem; gap: 0.6rem; }
+        .cb-stat strong { font-size: 1rem; }
+        .cb-stat span { font-size: 0.68rem; }
+        .cb-h2 { font-size: 1.35rem; line-height: 1.2; }
+        .cb-kicker { font-size: 0.68rem; margin-bottom: 0.4rem; }
+        .cb-sub { font-size: 0.84rem; }
+        .cb-section--cats, .cb-products-section, .cb-reviews-section { padding-top: 1.9rem; padding-bottom: 1.9rem; }
+        .cb-trust { padding: 0.9rem 0; }
+        .cb-trust-item { gap: 0.5rem; }
+        .cb-trust-item i { width: 32px; height: 32px; font-size: 0.88rem; border-radius: 9px; }
+        .cb-trust-item strong { font-size: 0.74rem; }
+        .cb-trust-item small { font-size: 0.65rem; }
+        .cb-why-section { padding: 1.9rem 0; }
+        .cb-why-panel { padding: 1.3rem 1rem; }
+        .cb-why-title { font-size: 1.4rem; }
+        .cb-why-sub { font-size: 0.84rem; }
+        .cb-rating-panel { padding: 1.2rem 1rem; }
+    }
+    @media (max-width: 400px) {
+        .cb-hero-title { font-size: 1.55rem; }
+        .cb-hero-cta .cb-btn { font-size: 0.74rem; padding: 0.55rem 0.5rem; }
+        .cb-product-body { padding: 0.6rem 0.6rem 0.7rem; }
+        .cb-product-title { font-size: 0.78rem; }
     }
 </style>
 
