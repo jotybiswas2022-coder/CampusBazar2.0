@@ -95,7 +95,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6">
+                <div class="col-lg-6 cb-hero-side">
                     <div class="cb-hero-visual">
                         <div class="cb-hero-ring"></div>
                         <div class="cb-hero-ring cb-hero-ring--2"></div>
@@ -1367,8 +1367,8 @@
     }
 
     @media (max-width: 767.98px) {
-        .cb-hero-visual { min-height: 400px; }
-        .cb-showcase { width: min(260px, 72%); }
+        .cb-hero-side { display: none; }
+        .cb-hero { padding-bottom: 2.75rem; }
     }
 
     @media (max-width: 575.98px) {
