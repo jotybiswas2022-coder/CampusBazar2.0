@@ -244,7 +244,7 @@
         padding: 0.3rem 0.75rem;
     }
     .cb-sell-kicker i { color: #F59E0B; font-size: 0.7rem; }
-    .cb-sell-h1 {
+    .cb-page .cb-sell-h1 {
         font-size: clamp(1.7rem, 3.4vw, 2.45rem);
         font-weight: 800;
         line-height: 1.1;
