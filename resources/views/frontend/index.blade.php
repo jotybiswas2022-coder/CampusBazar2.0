@@ -228,28 +228,35 @@
     </section>
 
     <!-- ================= PRODUCTS ================= -->
-    <section class="cb-section cb-section--soft" id="products">
+    <section class="cb-section cb-section--soft cb-products-section" id="products">
         <div class="container">
-            <div class="cb-section-head">
+            <div class="cb-section-head cb-products-head">
                 <div>
                     <span class="cb-kicker">Student favourites</span>
                     <h2 class="cb-h2">Best sellers this week</h2>
+                    <p class="cb-sub">Hand-picked study gear that students keep coming back for.</p>
                 </div>
-                <div class="cb-tabs">
-                    <button type="button" class="cb-tab is-active">All</button>
-                    <button type="button" class="cb-tab">Books</button>
-                    <button type="button" class="cb-tab">Stationery</button>
-                    <button type="button" class="cb-tab">Tech</button>
+                <div class="cb-tabs" aria-label="Shop by category">
+                    <a href="{{ route('shop.index') }}" class="cb-tab is-active">All</a>
+                    @foreach ($categories->sortByDesc('products_count')->take(4) as $tc)
+                        <a href="{{ route('shop.index', ['category' => $tc->slug]) }}" class="cb-tab">{{ $tc->name }}</a>
+                    @endforeach
                 </div>
             </div>
 
             <div class="row g-3 g-lg-4">
                 @forelse ($products as $i => $p)
-                @php $tile = $tiles[$i % count($tiles)]; @endphp
+                @php
+                    $tile = $tiles[$i % count($tiles)];
+                    $sellerInitial = strtoupper(mb_substr($p->seller->name ?? 'C', 0, 1));
+                @endphp
                 <div class="col-6 col-lg-3">
                     <article class="cb-product">
                         <a href="{{ route('shop.show', $p) }}" class="cb-product-media d-block" style="background: {{ $tile['bg'] }};">
                             <span class="cb-product-badge">{{ $p->condition === 'used' ? 'Used' : 'New' }}</span>
+                            @if($p->old_price && $p->old_price > $p->price)
+                                <span class="cb-product-off">-{{ round(100 - ($p->price / $p->old_price * 100)) }}%</span>
+                            @endif
                             @if($p->image_url)
                                 <img src="{{ $p->image_url }}" alt="{{ $p->title }}" class="cb-product-img">
                             @else
@@ -257,12 +264,16 @@
                             @endif
                         </a>
                         <div class="cb-product-body">
-                            <span class="cb-product-cat">{{ $p->category->name ?? 'General' }} &middot; {{ $p->location ?? 'Bangladesh' }}</span>
+                            <div class="cb-product-tags">
+                                <span class="cb-product-cat">{{ $p->category->name ?? 'General' }}</span>
+                                <span class="cb-product-loc"><i class="bi bi-geo-alt-fill"></i> {{ $p->location ?? 'Bangladesh' }}</span>
+                            </div>
                             <h3 class="cb-product-title">
-                                <a href="{{ route('shop.show', $p) }}" style="color: inherit; text-decoration: none;">{{ $p->title }}</a>
+                                <a href="{{ route('shop.show', $p) }}">{{ $p->title }}</a>
                             </h3>
-                            <div class="cb-product-rating">
-                                <i class="bi bi-person-fill"></i> {{ $p->seller->name ?? 'Campus Bazar' }}
+                            <div class="cb-product-seller">
+                                <span class="cb-product-avatar">{{ $sellerInitial }}</span>
+                                <span class="cb-product-seller-name">{{ $p->seller->name ?? 'Campus Bazar' }}</span>
                             </div>
                             <div class="cb-product-foot">
                                 <div class="cb-price">
@@ -271,7 +282,7 @@
                                 </div>
                                 <form action="{{ route('cart.add', $p) }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="cb-add" aria-label="Add to cart">
+                                    <button type="submit" class="cb-add" aria-label="Add {{ $p->title }} to cart">
                                         <i class="bi bi-bag-plus"></i>
                                     </button>
                                 </form>
@@ -291,7 +302,7 @@
                 @endforelse
             </div>
 
-            <div class="text-center mt-5">
+            <div class="cb-products-more">
                 <a href="{{ route('shop.index') }}" class="cb-btn cb-btn--outline">Browse all products <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
@@ -1159,43 +1170,58 @@
         .cb-cat-arrow { width: 26px; height: 26px; font-size: 0.74rem; }
     }
 
-    /* ---------- Tabs ---------- */
-    .cb-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .cb-tab {
-        border: 1px solid var(--cb-line);
+    .cb-products-section { padding: 3.25rem 0; }
+    .cb-products-head { align-items: flex-end; }
+    .cb-products-head .cb-sub { max-width: 46ch; }
+
+    /* ---------- Tabs (category chips) ---------- */
+    .cb-tabs {
+        display: flex;
+        gap: 0.3rem;
+        flex-wrap: wrap;
+        padding: 0.3rem;
         background: #fff;
+        border: 1px solid var(--cb-line);
+        border-radius: 999px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .cb-tab {
+        border: 0;
+        background: transparent;
         color: var(--cb-muted);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 600;
         border-radius: 999px;
-        padding: 0.42rem 1rem;
+        padding: 0.45rem 0.95rem;
+        text-decoration: none;
+        white-space: nowrap;
         transition: all 0.2s ease;
     }
-    .cb-tab:hover { color: var(--cb-primary); border-color: #99F6E4; }
+    .cb-tab:hover { color: var(--cb-primary); background: #F0FDFA; }
     .cb-tab.is-active {
-        background: var(--cb-primary);
-        border-color: var(--cb-primary);
+        background: linear-gradient(135deg, #0F766E, #0D5F5A);
         color: #fff;
-        box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+        box-shadow: 0 6px 14px rgba(15, 118, 110, 0.28);
     }
 
     /* ---------- Product card ---------- */
     .cb-product {
+        position: relative;
         background: #fff;
         border: 1px solid var(--cb-line);
-        border-radius: 18px;
+        border-radius: 20px;
         overflow: hidden;
         height: 100%;
         display: flex;
         flex-direction: column;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .cb-product:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+        transform: translateY(-6px);
+        border-color: #99F6E4;
+        box-shadow: 0 24px 48px rgba(15, 118, 110, 0.14);
     }
     .cb-showcase-cover img { width: 100%; height: 100%; object-fit: cover; }
-    .cb-product-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cb-product-media {
         position: relative;
         aspect-ratio: 4 / 3;
@@ -1203,76 +1229,133 @@
         place-items: center;
         overflow: hidden;
     }
+    .cb-product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cb-product:hover .cb-product-img { transform: scale(1.07); }
+    .cb-product-media::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 18, 32, 0) 55%, rgba(11, 18, 32, 0.3) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+    .cb-product:hover .cb-product-media::after { opacity: 1; }
     .cb-product-icon {
-        font-size: 3rem;
-        transition: transform 0.3s ease;
+        font-size: 3.2rem;
+        transition: transform 0.35s ease;
     }
-    .cb-product:hover .cb-product-icon { transform: scale(1.1) rotate(-5deg); }
-            .cb-product-badge {
+    .cb-product:hover .cb-product-icon { transform: scale(1.12) rotate(-6deg); }
+    .cb-product-badge {
         position: absolute;
-        top: 0.65rem;
-        left: 0.65rem;
-        background: #F59E0B;
+        top: 0.7rem;
+        left: 0.7rem;
+        z-index: 2;
+        background: linear-gradient(135deg, #F59E0B, #D97706);
         color: #0F172A;
-        font-size: 0.66rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        padding: 0.25rem 0.55rem;
-        border-radius: 6px;
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.6rem;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
     }
-    .cb-product-wish {
+    .cb-product-off {
         position: absolute;
-        top: 0.6rem;
-        right: 0.6rem;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        border: 0;
-        background: rgba(255, 255, 255, 0.9);
-        color: #64748B;
-        display: grid;
-        place-items: center;
-        font-size: 0.85rem;
-        transition: all 0.2s ease;
+        top: 0.7rem;
+        right: 0.7rem;
+        z-index: 2;
+        background: #0B1220;
+        color: #FDE68A;
+        font-size: 0.64rem;
+        font-weight: 800;
+        padding: 0.3rem 0.55rem;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(11, 18, 32, 0.25);
     }
-    .cb-product-wish:hover,
-    .cb-product-wish.is-on { color: #E11D48; }
 
     .cb-product-body {
-        padding: 0.9rem 1rem 1rem;
+        padding: 0.95rem 1rem 1.05rem;
         display: flex;
         flex-direction: column;
         flex: 1;
+        gap: 0.45rem;
+    }
+    .cb-product-tags {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
     }
     .cb-product-cat {
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
         text-transform: uppercase;
         color: var(--cb-primary);
-        margin-bottom: 0.25rem;
+        background: #F0FDFA;
+        border: 1px solid #CCFBF1;
+        padding: 0.18rem 0.5rem;
+        border-radius: 999px;
     }
+    .cb-product-loc {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        font-size: 0.68rem;
+        color: var(--cb-muted);
+    }
+    .cb-product-loc i { color: #F59E0B; font-size: 0.66rem; }
     .cb-product-title {
-        font-size: 0.92rem;
+        font-size: 0.93rem;
         font-weight: 700;
         color: var(--cb-ink);
-        line-height: 1.4;
-        margin: 0 0 0.4rem;
+        line-height: 1.35;
+        margin: 0;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+        min-height: 2.5em;
     }
-    .cb-product-rating {
-        font-size: 0.76rem;
-        color: var(--cb-ink);
-        font-weight: 600;
-        margin-bottom: 0.7rem;
+    .cb-product-title a { color: inherit; text-decoration: none; }
+    .cb-product-title a:hover { color: var(--cb-primary); }
+    .cb-product-seller {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.72rem;
+        color: var(--cb-muted);
+        min-width: 0;
     }
-    .cb-product-rating i { color: #F59E0B; font-size: 0.72rem; }
-    .cb-product-rating span { color: #94A3B8; font-weight: 400; }
+    .cb-product-avatar {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 0.62rem;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, #14B8A6, #0D5F5A);
+        flex-shrink: 0;
+    }
+    .cb-product-seller-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
     .cb-product-foot {
         margin-top: auto;
+        padding-top: 0.65rem;
+        border-top: 1px solid #F1F5F9;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1280,29 +1363,61 @@
     }
     .cb-price strong {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1rem;
+        font-size: 1.08rem;
         color: var(--cb-ink);
         display: block;
-        line-height: 1.2;
+        line-height: 1.15;
     }
-    .cb-price s { font-size: 0.75rem; color: #94A3B8; }
+    .cb-price s { font-size: 0.74rem; color: #94A3B8; }
     .cb-add {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        border: 1px solid var(--cb-line);
-        background: #fff;
-        color: var(--cb-ink);
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 0;
+        background: linear-gradient(135deg, #0F766E, #0D5F5A);
+        color: #fff;
         display: grid;
         place-items: center;
-        font-size: 0.95rem;
+        font-size: 1rem;
+        box-shadow: 0 6px 14px rgba(15, 118, 110, 0.28);
         transition: all 0.2s ease;
         flex-shrink: 0;
     }
     .cb-add:hover {
-        background: var(--cb-primary);
-        border-color: var(--cb-primary);
-        color: #fff;
+        transform: translateY(-2px) scale(1.04);
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        color: #0F172A;
+        box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+    }
+    .cb-products-more { margin-top: 2.25rem; text-align: center; }
+
+    @media (max-width: 991.98px) {
+        .cb-products-head { flex-direction: column; align-items: flex-start; }
+        .cb-tabs {
+            max-width: 100%;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .cb-tabs::-webkit-scrollbar { display: none; }
+    }
+    @media (max-width: 575.98px) {
+        .cb-products-section { padding: 2.25rem 0; }
+        .cb-product { border-radius: 16px; }
+        .cb-product-body { padding: 0.7rem 0.7rem 0.8rem; gap: 0.35rem; }
+        .cb-product-title { font-size: 0.82rem; min-height: 2.6em; }
+        .cb-product-cat { font-size: 0.56rem; padding: 0.14rem 0.4rem; }
+        .cb-product-loc { font-size: 0.62rem; }
+        .cb-product-seller { font-size: 0.66rem; }
+        .cb-product-avatar { width: 18px; height: 18px; font-size: 0.56rem; }
+        .cb-price strong { font-size: 0.95rem; }
+        .cb-price s { font-size: 0.68rem; }
+        .cb-add { width: 34px; height: 34px; font-size: 0.88rem; border-radius: 10px; }
+        .cb-product-badge, .cb-product-off { font-size: 0.56rem; padding: 0.22rem 0.45rem; top: 0.5rem; }
+        .cb-product-badge { left: 0.5rem; }
+        .cb-product-off { right: 0.5rem; }
+        .cb-products-more { margin-top: 1.5rem; }
     }
 
     /* ---------- Deal ---------- */
