@@ -44,7 +44,7 @@
                                     <tr>
                                         <td>
                                             <div class="d-flex align-items-center gap-3">
-                                                <div style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#EFF6FF;color:#1D4ED8;">
+                                                <div style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;">
                                                     <i class="bi {{ $item['product']->icon }}"></i>
                                                 </div>
                                                 <div>

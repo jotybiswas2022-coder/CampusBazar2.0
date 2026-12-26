@@ -30,9 +30,9 @@
     {{-- Decorative Bubbles --}}
     <div class="cr-bubble cr-bubble-1">
         <div class="cr-bubble-inner">
-            <span class="cr-b-dot" style="--clr:#2563EB;"></span>
-            <span class="cr-b-dot" style="--clr:#60A5FA;"></span>
-            <span class="cr-b-dot" style="--clr:#1E40AF;"></span>
+            <span class="cr-b-dot" style="--clr:#0F766E;"></span>
+            <span class="cr-b-dot" style="--clr:#2DD4BF;"></span>
+            <span class="cr-b-dot" style="--clr:#0D5F5A;"></span>
         </div>
     </div>
     <div class="cr-bubble cr-bubble-2">
@@ -43,7 +43,7 @@
         </div>
     </div>
     <div class="cr-bubble cr-bubble-3">
-        <i class="bi bi-lightning-fill" style="color:#2563EB;font-size:16px;"></i>
+        <i class="bi bi-lightning-fill" style="color:#0F766E;font-size:16px;"></i>
         <span>Fast & secure</span>
     </div>
 
@@ -90,9 +90,9 @@
                 {{-- Testimonial --}}
                 <div class="cr-testimonial">
                     <div class="cr-test-avatars">
-                        <div class="cr-test-av" style="background:#2563EB;">A</div>
-                        <div class="cr-test-av" style="background:#60A5FA;margin-left:-12px;">S</div>
-                        <div class="cr-test-av" style="background:#1E40AF;margin-left:-12px;">R</div>
+                        <div class="cr-test-av" style="background:#0F766E;">A</div>
+                        <div class="cr-test-av" style="background:#2DD4BF;margin-left:-12px;">S</div>
+                        <div class="cr-test-av" style="background:#0D5F5A;margin-left:-12px;">R</div>
                     </div>
                     <div class="cr-test-text">
                         <span>Join <strong>10,000+</strong> active users already connecting!</span>
@@ -237,7 +237,7 @@
 
                     {{-- Social --}}
                     <div class="cr-social">
-                        <button type="button" class="cr-soc cr-soc-g" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'Google signup coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#2563EB'})">
+                        <button type="button" class="cr-soc cr-soc-g" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'Google signup coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#0F766E'})">
                             <svg viewBox="0 0 24 24" width="18" height="18">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
                                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -246,7 +246,7 @@
                             </svg>
                             Google
                         </button>
-                        <button type="button" class="cr-soc cr-soc-gh" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'GitHub signup coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#2563EB'})">
+                        <button type="button" class="cr-soc cr-soc-gh" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'GitHub signup coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#0F766E'})">
                             <i class="bi bi-github"></i>
                             GitHub
                         </button>
@@ -387,7 +387,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (inp && ico) {
             inp.addEventListener('focus', () => {
                 w.classList.add('cr-iw-focus');
-                ico.style.color = '#2563EB';
+                ico.style.color = '#0F766E';
                 ico.style.transform = 'translateY(-50%) scale(1.15)';
             });
             inp.addEventListener('blur', () => {
@@ -415,7 +415,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     text: 'Please make sure your passwords match before submitting.',
                     background: '#1e293b',
                     color: '#f1f5f9',
-                    confirmButtonColor: '#2563EB',
+                    confirmButtonColor: '#0F766E',
                     confirmButtonText: 'Fix it',
                     iconColor: '#ef4444',
                 });
@@ -431,7 +431,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     text: 'Please use at least 8 characters for a stronger password.',
                     background: '#1e293b',
                     color: '#f1f5f9',
-                    confirmButtonColor: '#2563EB',
+                    confirmButtonColor: '#0F766E',
                     confirmButtonText: 'OK',
                     iconColor: '#f59e0b',
                 });
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     text: 'Please agree to the Terms of Service and Privacy Policy to continue.',
                     background: '#1e293b',
                     color: '#f1f5f9',
-                    confirmButtonColor: '#2563EB',
+                    confirmButtonColor: '#0F766E',
                     confirmButtonText: 'I agree',
                     iconColor: '#f59e0b',
                 });
@@ -484,7 +484,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 text: Array.isArray(errs) ? errs.join('\n') : errInput.value,
                 background: '#1e293b',
                 color: '#f1f5f9',
-                confirmButtonColor: '#2563EB',
+                confirmButtonColor: '#0F766E',
                 confirmButtonText: 'Try Again',
                 iconColor: '#ef4444',
             });
@@ -499,7 +499,7 @@ document.addEventListener('DOMContentLoaded', function() {
             text: sucInput.value,
             background: '#1e293b',
             color: '#f1f5f9',
-            confirmButtonColor: '#2563EB',
+            confirmButtonColor: '#0F766E',
             timer: 3000,
             timerProgressBar: true,
             iconColor: '#22c55e',
@@ -534,9 +534,9 @@ document.addEventListener('DOMContentLoaded', function() {
 * { margin:0; padding:0; box-sizing:border-box; }
 
 .cr-page {
-    --clr-primary: #2563EB;
-    --clr-light: #60A5FA;
-    --clr-dark: #1E40AF;
+    --clr-primary: #0F766E;
+    --clr-light: #2DD4BF;
+    --clr-dark: #0D5F5A;
     --clr-bg: #0b1121;
     --clr-card: rgba(255,255,255,0.04);
     --clr-border: rgba(255,255,255,0.06);
@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function() {
     --clr-muted: #94a3b8;
     --clr-input-bg: rgba(255,255,255,0.05);
     --clr-input-bd: rgba(255,255,255,0.08);
-    --clr-focus: rgba(37,99,235,0.25);
+    --clr-focus: rgba(15,118,110,0.25);
     --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
     font-family: var(--font);
@@ -565,7 +565,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 .cr-orb-1 {
     width: 550px; height: 550px;
-    background: radial-gradient(circle, rgba(37,99,235,0.12), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.12), transparent 70%);
     top: -180px; left: -120px;
     animation: cr-o1 14s ease-in-out infinite;
 }
@@ -583,7 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 .cr-orb-4 {
     width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(37,99,235,0.06), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.06), transparent 70%);
     bottom: 15%; left: 20%;
     animation: cr-o1 22s ease-in-out infinite reverse;
 }
@@ -595,8 +595,8 @@ document.addEventListener('DOMContentLoaded', function() {
 .cr-grid {
     position: fixed; inset: 0;
     background-image:
-        linear-gradient(rgba(37,99,235,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,0.025) 1px, transparent 1px);
+        linear-gradient(rgba(15,118,110,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,118,110,0.025) 1px, transparent 1px);
     background-size: 50px 50px;
     pointer-events: none; z-index: 1;
     mask-image: radial-gradient(ellipse at 50% 50%, black 25%, transparent 70%);
@@ -659,8 +659,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 .cr-badge {
     display:inline-flex; align-items:center; gap:6px;
-    padding:5px 12px; background:rgba(37,99,235,0.1);
-    border:1px solid rgba(37,99,235,0.15); border-radius:999px;
+    padding:5px 12px; background:rgba(15,118,110,0.1);
+    border:1px solid rgba(15,118,110,0.15); border-radius:999px;
     font-size:0.78rem; font-weight:600; color:var(--clr-light);
     margin-bottom:20px; letter-spacing:0.3px;
 }
@@ -679,7 +679,7 @@ document.addEventListener('DOMContentLoaded', function() {
     width:44px; height:44px; display:flex; align-items:center; justify-content:center;
     background:linear-gradient(135deg,var(--clr-primary),var(--clr-dark));
     border-radius:12px; font-size:1.35rem; color:#fff;
-    box-shadow:0 6px 20px rgba(37,99,235,0.3);
+    box-shadow:0 6px 20px rgba(15,118,110,0.3);
 }
 .cr-logo-text {
     font-size:1.8rem; font-weight:800;
@@ -706,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 .cr-benefit-icon {
     width:38px; height:38px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,rgba(37,99,235,0.15),rgba(37,99,235,0.05));
+    background:linear-gradient(135deg,rgba(15,118,110,0.15),rgba(15,118,110,0.05));
     border-radius:10px; font-size:1.15rem; color:var(--clr-light); flex-shrink:0;
 }
 .cr-benefit-info { display:flex; flex-direction:column; gap:2px; }
@@ -748,12 +748,12 @@ document.addEventListener('DOMContentLoaded', function() {
     top:var(--my); left:var(--mx);
     transform:translate(-50%,-50%);
     width:350px; height:350px;
-    background:radial-gradient(circle,rgba(37,99,235,0.06),transparent 70%);
+    background:radial-gradient(circle,rgba(15,118,110,0.06),transparent 70%);
     border-radius:50%; pointer-events:none; z-index:0;
     transition:all 0.3s ease;
 }
 .cr-card:hover {
-    border-color:rgba(37,99,235,0.12);
+    border-color:rgba(15,118,110,0.12);
     box-shadow:0 20px 60px rgba(0,0,0,0.3);
     transform:translateY(-2px);
 }
@@ -762,8 +762,8 @@ document.addEventListener('DOMContentLoaded', function() {
 .cr-card-hd { text-align:center; margin-bottom:28px; position:relative; z-index:1; }
 .cr-card-ico {
     width:52px; height:52px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,rgba(37,99,235,0.15),rgba(37,99,235,0.05));
-    border:1px solid rgba(37,99,235,0.15); border-radius:16px;
+    background:linear-gradient(135deg,rgba(15,118,110,0.15),rgba(15,118,110,0.05));
+    border:1px solid rgba(15,118,110,0.15); border-radius:16px;
     margin:0 auto 14px; font-size:1.4rem; color:var(--clr-light);
     animation:cr-ico-pulse 3s ease-in-out infinite;
 }
@@ -796,11 +796,11 @@ document.addEventListener('DOMContentLoaded', function() {
     position:relative; z-index:1;
 }
 .cr-input::placeholder { color:#475569; }
-.cr-input:focus { border-color:var(--clr-primary); background:rgba(37,99,235,0.05); box-shadow:0 0 0 4px var(--clr-focus); }
+.cr-input:focus { border-color:var(--clr-primary); background:rgba(15,118,110,0.05); box-shadow:0 0 0 4px var(--clr-focus); }
 .cr-err { border-color:#ef4444 !important; }
 .cr-glow {
     position:absolute; inset:0; border-radius:12px;
-    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,0.08),transparent 60%);
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(15,118,110,0.08),transparent 60%);
     pointer-events:none; opacity:0; transition:opacity 0.3s ease; z-index:0;
 }
 .cr-iw-focus .cr-glow { opacity:1; }
@@ -875,9 +875,9 @@ document.addEventListener('DOMContentLoaded', function() {
     display:flex; align-items:center; justify-content:center; gap:8px;
     position:relative; overflow:hidden;
     transition:all 0.4s cubic-bezier(.16,1,.3,1);
-    box-shadow:0 4px 16px rgba(37,99,235,0.3);
+    box-shadow:0 4px 16px rgba(15,118,110,0.3);
 }
-.cr-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(37,99,235,0.4); }
+.cr-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(15,118,110,0.4); }
 .cr-btn:active { transform:translateY(0); }
 .cr-btn:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
 .cr-btn-shine {

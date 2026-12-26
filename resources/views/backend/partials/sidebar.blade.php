@@ -108,7 +108,7 @@ use Illuminate\Support\Str;
 <style>
 /* ─── Top Navbar (Dark Theme) ─── */
 .top-navbar {
-    background: linear-gradient(135deg, #0f172a 0%, #131e3a 100%);
+    background: linear-gradient(135deg, #0F172A 0%, #0F3D3A 100%);
     border-bottom: 1px solid rgba(255,255,255,0.06);
     padding: 10px 24px;
     position: sticky;
@@ -134,7 +134,7 @@ use Illuminate\Support\Str;
 }
 .top-nav-brand i {
     font-size: 1.3rem;
-    color: #60A5FA;
+    color: #2DD4BF;
 }
 .nav-toggler {
     display: none;
@@ -165,12 +165,12 @@ use Illuminate\Support\Str;
     transition: all 0.2s ease;
 }
 .nav-link-custom:hover {
-    color: #60A5FA;
-    background: rgba(37,99,235,0.08);
+    color: #2DD4BF;
+    background: rgba(15,118,110,0.08);
 }
 .nav-link-custom.active {
-    color: #60A5FA;
-    background: rgba(37,99,235,0.12);
+    color: #2DD4BF;
+    background: rgba(15,118,110,0.12);
 }
 .nav-link-btn {
     display: inline-flex;
@@ -192,21 +192,21 @@ use Illuminate\Support\Str;
     color: #ef4444;
 }
 .signup-link {
-    background: linear-gradient(135deg, #2563EB, #1E40AF);
+    background: linear-gradient(135deg, #0F766E, #0D5F5A);
     color: #fff !important;
     padding: 7px 18px;
 }
 .signup-link:hover {
-    background: linear-gradient(135deg, #1E40AF, #1e3a8a);
+    background: linear-gradient(135deg, #0D5F5A, #0D5F5A);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    box-shadow: 0 4px 12px rgba(15,118,110,0.3);
 }
 
 /* ─── Sidebar (Dark Theme) ─── */
 .sidebar {
     width: 250px;
     min-width: 250px;
-    background: linear-gradient(180deg, #0a0f1e 0%, #0f172a 100%);
+    background: linear-gradient(180deg, #0a0f1e 0%, #0F172A 100%);
     border-right: 1px solid rgba(255,255,255,0.05);
     display: flex;
     flex-direction: column;
@@ -255,14 +255,14 @@ use Illuminate\Support\Str;
     flex-shrink: 0;
 }
 .sidebar-menu a:hover {
-    background: rgba(37,99,235,0.1);
-    color: #60A5FA;
+    background: rgba(15,118,110,0.1);
+    color: #2DD4BF;
 }
 .sidebar-menu a.active {
-    background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(37,99,235,0.05));
-    color: #60A5FA;
-    border: 1px solid rgba(37,99,235,0.12);
-    box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+    background: linear-gradient(135deg, rgba(15,118,110,0.15), rgba(15,118,110,0.05));
+    color: #2DD4BF;
+    border: 1px solid rgba(15,118,110,0.12);
+    box-shadow: 0 2px 8px rgba(15,118,110,0.08);
 }
 .sidebar-footer {
     padding: 14px 20px;
@@ -293,7 +293,7 @@ use Illuminate\Support\Str;
         top: 100%;
         left: 0;
         right: 0;
-        background: #0f172a;
+        background: #0F172A;
         border-bottom: 1px solid rgba(255,255,255,0.06);
         z-index: 99;
     }

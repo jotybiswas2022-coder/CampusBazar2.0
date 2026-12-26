@@ -17,8 +17,8 @@
         <div class="row g-4">
             <div class="col-lg-5">
                 <div class="cb-panel d-flex align-items-center justify-content-center"
-                     style="background: linear-gradient(140deg, #EFF6FF, #DBEAFE); min-height: 340px; border-radius: 20px;">
-                    <i class="bi {{ $product->icon }}" style="font-size: 7rem; color: #1D4ED8;"></i>
+                     style="background: linear-gradient(140deg, #F0FDFA, #CCFBF1); min-height: 340px; border-radius: 20px;">
+                    <i class="bi {{ $product->icon }}" style="font-size: 7rem; color: #0F766E;"></i>
                 </div>
             </div>
 

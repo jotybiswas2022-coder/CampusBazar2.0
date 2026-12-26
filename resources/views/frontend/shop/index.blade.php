@@ -20,7 +20,7 @@
                     @endif
                 </p>
             </div>
-            <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-dark">
+            <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-amber">
                 <i class="bi bi-plus-lg"></i> Sell an item
             </a>
         </div>

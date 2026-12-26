@@ -5,12 +5,12 @@
         --cb-text: #1E293B;
         --cb-muted: #64748B;
         --cb-line: #E2E8F0;
-        --cb-primary: #2563EB;
-        --cb-primary-dark: #1E40AF;
+        --cb-primary: #0F766E;
+        --cb-primary-dark: #0D5F5A;
         --cb-green: #16A34A;
         font-family: 'Inter', sans-serif;
         color: var(--cb-text);
-        background: #F7FAFF;
+        background: #F8FAFC;
         padding: 2.25rem 0 4rem;
         min-height: 60vh;
     }
@@ -93,23 +93,23 @@
     }
     .cb-btn-dark:hover { color: #fff; background: #1E293B; }
     .cb-btn-soft {
-        background: #EFF6FF;
+        background: #F0FDFA;
         color: var(--cb-primary-dark);
     }
-    .cb-btn-soft:hover { background: #DBEAFE; }
+    .cb-btn-soft:hover { background: #CCFBF1; }
     .cb-btn-line {
         background: #fff;
         color: var(--cb-ink);
         border: 1px solid var(--cb-line);
     }
-    .cb-btn-line:hover { border-color: #BFDBFE; color: var(--cb-primary); }
+    .cb-btn-line:hover { border-color: #99F6E4; color: var(--cb-primary); }
     .cb-btn-danger {
         background: #FEF2F2;
         color: #B91C1C;
     }
     .cb-btn-danger:hover { background: #FEE2E2; }
     .cb-btn-amber {
-        background: #FBBF24;
+        background: #F59E0B;
         color: #1E293B;
     }
     .cb-btn-sm {
@@ -158,8 +158,8 @@
     .cb-page .cb-field select:focus,
     .cb-page .cb-field textarea:focus {
         outline: none;
-        border-color: #93C5FD;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        border-color: #5EEAD4;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
     .cb-page .cb-field textarea { resize: vertical; min-height: 100px; }
     .cb-error {
@@ -216,7 +216,7 @@
     }
     .cb-pill-pending { background: #FEF3C7; color: #92400E; }
     .cb-pill-active { background: #DCFCE7; color: #15803D; }
-    .cb-pill-confirmed { background: #DBEAFE; color: #1D4ED8; }
+    .cb-pill-confirmed { background: #CCFBF1; color: #0F766E; }
     .cb-pill-shipped { background: #E0E7FF; color: #4338CA; }
     .cb-pill-delivered { background: #DCFCE7; color: #15803D; }
     .cb-pill-cancelled { background: #FEE2E2; color: #B91C1C; }
@@ -257,17 +257,17 @@
         aspect-ratio: 4 / 3;
         display: grid;
         place-items: center;
-        background: linear-gradient(140deg, #EFF6FF, #DBEAFE);
-        color: #1D4ED8;
+        background: linear-gradient(140deg, #F0FDFA, #CCFBF1);
+        color: #0F766E;
         font-size: 2.6rem;
         position: relative;
     }
-    .cb-item-media .cb-item-badge {
+    .cb-item-media     .cb-item-badge {
         position: absolute;
         top: 0.6rem;
         left: 0.6rem;
-        background: #0B1220;
-        color: #fff;
+        background: #F59E0B;
+        color: #0F172A;
         font-size: 0.64rem;
         font-weight: 700;
         padding: 0.22rem 0.5rem;
@@ -322,7 +322,7 @@
         padding: 0.4rem 0.7rem;
         background: #fff;
     }
-    .cb-page .page-link:hover { color: var(--cb-primary); border-color: #BFDBFE; }
+    .cb-page .page-link:hover { color: var(--cb-primary); border-color: #99F6E4; }
     .cb-page .page-item.active .page-link {
         background: var(--cb-primary);
         border-color: var(--cb-primary);
@@ -353,12 +353,12 @@
         transition: background 0.15s ease;
     }
     .cb-chat-item:hover { background: #F8FAFC; }
-    .cb-chat-item.is-active { background: #EFF6FF; }
+    .cb-chat-item.is-active { background: #F0FDFA; }
     .cb-avatar {
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #3B82F6, #1E40AF);
+        background: linear-gradient(135deg, #14B8A6, #0D5F5A);
         color: #fff;
         display: grid;
         place-items: center;
@@ -403,7 +403,7 @@
     }
     .cb-msg-mine {
         align-self: flex-end;
-        background: linear-gradient(135deg, #2563EB, #1E40AF);
+        background: linear-gradient(135deg, #0F766E, #0D5F5A);
         border-color: transparent;
         color: #fff;
     }
@@ -427,7 +427,7 @@
         font-size: 0.88rem;
         outline: none;
     }
-    .cb-chat-form input:focus { border-color: #93C5FD; }
+    .cb-chat-form input:focus { border-color: #5EEAD4; }
 
     @media (max-width: 991.98px) {
         .cb-chat-wrap { grid-template-columns: 1fr; }

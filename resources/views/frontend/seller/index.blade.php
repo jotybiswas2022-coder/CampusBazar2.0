@@ -14,7 +14,7 @@
                 <h1 class="cb-page-title">My listings</h1>
                 <p class="cb-page-sub">Sell your old books, notes and extra gear.</p>
             </div>
-            <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-primary">
+            <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-amber">
                 <i class="bi bi-plus-lg"></i> List a new item
             </a>
         </div>
@@ -26,7 +26,7 @@
                 <i class="bi bi-tag"></i>
                 <h3>No listings yet</h3>
                 <p>Put your used textbook or calculator on sale in one minute.</p>
-                <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-primary">Add your first item</a>
+                <a href="{{ route('seller.create') }}" class="cb-btn cb-btn-amber">Add your first item</a>
             </div>
         @else
             <div class="cb-table-wrap">
@@ -46,7 +46,7 @@
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#EFF6FF;color:#1D4ED8;">
+                                        <div style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;">
                                             <i class="bi {{ $product->icon }}"></i>
                                         </div>
                                         <a href="{{ route('shop.show', $product) }}" style="color:#0B1220;text-decoration:none;font-weight:600;">

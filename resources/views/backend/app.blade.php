@@ -47,7 +47,7 @@ body {
         "navbar navbar"
         "sidebar content";
     min-height: 100vh;
-    background: #0f172a;
+    background: #0F172A;
     color: #f1f5f9;
     -webkit-font-smoothing: antialiased;
 }
@@ -65,7 +65,7 @@ main.content-area {
     grid-area: content;
     overflow-y: auto;
     max-height: calc(100vh - 57px);
-    background: #0f172a;
+    background: #0F172A;
 }
 
 /* ─── Responsive ─── */
@@ -122,15 +122,15 @@ main.content-area {
     font-family: inherit;
 }
 .pagination .page-item .page-link:hover {
-    background: rgba(37,99,235,0.1);
-    border-color: rgba(37,99,235,0.2);
-    color: #60A5FA;
+    background: rgba(15,118,110,0.1);
+    border-color: rgba(15,118,110,0.2);
+    color: #2DD4BF;
 }
 .pagination .page-item.active .page-link {
-    background: linear-gradient(135deg, #2563EB, #1E40AF);
-    border-color: #2563EB;
+    background: linear-gradient(135deg, #0F766E, #0D5F5A);
+    border-color: #0F766E;
     color: #fff;
-    box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    box-shadow: 0 2px 8px rgba(15,118,110,0.3);
 }
 .pagination .page-item.disabled .page-link {
     opacity: 0.3;
@@ -147,7 +147,7 @@ main.content-area {
 .swal2-title { color: #f1f5f9 !important; }
 .swal2-html-container { color: #94a3b8 !important; }
 .swal2-confirm.swal2-styled {
-    background: linear-gradient(135deg, #2563EB, #1E40AF) !important;
+    background: linear-gradient(135deg, #0F766E, #0D5F5A) !important;
     box-shadow: none !important;
 }
 .swal2-cancel.swal2-styled {

@@ -23,7 +23,7 @@
             @foreach ($messages as $message)
                 <div style="max-width:78%;padding:0.6rem 0.85rem;border-radius:12px;font-size:0.85rem;
                             {{ $message->sender_id === $conversation->buyer_id
-                                ? 'background:rgba(37,99,235,0.16);border:1px solid rgba(96,165,250,0.3);color:#dbeafe;'
+                                ? 'background:rgba(15,118,110,0.16);border:1px solid rgba(96,165,250,0.3);color:#CCFBF1;'
                                 : 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:#e2e8f0;align-self:flex-end;' }}">
                     <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:0.25rem;">
                         {{ $message->sender->name ?? 'User' }}

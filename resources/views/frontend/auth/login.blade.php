@@ -30,9 +30,9 @@
     {{-- Decorative Message Bubbles --}}
     <div class="cl-bubble cl-bubble-1">
         <div class="cl-bubble-inner">
-            <span class="cl-bubble-dot" style="--clr:#2563EB;"></span>
-            <span class="cl-bubble-dot" style="--clr:#60A5FA;"></span>
-            <span class="cl-bubble-dot" style="--clr:#1E40AF;"></span>
+            <span class="cl-bubble-dot" style="--clr:#0F766E;"></span>
+            <span class="cl-bubble-dot" style="--clr:#2DD4BF;"></span>
+            <span class="cl-bubble-dot" style="--clr:#0D5F5A;"></span>
         </div>
     </div>
     <div class="cl-bubble cl-bubble-2">
@@ -44,7 +44,7 @@
     </div>
     <div class="cl-bubble cl-bubble-3">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" fill="#2563EB"/>
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" fill="#0F766E"/>
         </svg>
         <span>Secured</span>
     </div>
@@ -198,7 +198,7 @@
                     <div class="cl-divider"><span>Or continue with</span></div>
 
                     <div class="cl-social-row">
-                        <button type="button" class="cl-social-btn cl-social-google" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'Google login coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#2563EB'})">
+                        <button type="button" class="cl-social-btn cl-social-google" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'Google login coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#0F766E'})">
                             <svg viewBox="0 0 24 24" width="20" height="20">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
                                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -207,7 +207,7 @@
                             </svg>
                             Google
                         </button>
-                        <button type="button" class="cl-social-btn cl-social-github" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'GitHub login coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#2563EB'})">
+                        <button type="button" class="cl-social-btn cl-social-github" onclick="Swal.fire({icon:'info',title:'Coming Soon',text:'GitHub login coming soon!',background:'#1e293b',color:'#f1f5f9',confirmButtonColor:'#0F766E'})">
                             <i class="bi bi-github"></i>
                             GitHub
                         </button>
@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (input && icon) {
             input.addEventListener('focus', () => {
                 wrap.classList.add('cl-input-focused');
-                icon.style.color = '#2563EB';
+                icon.style.color = '#0F766E';
                 icon.style.transform = 'translateY(-50%) scale(1.15)';
             });
             input.addEventListener('blur', () => {
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 text: Array.isArray(errors) ? errors.join('\n') : validationErrors.value,
                 background: '#1e293b',
                 color: '#f1f5f9',
-                confirmButtonColor: '#2563EB',
+                confirmButtonColor: '#0F766E',
                 confirmButtonText: 'Try Again',
                 iconColor: '#ef4444',
             });
@@ -394,7 +394,7 @@ document.addEventListener('DOMContentLoaded', function() {
             text: sessionSuccess.value,
             background: '#1e293b',
             color: '#f1f5f9',
-            confirmButtonColor: '#2563EB',
+            confirmButtonColor: '#0F766E',
             timer: 3000,
             timerProgressBar: true,
             iconColor: '#22c55e',
@@ -431,9 +431,9 @@ document.addEventListener('DOMContentLoaded', function() {
 * { margin:0; padding:0; box-sizing:border-box; }
 
 .cl-login-page {
-    --clr-primary: #2563EB;
-    --clr-light: #60A5FA;
-    --clr-dark: #1E40AF;
+    --clr-primary: #0F766E;
+    --clr-light: #2DD4BF;
+    --clr-dark: #0D5F5A;
     --clr-bg: #0b1121;
     --clr-card: rgba(255,255,255,0.04);
     --clr-border: rgba(255,255,255,0.06);
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', function() {
     --clr-text-secondary: #94a3b8;
     --clr-input-bg: rgba(255,255,255,0.05);
     --clr-input-border: rgba(255,255,255,0.08);
-    --clr-input-focus: rgba(37,99,235,0.25);
+    --clr-input-focus: rgba(15,118,110,0.25);
     --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
     font-family: var(--font);
@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 .cl-orb-1 {
     width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(37,99,235,0.12), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.12), transparent 70%);
     top: -200px; left: -150px;
     animation: cl-orb-float-1 12s ease-in-out infinite;
 }
@@ -484,7 +484,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 .cl-orb-4 {
     width: 350px; height: 350px;
-    background: radial-gradient(circle, rgba(37,99,235,0.06), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.06), transparent 70%);
     bottom: 20%; left: 30%;
     animation: cl-orb-float-1 20s ease-in-out infinite reverse;
 }
@@ -507,8 +507,8 @@ document.addEventListener('DOMContentLoaded', function() {
     position: fixed;
     inset: 0;
     background-image:
-        linear-gradient(rgba(37,99,235,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(15,118,110,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,118,110,0.03) 1px, transparent 1px);
     background-size: 60px 60px;
     pointer-events: none;
     z-index: 1;
@@ -635,8 +635,8 @@ document.addEventListener('DOMContentLoaded', function() {
     align-items: center;
     gap: 6px;
     padding: 6px 14px;
-    background: rgba(37,99,235,0.1);
-    border: 1px solid rgba(37,99,235,0.15);
+    background: rgba(15,118,110,0.1);
+    border: 1px solid rgba(15,118,110,0.15);
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -669,7 +669,7 @@ document.addEventListener('DOMContentLoaded', function() {
     border-radius: 14px;
     font-size: 1.5rem;
     color: #fff;
-    box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+    box-shadow: 0 8px 24px rgba(15,118,110,0.3);
 }
 .cl-brand-name {
     font-size: 2rem;
@@ -783,14 +783,14 @@ document.addEventListener('DOMContentLoaded', function() {
     left: var(--mouse-x);
     transform: translate(-50%,-50%);
     width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(37,99,235,0.06), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.06), transparent 70%);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
     transition: all 0.3s ease;
 }
 .cl-login-card:hover {
-    border-color: rgba(37,99,235,0.12);
+    border-color: rgba(15,118,110,0.12);
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     transform: translateY(-2px);
 }
@@ -805,8 +805,8 @@ document.addEventListener('DOMContentLoaded', function() {
 .cl-card-icon {
     width: 56px; height: 56px;
     display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(37,99,235,0.05));
-    border: 1px solid rgba(37,99,235,0.15);
+    background: linear-gradient(135deg, rgba(15,118,110,0.15), rgba(15,118,110,0.05));
+    border: 1px solid rgba(15,118,110,0.15);
     border-radius: 16px;
     margin: 0 auto 16px;
     font-size: 1.5rem;
@@ -882,7 +882,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 .cl-input:focus {
     border-color: var(--clr-primary);
-    background: rgba(37,99,235,0.05);
+    background: rgba(15,118,110,0.05);
     box-shadow: 0 0 0 4px var(--clr-input-focus);
 }
 .cl-input-error {
@@ -892,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function() {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     border-radius: 12px;
-    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37,99,235,0.08), transparent 60%);
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(15,118,110,0.08), transparent 60%);
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -1006,11 +1006,11 @@ document.addEventListener('DOMContentLoaded', function() {
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(.16,1,.3,1);
-    box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    box-shadow: 0 4px 16px rgba(15,118,110,0.3);
 }
 .cl-submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(37,99,235,0.4);
+    box-shadow: 0 8px 28px rgba(15,118,110,0.4);
 }
 .cl-submit-btn:active {
     transform: translateY(0);

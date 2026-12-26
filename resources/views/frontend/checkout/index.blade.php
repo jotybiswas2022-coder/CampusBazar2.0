@@ -54,8 +54,8 @@
                         </div>
 
                         <h2 class="cb-panel-title mt-3">Payment method</h2>
-                        <div style="border:1.5px solid #2563EB;background:#EFF6FF;border-radius:12px;padding:0.85rem 1rem;display:flex;gap:0.7rem;align-items:flex-start;">
-                            <i class="bi bi-cash-coin" style="color:#1D4ED8;font-size:1.2rem;"></i>
+                        <div style="border:1.5px solid #0F766E;background:#F0FDFA;border-radius:12px;padding:0.85rem 1rem;display:flex;gap:0.7rem;align-items:flex-start;">
+                            <i class="bi bi-cash-coin" style="color:#0F766E;font-size:1.2rem;"></i>
                             <div>
                                 <strong style="font-size:0.9rem;color:#0B1220;">Cash on Delivery</strong>
                                 <div style="font-size:0.8rem;color:#475569;">Pay the full amount in cash when the item reaches you. This is the only payment method.</div>

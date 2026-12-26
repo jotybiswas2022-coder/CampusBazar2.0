@@ -74,7 +74,7 @@
                                         <div class="modal-dialog modal-dialog-centered modal-lg">
                                             <div class="db-modal-content">
                                                 <div class="db-modal-header">
-                                                    <div class="db-modal-avatar" style="background:linear-gradient(135deg,#2563EB,#1E40AF);">
+                                                    <div class="db-modal-avatar" style="background:linear-gradient(135deg,#0F766E,#0D5F5A);">
                                                         {{ strtoupper(substr($contact->name, 0, 1)) }}
                                                     </div>
                                                     <div class="db-modal-info">
@@ -129,15 +129,15 @@
 <style>
 /* ===== RESET (scoped) ===== */
 .db-page {
-    --clr-primary: #2563EB;
-    --clr-light: #60A5FA;
-    --clr-dark: #1E40AF;
-    --clr-bg: #0f172a;
+    --clr-primary: #0F766E;
+    --clr-light: #2DD4BF;
+    --clr-dark: #0D5F5A;
+    --clr-bg: #0F172A;
     --clr-card: rgba(255,255,255,0.04);
     --clr-border: rgba(255,255,255,0.06);
     --clr-text: #f1f5f9;
     --clr-muted: #94a3b8;
-    --clr-hover: rgba(37,99,235,0.08);
+    --clr-hover: rgba(15,118,110,0.08);
     --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
     font-family: var(--font);
@@ -156,7 +156,7 @@
 }
 .db-orb-1 {
     width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(37,99,235,0.1), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.1), transparent 70%);
     top: -200px; right: -100px;
     animation: dbo1 14s ease-in-out infinite;
 }
@@ -174,7 +174,7 @@
 }
 .db-orb-4 {
     width: 250px; height: 250px;
-    background: radial-gradient(circle, rgba(37,99,235,0.05), transparent 70%);
+    background: radial-gradient(circle, rgba(15,118,110,0.05), transparent 70%);
     bottom: 20%; right: 30%;
     animation: dbo1 22s ease-in-out infinite reverse;
 }
@@ -213,21 +213,21 @@
 /* ===== HEADER ===== */
 .db-header {
     position:relative; z-index:5;
-    background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(30,64,175,0.04));
-    border:1px solid rgba(37,99,235,0.1);
+    background:linear-gradient(135deg, rgba(15,118,110,0.08), rgba(30,64,175,0.04));
+    border:1px solid rgba(15,118,110,0.1);
     border-radius:20px; padding:28px 32px; margin-bottom:24px;
     overflow:hidden;
 }
 .db-header-bg {
     position:absolute; inset:0;
     background:
-        radial-gradient(ellipse at 20% 50%, rgba(37,99,235,0.1), transparent 60%),
+        radial-gradient(ellipse at 20% 50%, rgba(15,118,110,0.1), transparent 60%),
         radial-gradient(ellipse at 80% 20%, rgba(96,165,250,0.06), transparent 50%);
     pointer-events:none;
 }
 .db-header-glow {
     position:absolute; bottom:0; left:0; right:0; height:1px;
-    background:linear-gradient(90deg,transparent,rgba(37,99,235,0.2),transparent);
+    background:linear-gradient(90deg,transparent,rgba(15,118,110,0.2),transparent);
 }
 .db-header-left {
     display: flex;
@@ -245,13 +245,13 @@
     height: 64px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid rgba(37,99,235,0.3);
-    box-shadow: 0 4px 16px rgba(37,99,235,0.2);
+    border: 2px solid rgba(15,118,110,0.3);
+    box-shadow: 0 4px 16px rgba(15,118,110,0.2);
     transition: all 0.3s ease;
 }
 .db-admin-logo-img:hover {
     border-color: rgba(96,165,250,0.6);
-    box-shadow: 0 6px 24px rgba(37,99,235,0.3);
+    box-shadow: 0 6px 24px rgba(15,118,110,0.3);
     transform: scale(1.05);
 }
 .db-admin-logo-fallback {
@@ -265,8 +265,8 @@
     font-size: 1.5rem;
     font-weight: 700;
     color: #fff;
-    border: 2px solid rgba(37,99,235,0.3);
-    box-shadow: 0 4px 16px rgba(37,99,235,0.2);
+    border: 2px solid rgba(15,118,110,0.3);
+    box-shadow: 0 4px 16px rgba(15,118,110,0.2);
     transition: all 0.3s ease;
 }
 .db-admin-logo-fallback:hover {
@@ -380,7 +380,7 @@
     border-radius:20px; overflow:hidden;
     transition:all 0.4s cubic-bezier(.16,1,.3,1);
 }
-.db-messages:hover { border-color:rgba(37,99,235,0.1); }
+.db-messages:hover { border-color:rgba(15,118,110,0.1); }
 
 .db-messages-header {
     display:flex; align-items:center; justify-content:space-between;
@@ -390,8 +390,8 @@
 .db-messages-header-left { display:flex; align-items:center; gap:14px; }
 .db-messages-icon {
     width:42px; height:42px; display:flex; align-items:center; justify-content:center;
-    background:rgba(37,99,235,0.1);
-    border:1px solid rgba(37,99,235,0.12);
+    background:rgba(15,118,110,0.1);
+    border:1px solid rgba(15,118,110,0.12);
     border-radius:10px; font-size:1.15rem; color:var(--clr-light);
 }
 .db-messages-title { font-size:1.1rem; font-weight:700; color:var(--clr-text); margin:0; }
@@ -401,9 +401,9 @@
     font-size:0.82rem; font-weight:600; color:var(--clr-primary);
     text-decoration:none; transition:all 0.3s ease;
     padding:6px 14px; border-radius:8px;
-    background:rgba(37,99,235,0.06);
+    background:rgba(15,118,110,0.06);
 }
-.db-messages-link:hover { color:var(--clr-light); gap:8px; background:rgba(37,99,235,0.1); }
+.db-messages-link:hover { color:var(--clr-light); gap:8px; background:rgba(15,118,110,0.1); }
 .db-messages-link i { transition:transform 0.3s ease; }
 .db-messages-link:hover i { transform:translateX(3px); }
 
@@ -440,12 +440,12 @@
 .db-view-btn {
     display:inline-flex; align-items:center; gap:5px;
     padding:5px 13px; font-size:0.78rem; font-weight:600;
-    background:rgba(37,99,235,0.08);
-    border:1px solid rgba(37,99,235,0.12);
+    background:rgba(15,118,110,0.08);
+    border:1px solid rgba(15,118,110,0.12);
     border-radius:8px; color:var(--clr-light);
     cursor:pointer; transition:all 0.3s ease; font-family:var(--font);
 }
-.db-view-btn:hover { background:rgba(37,99,235,0.15); transform:translateY(-1px); }
+.db-view-btn:hover { background:rgba(15,118,110,0.15); transform:translateY(-1px); }
 
 .db-action-btn {
     width:34px; height:34px; display:flex; align-items:center; justify-content:center;
@@ -520,9 +520,9 @@
     background:linear-gradient(135deg,var(--clr-primary),var(--clr-dark));
     border:none; border-radius:10px; color:#fff; cursor:pointer;
     text-decoration:none; font-family:var(--font);
-    transition:all 0.3s ease; box-shadow:0 4px 12px rgba(37,99,235,0.25);
+    transition:all 0.3s ease; box-shadow:0 4px 12px rgba(15,118,110,0.25);
 }
-.db-btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(37,99,235,0.35); }
+.db-btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(15,118,110,0.35); }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 992px) {

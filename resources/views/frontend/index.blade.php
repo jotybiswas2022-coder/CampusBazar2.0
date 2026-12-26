@@ -6,7 +6,7 @@
 
 @php
     $tiles = [
-        ['bg' => '#DBEAFE', 'fg' => '#1D4ED8'],
+        ['bg' => '#CCFBF1', 'fg' => '#0F766E'],
         ['bg' => '#FEF3C7', 'fg' => '#B45309'],
         ['bg' => '#DCFCE7', 'fg' => '#15803D'],
         ['bg' => '#EDE9FE', 'fg' => '#6D28D9'],
@@ -398,9 +398,9 @@
         --cb-muted: #64748B;
         --cb-line: #E2E8F0;
         --cb-paper: #F6F8FC;
-        --cb-primary: #2563EB;
-        --cb-primary-dark: #1E40AF;
-        --cb-amber: #FBBF24;
+        --cb-primary: #0F766E;
+        --cb-primary-dark: #0D5F5A;
+        --cb-amber: #F59E0B;
         --cb-green: #16A34A;
         font-family: 'Inter', sans-serif;
         color: var(--cb-text);
@@ -438,7 +438,7 @@
     .cb-btn--outline:hover {
         border-color: var(--cb-primary);
         color: var(--cb-primary);
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
     }
     .cb-btn--amber {
         background: var(--cb-amber);
@@ -503,8 +503,8 @@
         overflow: hidden;
         padding: 4.5rem 0 4rem;
         background:
-            radial-gradient(1200px 500px at 85% -10%, #E0EBFF 0%, rgba(224, 235, 255, 0) 60%),
-            linear-gradient(180deg, #F7FAFF 0%, #FFFFFF 100%);
+            radial-gradient(1200px 500px at 85% -10%, #CCFBF1 0%, rgba(204, 251, 241, 0) 60%),
+            linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
     }
     .cb-hero-glow {
         position: absolute;
@@ -515,7 +515,7 @@
     }
     .cb-hero-glow--1 {
         width: 380px; height: 380px;
-        background: #C7DBFF;
+        background: #99F6E4;
         top: -120px; right: 8%;
     }
     .cb-hero-glow--2 {
@@ -672,7 +672,7 @@
         width: min(430px, 88%);
         aspect-ratio: 1;
         border-radius: 50%;
-        background: linear-gradient(145deg, #DBEAFE, #EEF4FF 55%, #FEF3C7);
+        background: linear-gradient(145deg, #CCFBF1, #CCFBF1 55%, #FEF3C7);
         box-shadow: inset 0 0 0 18px rgba(255, 255, 255, 0.65);
         animation: cb-pulse 7s ease-in-out infinite;
     }
@@ -718,8 +718,8 @@
         border-radius: 14px;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, #1D4ED8, #0B1220);
-        color: #93C5FD;
+        background: linear-gradient(135deg, #0F766E, #0B1220);
+        color: #5EEAD4;
         font-size: 3.4rem;
         margin-bottom: 0.9rem;
     }
@@ -816,7 +816,7 @@
         font-size: 0.68rem;
         font-weight: 700;
         color: #fff;
-        background: linear-gradient(135deg, #3B82F6, #1E40AF);
+        background: linear-gradient(135deg, #14B8A6, #0D5F5A);
         border: 2px solid #fff;
         margin-left: -8px;
     }
@@ -843,7 +843,7 @@
         border-radius: 11px;
         display: grid;
         place-items: center;
-        background: #EFF6FF;
+        background: #F0FDFA;
         color: var(--cb-primary);
         font-size: 1.05rem;
         flex-shrink: 0;
@@ -873,8 +873,8 @@
     }
     .cb-cat:hover {
         transform: translateY(-4px);
-        border-color: #BFDBFE;
-        box-shadow: 0 16px 34px rgba(37, 99, 235, 0.12);
+        border-color: #99F6E4;
+        box-shadow: 0 16px 34px rgba(15, 118, 110, 0.12);
     }
     .cb-cat-icon {
         width: 52px;
@@ -907,12 +907,12 @@
         padding: 0.42rem 1rem;
         transition: all 0.2s ease;
     }
-    .cb-tab:hover { color: var(--cb-primary); border-color: #BFDBFE; }
+    .cb-tab:hover { color: var(--cb-primary); border-color: #99F6E4; }
     .cb-tab.is-active {
         background: var(--cb-primary);
         border-color: var(--cb-primary);
         color: #fff;
-        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
     }
 
     /* ---------- Product card ---------- */
@@ -942,12 +942,12 @@
         transition: transform 0.3s ease;
     }
     .cb-product:hover .cb-product-icon { transform: scale(1.1) rotate(-5deg); }
-    .cb-product-badge {
+            .cb-product-badge {
         position: absolute;
         top: 0.65rem;
         left: 0.65rem;
-        background: #0B1220;
-        color: #fff;
+        background: #F59E0B;
+        color: #0F172A;
         font-size: 0.66rem;
         font-weight: 700;
         letter-spacing: 0.02em;
@@ -1045,7 +1045,7 @@
         overflow: hidden;
         border-radius: 26px;
         padding: 3rem;
-        background: linear-gradient(120deg, #0B1220 0%, #142A5C 58%, #1E40AF 100%);
+        background: linear-gradient(120deg, #0B1220 0%, #0F3D3A 58%, #0D5F5A 100%);
         color: #fff;
     }
     .cb-deal-glow {
@@ -1053,7 +1053,7 @@
         width: 420px;
         height: 420px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(96, 165, 250, 0.45), rgba(96, 165, 250, 0) 70%);
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.45), rgba(45, 212, 191, 0) 70%);
         top: -160px;
         right: -40px;
     }
@@ -1090,7 +1090,7 @@
         gap: 0.6rem;
         margin-top: 1.5rem;
         font-size: 0.8rem;
-        color: #93C5FD;
+        color: #5EEAD4;
     }
     .cb-deal-timer strong {
         color: #fff;
@@ -1152,7 +1152,7 @@
         display: grid;
         place-items: center;
         font-size: 1.35rem;
-        background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+        background: linear-gradient(135deg, #F0FDFA, #CCFBF1);
         color: var(--cb-primary);
         margin-bottom: 1rem;
     }
@@ -1196,7 +1196,7 @@
         font-family: Georgia, serif;
         font-size: 3rem;
         line-height: 1;
-        color: #DBEAFE;
+        color: #CCFBF1;
         margin-bottom: 0.25rem;
     }
     .cb-review-text {
@@ -1220,7 +1220,7 @@
         place-items: center;
         font-weight: 700;
         color: #fff;
-        background: linear-gradient(135deg, #3B82F6, #1E40AF);
+        background: linear-gradient(135deg, #14B8A6, #0D5F5A);
         flex-shrink: 0;
     }
     .cb-review-user strong {
@@ -1235,7 +1235,7 @@
     .cb-news {
         border-radius: 24px;
         border: 1px solid var(--cb-line);
-        background: linear-gradient(135deg, #EFF6FF, #F8FAFC 55%, #FEF9E7);
+        background: linear-gradient(135deg, #F0FDFA, #F8FAFC 55%, #FEF9E7);
         padding: 2.5rem;
     }
     .cb-news-title {

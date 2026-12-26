@@ -195,7 +195,7 @@
 
         .chatbox-contact-page .chatbox-bubble {
             position: absolute;
-            background: rgba(37, 99, 235, 0.05);
+            background: rgba(15, 118, 110, 0.05);
             border-radius: 50%;
             animation: chatbox-float-up 15s infinite ease-in-out;
         }
@@ -314,23 +314,23 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, #2563EB 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #0F766E 0%, #0F766E 100%);
             color: white;
             padding: 10px 25px;
             border-radius: 50px;
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
             animation: chatbox-pulse-glow 2s infinite;
         }
 
         @keyframes chatbox-pulse-glow {
             0%, 100% {
-                box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+                box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
             }
             50% {
-                box-shadow: 0 4px 25px rgba(37, 99, 235, 0.5);
+                box-shadow: 0 4px 25px rgba(15, 118, 110, 0.5);
             }
         }
 
@@ -339,7 +339,7 @@
             font-weight: 800;
             margin: 0 0 15px;
             line-height: 1.2;
-            background: linear-gradient(135deg, #1f2937 0%, #2563EB 100%);
+            background: linear-gradient(135deg, #1f2937 0%, #0F766E 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -365,8 +365,8 @@
             background: white;
             padding: 45px;
             border-radius: 24px;
-            box-shadow: 0 10px 40px rgba(37, 99, 235, 0.08);
-            border: 1px solid rgba(37, 99, 235, 0.1);
+            box-shadow: 0 10px 40px rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.1);
             position: relative;
             overflow: hidden;
         }
@@ -378,7 +378,7 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #2563EB 0%, #1d4ed8 100%);
+            background: linear-gradient(90deg, #0F766E 0%, #0F766E 100%);
         }
 
         .chatbox-contact-page .chatbox-form-group {
@@ -409,9 +409,9 @@
         .chatbox-contact-page .chatbox-form-group input:focus,
         .chatbox-contact-page .chatbox-form-group textarea:focus {
             outline: none;
-            border-color: #2563EB;
+            border-color: #0F766E;
             background: #FFFFFF;
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
             transform: translateY(-2px);
         }
 
@@ -424,7 +424,7 @@
         .chatbox-contact-page .chatbox-submit-btn {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #2563EB 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #0F766E 0%, #0F766E 100%);
             color: white;
             border: none;
             border-radius: 12px;
@@ -436,12 +436,12 @@
             justify-content: center;
             gap: 10px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
         }
 
         .chatbox-contact-page .chatbox-submit-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 6px 25px rgba(15, 118, 110, 0.4);
         }
 
         .chatbox-contact-page .chatbox-submit-btn:active:not(:disabled) {
@@ -465,8 +465,8 @@
             background: white;
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.08);
-            border: 1px solid rgba(37, 99, 235, 0.1);
+            box-shadow: 0 8px 30px rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.1);
             display: flex;
             gap: 20px;
             align-items: flex-start;
@@ -475,19 +475,19 @@
 
         .chatbox-contact-page .chatbox-info-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
+            box-shadow: 0 12px 40px rgba(15, 118, 110, 0.15);
         }
 
         .chatbox-contact-page .chatbox-contact-icon {
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #2563EB 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #0F766E 0%, #0F766E 100%);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
         }
 
         .chatbox-contact-page .chatbox-contact-icon i {
@@ -512,7 +512,7 @@
         /* Message Bubble Animation */
         .chatbox-contact-page .chatbox-contact-section > .chatbox-message-bubble {
             position: absolute;
-            background: #2563EB;
+            background: #0F766E;
             color: white;
             padding: 12px 20px;
             border-radius: 20px;
@@ -520,7 +520,7 @@
             font-size: 14px;
             opacity: 0;
             animation: chatbox-message-appear 3s infinite;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
         }
 
         .chatbox-contact-page .chatbox-contact-section > .chatbox-message-bubble:nth-child(1) {
@@ -534,7 +534,7 @@
             right: 5%;
             left: auto;
             animation-delay: 1.5s;
-            background: #1d4ed8;
+            background: #0F766E;
             border-bottom-left-radius: 20px;
             border-bottom-right-radius: 4px;
         }

@@ -115,20 +115,20 @@ use Illuminate\Support\Str;
 }
 
 :root {
-    --clr-primary: #2563EB;
-    --clr-light: #60A5FA;
-    --clr-dark: #1E40AF;
-    --clr-gradient: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
-    --clr-gradient-light: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%);
-    --clr-bg: #F0F5FF;
+    --clr-primary: #0F766E;
+    --clr-light: #2DD4BF;
+    --clr-dark: #0D5F5A;
+    --clr-gradient: linear-gradient(135deg, #0F766E 0%, #0D5F5A 100%);
+    --clr-gradient-light: linear-gradient(135deg, #2DD4BF 0%, #0F766E 100%);
+    --clr-bg: #F8FAFC;
     --clr-surface: #FFFFFF;
     --clr-text: #0F172A;
     --clr-muted: #64748B;
-    --clr-border: rgba(37, 99, 235, 0.08);
+    --clr-border: rgba(15, 118, 110, 0.08);
     --chatbox-navbar-height: 68px;
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 4px 16px rgba(37, 99, 235, 0.08);
-    --shadow-lg: 0 8px 32px rgba(37, 99, 235, 0.12);
+    --shadow-md: 0 4px 16px rgba(15, 118, 110, 0.08);
+    --shadow-lg: 0 8px 32px rgba(15, 118, 110, 0.12);
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
@@ -158,7 +158,7 @@ body {
     flex-shrink: 0;
     min-height: var(--chatbox-navbar-height);
     animation: chatbox-navbar-slide-down 0.5s ease-out forwards;
-    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.04);
+    box-shadow: 0 1px 4px rgba(15, 118, 110, 0.04);
 }
 
 .chatbox-top-navbar .container-fluid {
@@ -199,13 +199,13 @@ body {
     justify-content: center;
     background: var(--clr-gradient);
     border-radius: var(--radius-sm);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
     transition: all 0.3s ease;
     animation: chatbox-brand-float 3s ease-in-out infinite;
 }
 
 .chatbox-brand-link:hover .chatbox-brand-icon-wrap {
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.35);
     transform: rotate(-8deg) scale(1.05);
 }
 
@@ -268,7 +268,7 @@ body {
 }
 
 .chatbox-toggler .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(37,99,235,0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(15,118,110,0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 /* ===== NAV LINKS ===== */
@@ -323,7 +323,7 @@ body {
 .navbar .active-navlink-chatbox {
     color: #fff !important;
     background: var(--clr-gradient);
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3);
 }
 
 .navbar .active-navlink-chatbox::before {
@@ -355,7 +355,7 @@ body {
 
 .chatbox-login-link:hover {
     color: var(--clr-primary) !important;
-    background: rgba(37, 99, 235, 0.06) !important;
+    background: rgba(15, 118, 110, 0.06) !important;
 }
 
 /* Signup button */
@@ -370,7 +370,7 @@ body {
     font-size: 0.875rem;
     border-radius: var(--radius-full) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25) !important;
     text-decoration: none;
     position: relative;
     overflow: hidden;
@@ -380,7 +380,7 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
+    background: linear-gradient(135deg, #0D5F5A 0%, #0D5F5A 100%);
     opacity: 0;
     transition: opacity 0.3s ease;
     border-radius: inherit;
@@ -388,7 +388,7 @@ body {
 
 .chatbox-signup-button:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.35) !important;
     color: #fff !important;
 }
 
@@ -533,8 +533,8 @@ body {
 }
 
 .chatbox-search-field:focus {
-    border-color: #2563EB;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
     outline: none;
 }
 
@@ -623,7 +623,7 @@ body {
     top: 0;
     bottom: 0;
     width: 0;
-    background: linear-gradient(90deg, rgba(37, 99, 235, 0.1) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(15, 118, 110, 0.1) 0%, transparent 100%);
     transition: width 0.3s ease;
 }
 
@@ -636,8 +636,8 @@ body {
 }
 
 .active-user-chatbox {
-    background: #eff6ff;
-    border-left-color: #2563EB;
+    background: #F0FDFA;
+    border-left-color: #0F766E;
 }
 
 .active-user-chatbox::before {
@@ -655,7 +655,7 @@ body {
 }
 
 .active-user-chatbox .chatbox-user-avatar-icon {
-    color: #2563EB;
+    color: #0F766E;
 }
 
 .chatbox-online-indicator {
@@ -698,7 +698,7 @@ body {
 }
 
 .chatbox-unread-badge {
-    background: #2563EB;
+    background: #0F766E;
     color: #FFFFFF;
     font-size: 11px;
     font-weight: 700;
@@ -808,7 +808,7 @@ body.chatbox-message-active {
     font-weight: 700;
     color: #1f2937;
     margin-bottom: 12px;
-    background: linear-gradient(135deg, #2563EB 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #0F766E 0%, #7c3aed 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -885,14 +885,14 @@ body.chatbox-message-active {
 
 .chatbox-feature-card:hover {
     background: #FFFFFF;
-    border-color: #2563EB;
+    border-color: #0F766E;
     transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 12px 24px rgba(15, 118, 110, 0.15);
 }
 
 .chatbox-feature-icon {
     font-size: 48px;
-    color: #2563EB;
+    color: #0F766E;
     margin-bottom: 16px;
     animation: chatbox-icon-rotate 3s linear infinite;
 }
@@ -1025,7 +1025,7 @@ body.chatbox-message-active {
 
 /* Gradient Text */
 .chatbox-gradient-text {
-    background: linear-gradient(135deg, #2563EB 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #0F766E 0%, #7c3aed 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -1103,14 +1103,14 @@ body.chatbox-message-active {
 
 .chatbox-notif-mark-all {
     font-size: 0.78rem;
-    color: #2563eb;
+    color: #0F766E;
     text-decoration: none;
     font-weight: 500;
     padding: 0;
 }
 
 .chatbox-notif-mark-all:hover {
-    color: #1d4ed8;
+    color: #0F766E;
     text-decoration: underline;
 }
 
@@ -1142,11 +1142,11 @@ body.chatbox-message-active {
 }
 
 .chatbox-notif-unread {
-    background: #eff6ff;
+    background: #F0FDFA;
 }
 
 .chatbox-notif-unread:hover {
-    background: #dbeafe;
+    background: #CCFBF1;
 }
 
 .chatbox-notif-link {
@@ -1180,7 +1180,7 @@ body.chatbox-message-active {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: linear-gradient(135deg, #0F766E, #0F766E);
     color: #fff;
     font-size: 0.85rem;
     font-weight: 700;
@@ -1212,10 +1212,10 @@ body.chatbox-message-active {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #2563eb;
+    background: #0F766E;
     flex-shrink: 0;
     margin-top: 6px;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
 }
 
 .chatbox-notif-empty {
@@ -1241,15 +1241,15 @@ body.chatbox-message-active {
     border-top: 1px solid #eef2f8;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #2563eb;
+    color: #0F766E;
     text-decoration: none;
     background: #f8fafc;
     transition: background 0.2s ease;
 }
 
 .chatbox-notif-footer:hover {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: #F0FDFA;
+    color: #0F766E;
 }
 
 @media (max-width: 576px) {
@@ -1284,15 +1284,15 @@ body.chatbox-message-active {
 
 /* Utility Classes */
 .chatbox-text-primary {
-    color: #2563EB;
+    color: #0F766E;
 }
 
 .chatbox-bg-primary {
-    background-color: #2563EB;
+    background-color: #0F766E;
 }
 
 .chatbox-border-primary {
-    border-color: #2563EB;
+    border-color: #0F766E;
 }
 
 .cb-unread-count {
@@ -1311,7 +1311,7 @@ body.chatbox-message-active {
     height: 20px;
     padding: 0 6px;
     border-radius: 999px;
-    background: #FBBF24;
+    background: #F59E0B;
     color: #1E293B;
     font-size: 0.7rem;
     font-weight: 800;

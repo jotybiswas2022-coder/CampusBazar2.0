@@ -74,7 +74,7 @@
 /* Body */
 body {
     font-family: 'Inter', sans-serif;
-    background: #0f172a;
+    background: #0F172A;
     margin: 0;
     overflow-x: hidden;
     overflow-y: hidden;
@@ -87,7 +87,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 40px 12px;
-    background: linear-gradient(135deg, #0f172a, #1e293b);
+    background: linear-gradient(135deg, #0F172A, #1e293b);
     position: relative;
 }
 
@@ -172,7 +172,7 @@ body {
 .alert-success {
     background: rgba(59,130,246,0.12);
     border: 1px solid rgba(59,130,246,0.25);
-    color: #60a5fa;
+    color: #2DD4BF;
     border-radius: 12px;
     font-size: 14px;
     text-align: center;
@@ -200,7 +200,7 @@ body {
 .lock-icon svg {
     width: 28px;
     height: 28px;
-    color: #3b82f6;
+    color: #14B8A6;
 }
 
 /* Label */
@@ -221,7 +221,7 @@ body {
 }
 
 .login-input:focus {
-    border-color: #3b82f6;
+    border-color: #14B8A6;
     box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
     background: rgba(12,19,34,0.95);
     outline: none;
@@ -235,7 +235,7 @@ body {
 
 /* Button */
 .login-btn {
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    background: linear-gradient(135deg,#14B8A6,#0F766E);
     border: none;
     padding: 12px;
     font-weight: 600;

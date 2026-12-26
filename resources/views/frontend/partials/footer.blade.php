@@ -84,7 +84,7 @@
         border-radius: 11px;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, #2563EB, #1E40AF);
+        background: linear-gradient(135deg, #0F766E, #0D5F5A);
         color: #fff;
         font-size: 1.05rem;
     }
@@ -111,7 +111,7 @@
         transition: all 0.2s ease;
     }
     .cb-footer-social a:hover {
-        background: #2563EB;
+        background: #0F766E;
         color: #fff;
         transform: translateY(-2px);
     }
@@ -136,7 +136,7 @@
         transition: color 0.2s ease;
     }
     .cb-footer-links a:hover {
-        color: #60A5FA;
+        color: #2DD4BF;
     }
     .cb-footer-form {
         display: flex;
@@ -158,13 +158,13 @@
     }
     .cb-footer-form input:focus {
         outline: none;
-        border-color: #3B82F6;
+        border-color: #14B8A6;
     }
     .cb-footer-form button {
         border: 0;
         border-radius: 10px;
         padding: 0.6rem 1.1rem;
-        background: linear-gradient(135deg, #2563EB, #1E40AF);
+        background: linear-gradient(135deg, #0F766E, #0D5F5A);
         color: #fff;
         font-weight: 600;
         font-size: 0.88rem;
