@@ -10,13 +10,20 @@ class ChatController extends Controller
 {
     public function index()
     {
-        $conversations = Conversation::where('buyer_id', auth()->id())
-            ->orWhere('seller_id', auth()->id())
-            ->with(['buyer', 'seller', 'product'])
+        $user = auth()->user();
+
+        $conversations = Conversation::where('buyer_id', $user->id)
+            ->orWhere('seller_id', $user->id)
+            ->with(['buyer', 'seller', 'product', 'latestMessage'])
             ->latest('last_message_at')
             ->get();
 
-        return view('frontend.chat.index', compact('conversations'));
+        $stats = [
+            'total' => $conversations->count(),
+            'unread' => $conversations->sum(fn ($c) => $c->unreadFor($user)),
+        ];
+
+        return view('frontend.chat.index', compact('conversations', 'stats'));
     }
 
     public function start(Product $product)
@@ -45,10 +52,17 @@ class ChatController extends Controller
 
         $messages = $conversation->messages()->with('sender')->get();
 
+        $conversations = Conversation::where('buyer_id', $me->id)
+            ->orWhere('seller_id', $me->id)
+            ->with(['buyer', 'seller', 'product', 'latestMessage'])
+            ->latest('last_message_at')
+            ->get();
+
         return view('frontend.chat.show', [
             'conversation' => $conversation,
             'messages' => $messages,
             'other' => $conversation->otherUser($me),
+            'conversations' => $conversations,
         ]);
     }
 
