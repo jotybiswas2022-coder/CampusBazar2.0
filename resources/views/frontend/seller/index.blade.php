@@ -42,19 +42,40 @@
 
                 <div class="cb-sell-hero-actions">
                     <a href="{{ route('orders.sales') }}" class="cb-sell-btn cb-sell-btn--glass">
-                        <i class="bi bi-bag-check"></i> My sales
+                        <span class="cb-sell-btn-ico"><i class="bi bi-bag-check"></i></span>
+                        <span>My sales</span>
                         @if ($awaitingSales > 0)
                             <span class="cb-sell-count-badge">{{ $awaitingSales }}</span>
                         @endif
                     </a>
                     <a href="{{ route('seller.create') }}" class="cb-sell-btn cb-sell-btn--amber">
-                        <i class="bi bi-plus-lg"></i> List a new item
+                        <span class="cb-sell-btn-ico"><i class="bi bi-plus-lg"></i></span>
+                        <span>List a new item</span>
+                        <i class="bi bi-arrow-right cb-sell-btn-arrow"></i>
                     </a>
                 </div>
             </div>
         </section>
 
         @include('frontend.partials.flash')
+
+        @if (session('success') || session('error'))
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    var isError = @json((bool) session('error'));
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: isError ? 'error' : 'success',
+                        title: @json(session('success') ?: session('error')),
+                        showConfirmButton: false,
+                        timer: 3200,
+                        timerProgressBar: true,
+                        customClass: { popup: 'cb-sell-swal-toast' }
+                    });
+                });
+            </script>
+        @endif
 
         @if ($products->isEmpty())
             <div class="cb-sell-empty">
@@ -133,14 +154,14 @@
                                 </div>
 
                                 <div class="cb-sell-actions">
-                                    <a href="{{ route('shop.show', $product) }}" class="cb-sell-act">
-                                        <i class="bi bi-eye"></i> View
+                                    <a href="{{ route('shop.show', $product) }}" class="cb-sell-act cb-sell-act--view">
+                                        <span class="cb-sell-act-ico"><i class="bi bi-eye"></i></span> View
                                     </a>
                                     <a href="{{ route('seller.edit', $product) }}" class="cb-sell-act cb-sell-act--edit">
-                                        <i class="bi bi-pencil"></i> Edit
+                                        <span class="cb-sell-act-ico"><i class="bi bi-pencil"></i></span> Edit
                                     </a>
                                     <form action="{{ route('seller.destroy', $product) }}" method="POST"
-                                          onsubmit="return confirm('Delete this listing?')">
+                                          class="cb-sell-del-form" data-title="{{ $product->title }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="cb-sell-act cb-sell-act--del" aria-label="Delete {{ $product->title }}">
@@ -291,32 +312,82 @@
         align-items: center;
     }
     .cb-sell-btn {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.4rem;
-        height: 44px;
-        padding: 0 1.1rem;
-        border-radius: 13px;
-        font-size: 0.84rem;
-        font-weight: 700;
+        gap: 0.45rem;
+        height: 48px;
+        padding: 0 0.9rem 0 0.55rem;
+        border-radius: 15px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
         text-decoration: none;
         white-space: nowrap;
-        transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease, background 0.22s ease;
     }
     .cb-sell-btn:hover { transform: translateY(-2px); }
-    .cb-page .cb-sell-btn--amber {
-        background: linear-gradient(135deg, #FBBF24, #F59E0B);
-        color: #0F172A;
-        box-shadow: 0 10px 22px rgba(245, 158, 11, 0.35);
+    .cb-sell-btn-ico {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+        transition: transform 0.22s ease;
     }
-    .cb-page .cb-sell-btn--amber:hover { color: #0F172A; filter: brightness(1.06); }
+    .cb-sell-btn:hover .cb-sell-btn-ico { transform: scale(1.06) rotate(-4deg); }
+    .cb-sell-btn-arrow { font-size: 0.8rem; transition: transform 0.22s ease; }
+    .cb-sell-btn:hover .cb-sell-btn-arrow { transform: translateX(3px); }
+
+    .cb-page .cb-sell-btn--amber {
+        background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 45%, #F59E0B 100%);
+        color: #0F172A;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 12px 26px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .cb-sell-btn--amber::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -70%;
+        width: 45%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        transform: skewX(-18deg);
+        transition: left 0.55s ease;
+        pointer-events: none;
+    }
+    .cb-sell-btn--amber:hover::before { left: 130%; }
+    .cb-sell-btn--amber .cb-sell-btn-ico {
+        background: rgba(15, 23, 42, 0.12);
+        color: #0F172A;
+    }
+    .cb-page .cb-sell-btn--amber:hover {
+        color: #0F172A;
+        filter: brightness(1.04);
+        box-shadow: 0 16px 30px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
     .cb-page .cb-sell-btn--glass {
         background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.24);
+        border: 1px solid rgba(255, 255, 255, 0.26);
         color: #fff;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
-    .cb-page .cb-sell-btn--glass:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .cb-sell-btn--glass .cb-sell-btn-ico {
+        background: rgba(255, 255, 255, 0.16);
+        color: #FDE68A;
+    }
+    .cb-page .cb-sell-btn--glass:hover {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
     .cb-sell-count-badge {
         display: inline-grid;
         place-items: center;
@@ -552,7 +623,7 @@
     .cb-sell-actions {
         display: flex;
         align-items: center;
-        gap: 0.4rem;
+        gap: 0.42rem;
         padding-top: 0.7rem;
         border-top: 1px solid #F1F5F9;
     }
@@ -563,48 +634,73 @@
         justify-content: center;
         gap: 0.32rem;
         flex: 1;
-        height: 36px;
+        height: 40px;
         padding: 0 0.65rem;
-        border-radius: 10px;
+        border-radius: 11px;
         border: 1px solid #E2E8F0;
         background: #fff;
         color: #0F172A;
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         font-weight: 700;
         text-decoration: none;
         white-space: nowrap;
         cursor: pointer;
-        transition: all 0.18s ease;
+        transition: all 0.2s ease;
+    }
+    .cb-sell-act-ico {
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        background: rgba(15, 23, 42, 0.05);
+        font-size: 0.72rem;
+        flex-shrink: 0;
+        transition: background 0.2s ease, color 0.2s ease;
     }
     .cb-sell-act i { font-size: 0.78rem; }
-    .cb-page .cb-sell-act:hover {
-        border-color: #99F6E4;
+    .cb-sell-act--view {
+        border-color: #CCFBF1;
         background: #F0FDFA;
         color: #0F766E;
-        transform: translateY(-1px);
     }
-    .cb-page .cb-sell-act--edit {
+    .cb-sell-act--view .cb-sell-act-ico { background: rgba(15, 118, 110, 0.12); color: #0F766E; }
+    .cb-page .cb-sell-act--view:hover {
+        border-color: #5EEAD4;
+        background: linear-gradient(135deg, #0F766E, #0D5F5A);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+    }
+    .cb-sell-act--view:hover .cb-sell-act-ico { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .cb-sell-act--edit {
         border-color: #FDE68A;
         background: #FFFBEB;
         color: #B45309;
     }
+    .cb-sell-act--edit .cb-sell-act-ico { background: rgba(245, 158, 11, 0.16); color: #B45309; }
     .cb-page .cb-sell-act--edit:hover {
-        border-color: #FCD34D;
-        background: #FEF3C7;
-        color: #92400E;
+        border-color: #F59E0B;
+        background: linear-gradient(135deg, #FBBF24, #F59E0B);
+        color: #0F172A;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
     }
+    .cb-sell-act--edit:hover .cb-sell-act-ico { background: rgba(15, 23, 42, 0.12); color: #0F172A; }
     .cb-page .cb-sell-act--del {
         flex: 0 0 auto;
-        width: 36px;
+        width: 40px;
         padding: 0;
         border-color: #FECACA;
         background: #FEF2F2;
         color: #DC2626;
     }
     .cb-page .cb-sell-act--del:hover {
-        border-color: #FCA5A5;
-        background: #FEE2E2;
-        color: #B91C1C;
+        border-color: #DC2626;
+        background: #DC2626;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
     }
 
     /* ---------- Empty / note / pager ---------- */
@@ -666,7 +762,9 @@
         .cb-sell .container { padding-left: 1.1rem; padding-right: 1.1rem; }
         .cb-sell .row.g-2 { --bs-gutter-y: 0.75rem; }
         .cb-sell-stats span:nth-child(4) { display: none; }
-        .cb-sell-btn { height: 42px; font-size: 0.8rem; padding: 0 0.95rem; }
+        .cb-sell-btn { height: 42px; font-size: 0.78rem; padding: 0 0.7rem 0 0.4rem; border-radius: 13px; gap: 0.35rem; }
+        .cb-sell-btn-ico { width: 30px; height: 30px; font-size: 0.84rem; border-radius: 9px; }
+        .cb-sell-btn-arrow { display: none; }
         .cb-sell-hero-actions { gap: 0.45rem; }
         .cb-sell-hero-actions .cb-sell-btn { flex: 1 1 calc(50% - 0.25rem); }
         .cb-sell-media { aspect-ratio: 16 / 9; }
@@ -683,10 +781,96 @@
         .cb-sell-price s { font-size: 0.64rem; }
         .cb-sell-stock { font-size: 0.62rem; padding: 0.2rem 0.48rem; }
         .cb-sell-actions { gap: 0.32rem; padding-top: 0.6rem; }
-        .cb-page .cb-sell-act { height: 34px; font-size: 0.72rem; padding: 0 0.5rem; gap: 0.26rem; border-radius: 9px; }
-        .cb-page .cb-sell-act--del { width: 34px; padding: 0; }
+        .cb-page .cb-sell-act { height: 36px; font-size: 0.72rem; padding: 0 0.5rem; gap: 0.26rem; border-radius: 10px; }
+        .cb-sell-act-ico { width: 20px; height: 20px; font-size: 0.66rem; border-radius: 6px; }
+        .cb-page .cb-sell-act--del { width: 36px; padding: 0; }
         .cb-sell-empty { padding: 2rem 1rem; border-radius: 18px; margin-top: 1rem; }
         .cb-sell-empty-icon { width: 52px; height: 52px; font-size: 1.3rem; border-radius: 15px; }
     }
+
+    /* ---------- SweetAlert theme ---------- */
+    .swal2-popup.cb-sell-swal {
+        border-radius: 22px;
+        padding: 1.5rem 1.4rem 1.3rem;
+        font-family: 'Inter', sans-serif;
+        box-shadow: 0 30px 60px rgba(15, 23, 42, 0.22);
+    }
+    .cb-sell-swal .swal2-icon.swal2-warning {
+        width: 4.2rem;
+        height: 4.2rem;
+        margin: 0.4rem auto 0.85rem;
+        border-color: #FCD34D;
+        color: #F59E0B;
+    }
+    .cb-sell-swal .swal2-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #0B1220;
+        padding: 0 0.4rem;
+    }
+    .cb-sell-swal .swal2-html-container {
+        font-size: 0.86rem;
+        color: #475569;
+        margin-top: 0.4rem;
+    }
+    .cb-sell-swal .swal2-html-container strong { color: #0B1220; }
+    .cb-sell-swal .swal2-actions { gap: 0.5rem; margin-top: 1.2rem; }
+    .swal2-styled.cb-sell-swal-confirm,
+    .swal2-styled.cb-sell-swal-cancel {
+        border-radius: 11px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 0.62rem 1.15rem;
+        box-shadow: none;
+        margin: 0;
+    }
+    .swal2-popup.cb-sell-swal-toast {
+        border-radius: 14px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.82rem;
+        padding: 0.65rem 0.85rem;
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    }
+    .cb-sell-swal-toast .swal2-title { font-size: 0.82rem; font-weight: 600; color: #0F172A; }
 </style>
+
+<script>
+    (function () {
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        document.querySelectorAll('.cb-sell-del-form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var title = escapeHtml(form.dataset.title || 'this listing');
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Delete this listing?',
+                    html: '<strong>' + title + '</strong> will be removed from your listings for good.',
+                    showCancelButton: true,
+                    confirmButtonText: '<i class="bi bi-trash"></i> Delete',
+                    cancelButtonText: 'Keep it',
+                    confirmButtonColor: '#DC2626',
+                    cancelButtonColor: '#64748B',
+                    reverseButtons: true,
+                    focusCancel: true,
+                    customClass: {
+                        popup: 'cb-sell-swal',
+                        confirmButton: 'cb-sell-swal-confirm',
+                        cancelButton: 'cb-sell-swal-cancel'
+                    }
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    })();
+</script>
 @endsection
