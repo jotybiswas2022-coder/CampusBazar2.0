@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
             <div class="chatbox-brand-icon-wrap">
                 <i class="bi bi-mortarboard-fill chatbox-brand-icon"></i>
             </div>
-            <span class="chatbox-brand-text">Campus Bazar</span>
+            <span class="chatbox-brand-text d-flex flex-column lh-1">Campus Bazar<span class="chatbox-brand-sub">Student Marketplace</span></span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -30,7 +30,7 @@ use Illuminate\Support\Str;
                 </li>
                 @auth
                 <li class="nav-item">
-                    <a class="nav-link chatbox-navlink-top {{ request()->is('sell*') ? 'active-navlink-chatbox' : '' }}" href="{{ route('seller.products') }}">
+                    <a class="nav-link chatbox-navlink-top cb-nav-sell {{ request()->is('sell*') ? 'active-navlink-chatbox' : '' }}" href="{{ route('seller.products') }}">
                         <i class="bi bi-tag"></i>
                         <span>Sell</span>
                     </a>
@@ -1319,71 +1319,181 @@ body.chatbox-message-active {
     text-align: center;
 }
 
-/* ===== HEADER REDESIGN: teal navbar ===== */
-.chatbox-top-navbar {
-    background: linear-gradient(135deg, #0F766E 0%, #0D5F5A 100%);
-    border-bottom: 1px solid #0D5F5A;
-    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
-}
-.chatbox-top-navbar .container-fluid { padding-left: 1rem; padding-right: 1rem; }
+/* ===== HEADER REDESIGN: premium teal navbar ===== */
+/* ===== HEADER REDESIGN: premium teal navbar ===== */
+:root { --cb-navbar-h: 76px; }
+.chatbox-top-navbar { --chatbox-navbar-height: 76px; }
 
+.chatbox-top-navbar {
+    background:
+        radial-gradient(1200px 60px at 50% -20%, rgba(255,255,255,0.18), transparent 60%),
+        linear-gradient(135deg, #0F766E 0%, #0B5E57 45%, #0D5F5A 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 24px rgba(15, 118, 110, 0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+    min-height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    backdrop-filter: blur(8px);
+}
+/* amber accent line */
+.chatbox-top-navbar::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #F59E0B 20%, #FBBF24 50%, #F59E0B 80%, transparent 100%);
+    opacity: 0.9;
+}
+.chatbox-top-navbar .container-fluid { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+/* brand */
+.chatbox-brand-link { gap: 12px; }
+.chatbox-brand-icon-wrap {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.3);
+    position: relative;
+}
+.chatbox-brand-icon-wrap::after {
+    content: '';
+    position: absolute;
+    right: -3px; bottom: -3px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #F59E0B;
+    border: 2px solid #0F766E;
+    box-shadow: 0 0 8px rgba(245,158,11,0.6);
+}
+.chatbox-brand-icon { font-size: 1.35rem; }
 .chatbox-brand-text {
     background: none;
     -webkit-background-clip: unset;
     -webkit-text-fill-color: #fff;
     background-clip: unset;
     color: #fff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: relative;
 }
-.chatbox-brand-text::after { background: #F59E0B; }
-.chatbox-brand-icon-wrap { background: rgba(255,255,255,0.18); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-.chatbox-brand-link:hover .chatbox-brand-icon-wrap { background: rgba(255,255,255,0.28); }
+.chatbox-brand-sub {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: -2px;
+}
+.chatbox-brand-link:hover { transform: translateY(-1px); }
+.chatbox-brand-link:hover .chatbox-brand-icon-wrap { transform: rotate(-6deg) scale(1.06); }
 
+/* toggler */
 .chatbox-toggler .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.95)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
+.chatbox-toggler { border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 10px; }
+.chatbox-toggler:hover { background: rgba(255,255,255,0.12); }
 
-.navbar .chatbox-navlink-top { color: rgba(255,255,255,0.85); }
-.navbar .chatbox-navlink-top:hover { color: #fff; background: rgba(255,255,255,0.12); }
-.navbar .chatbox-navlink-top:hover::before { opacity: 0; }
+/* nav links */
+.navbar .chatbox-navlink-top {
+    color: rgba(255,255,255,0.88);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 9px 15px;
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+}
+.navbar .chatbox-navlink-top::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.14);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 0;
+}
+.navbar .chatbox-navlink-top i,
+.navbar .chatbox-navlink-top span { position: relative; z-index: 1; }
+.navbar .chatbox-navlink-top:hover { color: #fff; }
+.navbar .chatbox-navlink-top:hover::before { opacity: 1; }
+.navbar .chatbox-navlink-top:hover i { transform: translateY(-1px); }
+
+/* active link */
 .navbar .active-navlink-chatbox {
     color: #0F172A !important;
-    background: #F59E0B !important;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    background: #fff !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
 }
+.navbar .active-navlink-chatbox::before { display: none; }
 .navbar .active-navlink-chatbox i,
 .navbar .active-navlink-chatbox span { color: #0F172A !important; }
 
-.chatbox-login-link { color: #fff !important; }
-.chatbox-login-link:hover { color: #F59E0B !important; background: rgba(255,255,255,0.12) !important; }
-.chatbox-signup-button {
-    background: #F59E0B !important;
-    color: #0F172A !important;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35) !important;
+/* Sell accent */
+.cb-nav-sell:not(.active-navlink-chatbox) {
+    background: rgba(245,158,11,0.18);
+    border: 1px solid rgba(245,158,11,0.4);
+    color: #FDE68A;
 }
-.chatbox-signup-button:hover { color: #0F172A !important; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45) !important; }
-.chatbox-signup-button::before { background: #D97706; }
-.chatbox-logout-btn { color: #fff !important; }
-.chatbox-logout-btn:hover { background: rgba(255,255,255,0.12) !important; color: #FCA5A5 !important; }
+.cb-nav-sell:not(.active-navlink-chatbox):hover {
+    background: rgba(245,158,11,0.28);
+    color: #fff;
+}
+.cb-nav-sell i { color: #FBBF24; }
 
-/* mobile collapse panel */
+/* cart count */
+.cb-cart-count { background: #F59E0B; color: #0F172A; font-weight: 800; box-shadow: 0 2px 6px rgba(245,158,11,0.4); }
+
+/* auth */
+.chatbox-login-link { color: #fff !important; }
+.chatbox-login-link:hover { color: #FDE68A !important; background: rgba(255,255,255,0.12) !important; }
+.chatbox-signup-button {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    color: #0F172A !important;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 6px 18px rgba(245,158,11,0.4) !important;
+}
+.chatbox-signup-button:hover {
+    color: #0F172A !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(245,158,11,0.5) !important;
+}
+.chatbox-signup-button::before { background: linear-gradient(135deg, #D97706, #B45309); }
+.chatbox-logout-btn { color: rgba(255,255,255,0.9) !important; }
+.chatbox-logout-btn:hover { background: rgba(239,68,68,0.18) !important; color: #FCA5A5 !important; }
+
+/* mobile */
 @media (max-width: 991.98px) {
     .chatbox-top-navbar .navbar-collapse {
-        background: rgba(13, 95, 90, 0.98);
-        border-radius: 12px;
-        padding: 0.75rem;
-        margin-top: 0.5rem;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        background: linear-gradient(180deg, rgba(13,95,90,0.99), rgba(11,78,73,0.99));
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 14px;
+        padding: 0.85rem;
+        margin-top: 0.6rem;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        backdrop-filter: blur(12px);
     }
-    .chatbox-top-navbar .navbar-nav { text-align: left; }
-    .navbar .chatbox-navlink-top { color: rgba(255,255,255,0.9); width: 100%; }
+    .chatbox-top-navbar .navbar-nav { text-align: left; gap: 4px; }
+    .navbar .chatbox-navlink-top { color: rgba(255,255,255,0.92); width: 100%; padding: 11px 14px; }
     .navbar .chatbox-navlink-top:hover { background: rgba(255,255,255,0.12); color: #fff; }
-    .chatbox-auth-right { flex-direction: column; align-items: stretch; }
+    .navbar .active-navlink-chatbox { background: #fff !important; color: #0F172A !important; }
+    .cb-nav-sell:not(.active-navlink-chatbox) { background: rgba(245,158,11,0.22); border-color: rgba(245,158,11,0.45); }
+    .chatbox-auth-right { flex-direction: column; align-items: stretch; gap: 6px; margin-top: 0.5rem; }
     .chatbox-auth-right .nav-item { width: 100%; }
     .chatbox-auth-right .chatbox-navlink-top,
     .chatbox-auth-right .chatbox-signup-button { width: 100%; justify-content: center; }
 }
 @media (max-width: 576px) {
-    .chatbox-brand-text { font-size: 1.15rem; }
-    .chatbox-brand-icon-wrap { width: 34px; height: 34px; }
+    .chatbox-brand-text { font-size: 1.2rem; }
+    .chatbox-brand-sub { display: none; }
+    .chatbox-brand-icon-wrap { width: 38px; height: 38px; }
 }
 </style>
