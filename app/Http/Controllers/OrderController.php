@@ -118,7 +118,12 @@ class OrderController extends Controller
             ->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled'))
             ->count();
 
-        return view('frontend.orders.sales', compact('items', 'awaitingCount', 'soldCount'));
+        $earnings = (int) OrderItem::where('seller_id', auth()->id())
+            ->whereNotNull('sold_at')
+            ->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled'))
+            ->sum('subtotal');
+
+        return view('frontend.orders.sales', compact('items', 'awaitingCount', 'soldCount', 'earnings'));
     }
 
     /**
