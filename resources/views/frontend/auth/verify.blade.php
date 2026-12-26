@@ -1,110 +1,44 @@
-<div class="login-container">
-    <div class="container">
-        <div class="row justify-content-center w-100">
-            <div class="col-md-6 col-lg-5">
-                <div class="card login-card">
-                    <div class="card-header login-header text-center">
-                        {{ __('Verify Your Email Address') }}
-                    </div>
+@extends('frontend.auth.layout')
 
-                    <div class="card-body login-body">
+@section('title', 'Verify Email')
+@section('kicker-icon', 'bi-envelope-check')
+@section('kicker', 'Email verification')
+@section('heading')
+    Check your <span>email.</span>
+@endsection
+@section('lead', 'One last step. Open the verification link we sent to your email address to continue.')
 
-                        @if (session('resent'))
-                            <div class="alert alert-success">
-                                {{ __('A fresh verification link has been sent to your email address.') }}
-                            </div>
-                        @endif
-
-                        <p class="mb-4">
-                            {{ __('Before proceeding, please check your email for a verification link.') }}
-                        </p>
-                        <p class="mb-3">
-                            {{ __('If you did not receive the email') }},
-                        </p>
-
-                        <form class="d-inline" method="POST" action="{{ route('verification.resend') }}">
-                            @csrf
-                            <button type="submit" class="btn login-btn w-100">
-                                {{ __('Click here to request another') }}
-                            </button>
-                        </form>
-
-                    </div>
-                </div>
-            </div>
-        </div>
+@section('card')
+    <div class="cb-al-card-head">
+        <span class="cb-al-card-ico"><i class="bi bi-envelope-check"></i></span>
+        <h2 class="cb-al-card-title">Verify your email</h2>
+        <p class="cb-al-card-sub">Before proceeding, please check your email for a verification link.</p>
     </div>
-</div>
 
-<style>
-body {
-    overflow: hidden;
-}
+    @if (session('resent'))
+        <div class="cb-al-alert is-success" role="status">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>{{ __('A fresh verification link has been sent to your email address.') }}</span>
+        </div>
+    @endif
 
-/* Container */
-.login-container {
-    height: calc(100vh - 70px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-}
+    @if (Route::has('verification.resend'))
+        <form method="POST" action="{{ route('verification.resend') }}" data-cb-loading data-loading="Sending...">
+            @csrf
+            <button type="submit" class="cb-al-submit">
+                <i class="bi bi-send"></i>
+                <span class="cb-al-submit-text">Resend verification email</span>
+                <i class="bi bi-arrow-right cb-al-submit-arrow"></i>
+            </button>
+        </form>
+    @endif
 
-/* Card */
-.login-card {
-    width: 100%;
-    max-width: 520px;
-    min-height: 300px;
-    border-radius: 20px;
-    border: none;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
-    background: #fff;
-}
+    <p class="cb-al-card-sub" style="text-align:center; margin-top:1rem;">
+        {{ __('If you did not receive the email, check your spam folder or request another link.') }}
+    </p>
 
-/* Header */
-.login-header {
-    background: linear-gradient(135deg, #4f46e5, #6366f1);
-    color: #fff;
-    padding: 22px;
-    font-size: 22px;
-    font-weight: 600;
-    border-bottom: none;
-}
-
-/* Body */
-.login-body {
-    padding: 32px 36px;
-    text-align: center;
-    font-size: 15px;
-    color: #555;
-}
-
-/* Button */
-.login-btn {
-    background: linear-gradient(135deg, #6366f1, #4f46e5);
-    border: none;
-    color: #fff;
-    padding: 10px 28px;
-    font-size: 15px;
-    border-radius: 30px;
-    transition: 0.3s;
-    margin-top: 10px;
-}
-
-.login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(99,102,241,0.4);
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-    body {
-        overflow-y: auto;
-    }
-
-    .login-card {
-        max-width: 94%;
-        min-height: auto;
-    }
-}
-</style>
+    <a href="{{ url('/') }}" class="cb-al-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to home
+    </a>
+@endsection
