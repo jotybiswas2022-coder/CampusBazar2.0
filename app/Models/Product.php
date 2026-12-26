@@ -19,9 +19,15 @@ class Product extends Model
         'stock',
         'condition',
         'icon',
+        'image',
         'location',
         'status',
     ];
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? route('media.product', $this->image) : null;
+    }
 
     public function seller(): BelongsTo
     {

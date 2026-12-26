@@ -46,8 +46,12 @@
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        <div style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;">
-                                            <i class="bi {{ $product->icon }}"></i>
+                                        <div style="width:40px;height:40px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;flex-shrink:0;">
+                                            @if($product->image_url)
+                                                <img src="{{ $product->image_url }}" alt="{{ $product->title }}" style="width:100%;height:100%;object-fit:cover;">
+                                            @else
+                                                <i class="bi {{ $product->icon }}"></i>
+                                            @endif
                                         </div>
                                         <a href="{{ route('shop.show', $product) }}" style="color:#0B1220;text-decoration:none;font-weight:600;">
                                             {{ $product->title }}

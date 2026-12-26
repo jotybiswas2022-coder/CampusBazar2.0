@@ -74,9 +74,18 @@
                     <h2 class="cb-panel-title">Your items</h2>
                     @foreach ($items as $item)
                         <div class="d-flex justify-content-between align-items-start gap-2 mb-3" style="font-size:0.88rem;">
-                            <div>
-                                <div style="font-weight:600;color:#0B1220;">{{ $item['product']->title }}</div>
-                                <div style="font-size:0.76rem;color:#94A3B8;">{{ $item['qty'] }} x ৳ {{ number_format($item['product']->price) }}</div>
+                            <div class="d-flex align-items-start gap-2">
+                                <span style="width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;flex-shrink:0;">
+                                    @if($item['product']->image_url)
+                                        <img src="{{ $item['product']->image_url }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                    @else
+                                        <i class="bi {{ $item['product']->icon }}"></i>
+                                    @endif
+                                </span>
+                                <span>
+                                    <div style="font-weight:600;color:#0B1220;">{{ $item['product']->title }}</div>
+                                    <div style="font-size:0.76rem;color:#94A3B8;">{{ $item['qty'] }} x ৳ {{ number_format($item['product']->price) }}</div>
+                                </span>
                             </div>
                             <strong>৳ {{ number_format($item['line']) }}</strong>
                         </div>

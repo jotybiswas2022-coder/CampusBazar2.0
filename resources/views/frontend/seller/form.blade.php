@@ -26,7 +26,7 @@
         <div class="row g-4">
             <div class="col-lg-8">
                 <div class="cb-panel">
-                    <form action="{{ $editing ? route('seller.update', $product) : route('seller.store') }}" method="POST">
+                    <form action="{{ $editing ? route('seller.update', $product) : route('seller.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @if ($editing)
                             @method('PUT')
@@ -105,6 +105,30 @@
                         </div>
 
                         <div class="cb-field">
+                            <label for="image">Product photo</label>
+                            <div class="cb-upload">
+                                <div class="cb-upload-preview" id="cbUploadPreview">
+                                    @if($product->image_url)
+                                        <img src="{{ $product->image_url }}" alt="{{ $product->title }}">
+                                    @else
+                                        <i class="bi bi-image"></i>
+                                    @endif
+                                </div>
+                                <div class="cb-upload-body">
+                                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" class="cb-upload-input">
+                                    <label for="image" class="cb-upload-btn"><i class="bi bi-cloud-arrow-up"></i> Choose photo</label>
+                                    <div class="cb-upload-hint">
+                                        JPG, PNG or WEBP, max 2 MB. Square photo looks best.
+                                        @if($editing && $product->image)
+                                            Upload a new photo to replace the current one.
+                                        @endif
+                                    </div>
+                                    <div class="cb-upload-name" id="cbUploadName">{{ $product->image ? 'Current: ' . $product->image : 'No photo selected' }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cb-field">
                             <label for="description">Description</label>
                             <textarea id="description" name="description" rows="5"
                                       placeholder="Edition, condition, any marks or missing pages..." required>{{ old('description', $product->description) }}</textarea>
@@ -139,4 +163,75 @@
 
     </div>
 </div>
+
+<style>
+    .cb-upload {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        padding: 0.9rem;
+        border: 1.5px dashed #CBD5E1;
+        border-radius: 14px;
+        background: #F8FAFC;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .cb-upload:hover { border-color: #0F766E; background: #F0FDFA; }
+    .cb-upload-preview {
+        width: 84px;
+        height: 84px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: #CCFBF1;
+        color: #0F766E;
+        font-size: 2rem;
+        border: 1px solid #E2E8F0;
+    }
+    .cb-upload-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .cb-upload-body { min-width: 0; }
+    .cb-page .cb-field .cb-upload-input { display: none !important; }
+    .cb-upload-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer;
+        padding: 0.55rem 1rem;
+        border-radius: 10px;
+        border: 1.5px solid #0F766E;
+        color: #0F766E;
+        background: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        margin: 0 !important;
+    }
+    .cb-upload-btn:hover { background: #0F766E; color: #fff; }
+    .cb-upload-hint { font-size: 0.76rem; color: #64748B; margin-top: 0.45rem; line-height: 1.4; }
+    .cb-upload-name { font-size: 0.74rem; color: #0F766E; font-weight: 600; margin-top: 0.3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 575.98px) {
+        .cb-upload { align-items: flex-start; }
+        .cb-upload-preview { width: 68px; height: 68px; font-size: 1.6rem; }
+    }
+</style>
+
+<script>
+    (function () {
+        var input = document.getElementById('image');
+        var preview = document.getElementById('cbUploadPreview');
+        var nameEl = document.getElementById('cbUploadName');
+        if (!input) return;
+        input.addEventListener('change', function () {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            nameEl.textContent = file.name;
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                preview.innerHTML = '<img src="' + e.target.result + '" alt="Preview">';
+            };
+            reader.readAsDataURL(file);
+        });
+    })();
+</script>
 @endsection

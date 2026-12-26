@@ -45,7 +45,18 @@
                     <tbody>
                         @foreach ($items as $item)
                             <tr>
-                                <td style="font-weight:600;">{{ $item->title }}</td>
+                                <td style="font-weight:600;">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span style="width:34px;height:34px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;flex-shrink:0;">
+                                            @if($item->product?->image_url)
+                                                <img src="{{ $item->product->image_url }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                            @else
+                                                <i class="bi {{ $item->product?->icon ?? 'bi-box' }}"></i>
+                                            @endif
+                                        </span>
+                                        <span>{{ $item->title }}</span>
+                                    </div>
+                                </td>
                                 <td>{{ $item->order->code ?? '-' }}</td>
                                 <td>{{ $item->order->buyer->name ?? '-' }}</td>
                                 <td>{{ $item->qty }}</td>

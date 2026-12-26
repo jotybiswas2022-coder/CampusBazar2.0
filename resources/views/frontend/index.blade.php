@@ -107,7 +107,11 @@
                                 <span class="cb-showcase-dots"><i class="bi bi-three-dots"></i></span>
                             </div>
                             <a href="{{ $hero ? route('shop.show', $hero) : route('shop.index') }}" class="cb-showcase-cover" aria-label="{{ $hero->title ?? 'Browse products' }}">
-                                <i class="bi {{ $hero->icon ?? 'bi-book-half' }}"></i>
+                                @if($hero && $hero->image_url)
+                                    <img src="{{ $hero->image_url }}" alt="{{ $hero->title }}">
+                                @else
+                                    <i class="bi {{ $hero->icon ?? 'bi-book-half' }}"></i>
+                                @endif
                             </a>
                             <h3 class="cb-showcase-title">{{ $hero->title ?? 'Your first listing' }}</h3>
                             <p class="cb-showcase-meta">{{ $hero->category->name ?? 'Sell your old books' }} &middot; {{ $hero->location ?? 'Bangladesh' }}</p>
@@ -246,7 +250,11 @@
                     <article class="cb-product">
                         <a href="{{ route('shop.show', $p) }}" class="cb-product-media d-block" style="background: {{ $tile['bg'] }};">
                             <span class="cb-product-badge">{{ $p->condition === 'used' ? 'Used' : 'New' }}</span>
-                            <i class="bi {{ $p->icon }} cb-product-icon" style="color: {{ $tile['fg'] }};"></i>
+                            @if($p->image_url)
+                                <img src="{{ $p->image_url }}" alt="{{ $p->title }}" class="cb-product-img">
+                            @else
+                                <i class="bi {{ $p->icon }} cb-product-icon" style="color: {{ $tile['fg'] }};"></i>
+                            @endif
                         </a>
                         <div class="cb-product-body">
                             <span class="cb-product-cat">{{ $p->category->name ?? 'General' }} &middot; {{ $p->location ?? 'Bangladesh' }}</span>
@@ -802,6 +810,7 @@
     .cb-showcase-cover {
         height: 148px;
         border-radius: 14px;
+        overflow: hidden;
         display: grid;
         place-items: center;
         background: linear-gradient(135deg, #0F766E, #0B1220);
@@ -1185,6 +1194,8 @@
         transform: translateY(-5px);
         box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
     }
+    .cb-showcase-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .cb-product-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cb-product-media {
         position: relative;
         aspect-ratio: 4 / 3;

@@ -101,7 +101,18 @@
                             <tbody>
                                 @foreach ($recentProducts as $product)
                                     <tr>
-                                        <td><a href="{{ route('shop.show', $product) }}">{{ Str::limit($product->title, 26) }}</a></td>
+                                        <td>
+                                            <div style="display:flex;align-items:center;gap:8px;">
+                                                <span style="width:30px;height:30px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#0f3d3a;color:#5eead4;flex-shrink:0;">
+                                                    @if($product->image_url)
+                                                        <img src="{{ $product->image_url }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                                    @else
+                                                        <i class="bi {{ $product->icon }}"></i>
+                                                    @endif
+                                                </span>
+                                                <a href="{{ route('shop.show', $product) }}">{{ Str::limit($product->title, 26) }}</a>
+                                            </div>
+                                        </td>
                                         <td>{{ $product->seller->name ?? '-' }}</td>
                                         <td>৳ {{ number_format($product->price) }}</td>
                                         <td><span class="ad-pill ad-pill-{{ $product->status }}">{{ $product->status }}</span></td>

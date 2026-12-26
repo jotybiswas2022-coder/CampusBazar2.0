@@ -61,5 +61,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/messages/{conversation}', [ChatController::class, 'store'])->name('chat.store');
 });
 
+// Product media (uploaded images)
+Route::get('/media/products/{filename}', [\App\Http\Controllers\MediaController::class, 'product'])
+    ->where('filename', '[A-Za-z0-9._-]+')
+    ->name('media.product');
+
 // Include admin route file
 include('admin.php');

@@ -49,8 +49,19 @@
                         @foreach ($products as $product)
                             <tr>
                                 <td>
-                                    <a href="{{ route('shop.show', $product) }}">{{ $product->title }}</a>
-                                    <div style="font-size:0.72rem;color:#64748b;">{{ ucfirst($product->condition) }}</div>
+                                    <div style="display:flex;align-items:center;gap:8px;">
+                                        <span style="width:36px;height:36px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:#0f3d3a;color:#5eead4;flex-shrink:0;">
+                                            @if($product->image_url)
+                                                <img src="{{ $product->image_url }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                            @else
+                                                <i class="bi {{ $product->icon }}"></i>
+                                            @endif
+                                        </span>
+                                        <span>
+                                            <a href="{{ route('shop.show', $product) }}">{{ $product->title }}</a>
+                                            <div style="font-size:0.72rem;color:#64748b;">{{ ucfirst($product->condition) }}</div>
+                                        </span>
+                                    </div>
                                 </td>
                                 <td>{{ $product->seller->name ?? '-' }}</td>
                                 <td>{{ $product->category->name ?? '-' }}</td>

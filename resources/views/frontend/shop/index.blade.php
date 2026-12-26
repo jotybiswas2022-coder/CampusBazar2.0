@@ -79,7 +79,11 @@
                         <a href="{{ route('shop.show', $product) }}" class="cb-item">
                             <div class="cb-item-media">
                                 <span class="cb-item-badge">{{ $product->condition === 'used' ? 'Used' : 'New' }}</span>
-                                <i class="bi {{ $product->icon }}"></i>
+                                @if($product->image_url)
+                                    <img src="{{ $product->image_url }}" alt="{{ $product->title }}" class="cb-item-img">
+                                @else
+                                    <i class="bi {{ $product->icon }}"></i>
+                                @endif
                             </div>
                             <div class="cb-item-body">
                                 <span class="cb-item-cat">{{ $product->category->name ?? 'General' }}</span>

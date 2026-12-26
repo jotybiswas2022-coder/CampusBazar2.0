@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class SellerProductController extends Controller
 {
@@ -28,6 +30,11 @@ class SellerProductController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
+        unset($data['image']);
+
+        if ($name = $this->storeImage($request)) {
+            $data['image'] = $name;
+        }
 
         Product::create([
             ...$data,
@@ -57,6 +64,11 @@ class SellerProductController extends Controller
         abort_unless($product->seller_id === auth()->id(), 403);
 
         $data = $this->validated($request);
+        unset($data['image']);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $this->storeImage($request, $product->image);
+        }
 
         if ($data['title'] !== $product->title) {
             $data['slug'] = Product::makeSlug($data['title']);
@@ -75,6 +87,10 @@ class SellerProductController extends Controller
     {
         abort_unless($product->seller_id === auth()->id(), 403);
 
+        if ($product->image) {
+            Storage::disk('public')->delete('products/' . $product->image);
+        }
+
         $product->delete();
 
         return redirect()->route('seller.products')->with('success', 'Product deleted.');
@@ -92,6 +108,24 @@ class SellerProductController extends Controller
             'condition' => ['required', 'in:new,used'],
             'location' => ['required', 'string', 'in:' . implode(',', \App\Support\BangladeshLocations::all())],
             'icon' => ['nullable', 'string', 'max:50'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
+    }
+
+    protected function storeImage(Request $request, ?string $old = null): ?string
+    {
+        if (! $request->hasFile('image')) {
+            return null;
+        }
+
+        if ($old) {
+            Storage::disk('public')->delete('products/' . $old);
+        }
+
+        $file = $request->file('image');
+        $name = Str::random(24) . '.' . strtolower($file->getClientOriginalExtension());
+        $file->storeAs('products', $name, 'public');
+
+        return $name;
     }
 }

@@ -17,8 +17,13 @@
         <div class="row g-4">
             <div class="col-lg-5">
                 <div class="cb-panel d-flex align-items-center justify-content-center"
-                     style="background: linear-gradient(140deg, #F0FDFA, #CCFBF1); min-height: 340px; border-radius: 20px;">
-                    <i class="bi {{ $product->icon }}" style="font-size: 7rem; color: #0F766E;"></i>
+                     style="background: linear-gradient(140deg, #F0FDFA, #CCFBF1); min-height: 340px; border-radius: 20px; overflow: hidden; padding: 0;">
+                    @if($product->image_url)
+                        <img src="{{ $product->image_url }}" alt="{{ $product->title }}"
+                             style="width: 100%; height: 100%; max-height: 460px; min-height: 340px; object-fit: cover; display: block;">
+                    @else
+                        <i class="bi {{ $product->icon }}" style="font-size: 7rem; color: #0F766E;"></i>
+                    @endif
                 </div>
             </div>
 
@@ -98,7 +103,13 @@
                 @foreach ($related as $item)
                     <div class="col-6 col-md-3">
                         <a href="{{ route('shop.show', $item) }}" class="cb-item">
-                            <div class="cb-item-media"><i class="bi {{ $item->icon }}"></i></div>
+                            <div class="cb-item-media">
+                                @if($item->image_url)
+                                    <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="cb-item-img">
+                                @else
+                                    <i class="bi {{ $item->icon }}"></i>
+                                @endif
+                            </div>
                             <div class="cb-item-body">
                                 <span class="cb-item-cat">{{ $item->category->name ?? 'General' }}</span>
                                 <h3 class="cb-item-title">{{ $item->title }}</h3>

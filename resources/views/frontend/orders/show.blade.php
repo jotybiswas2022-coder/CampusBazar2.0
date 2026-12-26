@@ -38,13 +38,24 @@
                             @foreach ($order->items as $item)
                                 <tr>
                                     <td>
-                                        @if ($item->product)
-                                            <a href="{{ route('shop.show', $item->product) }}" style="color:#0B1220;text-decoration:none;font-weight:600;">
-                                                {{ $item->title }}
-                                            </a>
-                                        @else
-                                            <span style="font-weight:600;">{{ $item->title }}</span>
-                                        @endif
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span style="width:38px;height:38px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#F0FDFA;color:#0F766E;flex-shrink:0;">
+                                                @if($item->product?->image_url)
+                                                    <img src="{{ $item->product->image_url }}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                                @else
+                                                    <i class="bi {{ $item->product?->icon ?? 'bi-box' }}"></i>
+                                                @endif
+                                            </span>
+                                            <span>
+                                            @if ($item->product)
+                                                <a href="{{ route('shop.show', $item->product) }}" style="color:#0B1220;text-decoration:none;font-weight:600;">
+                                                    {{ $item->title }}
+                                                </a>
+                                            @else
+                                                <span style="font-weight:600;">{{ $item->title }}</span>
+                                            @endif
+                                            </span>
+                                        </div>
                                     </td>
                                     <td>{{ $item->seller->name ?? 'Campus Bazar' }}</td>
                                     <td>৳ {{ number_format($item->price) }}</td>

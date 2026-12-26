@@ -261,6 +261,13 @@
         color: #0F766E;
         font-size: 2.6rem;
         position: relative;
+        overflow: hidden;
+    }
+    .cb-item-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
     }
     .cb-item-media     .cb-item-badge {
         position: absolute;
