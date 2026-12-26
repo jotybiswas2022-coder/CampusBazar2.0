@@ -192,20 +192,34 @@
                 <a href="{{ route('shop.index') }}" class="cb-link">View all categories <i class="bi bi-arrow-right"></i></a>
             </div>
 
-            <div class="row g-3 g-lg-4">
+            @if($categories->count())
+            <div class="cb-cat-grid">
                 @foreach ($categories as $i => $cat)
                 @php $tile = $tiles[$i % count($tiles)]; @endphp
-                <div class="col-6 col-md-4 col-lg-2">
-                    <a href="{{ route('shop.index', ['category' => $cat->slug]) }}" class="cb-cat">
-                        <span class="cb-cat-icon" style="background: {{ $tile['bg'] }}; color: {{ $tile['fg'] }};">
-                            <i class="bi {{ $cat->icon }} "></i>
-                        </span>
+                @if($i === 0)
+                <a href="{{ route('shop.index', ['category' => $cat->slug]) }}" class="cb-cat-feature">
+                    <span class="cb-cat-feature-glow"></span>
+                    <span class="cb-cat-feature-badge"><i class="bi bi-fire"></i> Most popular</span>
+                    <span class="cb-cat-feature-icon"><i class="bi {{ $cat->icon }}"></i></span>
+                    <span class="cb-cat-feature-name">{{ $cat->name }}</span>
+                    <span class="cb-cat-feature-count">{{ $cat->products_count }} items available</span>
+                    <span class="cb-cat-feature-cta">Browse category <i class="bi bi-arrow-right"></i></span>
+                </a>
+                @else
+                <a href="{{ route('shop.index', ['category' => $cat->slug]) }}" class="cb-cat-card">
+                    <span class="cb-cat-icon" style="background: {{ $tile['bg'] }}; color: {{ $tile['fg'] }};">
+                        <i class="bi {{ $cat->icon }}"></i>
+                    </span>
+                    <span class="cb-cat-info">
                         <span class="cb-cat-name">{{ $cat->name }}</span>
                         <span class="cb-cat-count">{{ $cat->products_count }} items</span>
-                    </a>
-                </div>
+                    </span>
+                    <span class="cb-cat-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                </a>
+                @endif
                 @endforeach
             </div>
+            @endif
         </div>
     </section>
 
@@ -931,44 +945,205 @@
     }
     .cb-trust-item small { font-size: 0.73rem; color: var(--cb-muted); }
 
-    /* ---------- Categories ---------- */
-    .cb-cat {
+    /* ---------- Categories (bento) ---------- */
+    .cb-cat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem;
+    }
+
+    /* feature card */
+    .cb-cat-feature {
+        grid-column: span 2;
+        position: relative;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
+        min-height: 220px;
+        padding: 1.75rem 1.9rem;
+        border-radius: 22px;
+        text-decoration: none;
+        background: linear-gradient(135deg, #0B1220 0%, #0F3D3A 55%, #0F766E 100%);
+        color: #fff;
+        box-shadow: 0 18px 40px rgba(7, 42, 39, 0.25);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cb-cat-feature:hover {
+        transform: translateY(-4px);
+        color: #fff;
+        box-shadow: 0 26px 54px rgba(7, 42, 39, 0.35);
+    }
+    .cb-cat-feature-glow {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        top: -140px;
+        right: -80px;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.5), rgba(245, 158, 11, 0) 70%);
+        pointer-events: none;
+    }
+    .cb-cat-feature-badge {
+        position: relative;
+        display: inline-flex;
         align-items: center;
-        text-align: center;
-        gap: 0.35rem;
-        height: 100%;
-        padding: 1.4rem 0.75rem 1.2rem;
-        border-radius: 16px;
+        gap: 0.3rem;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #0F172A;
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+    .cb-cat-feature-icon {
+        position: relative;
+        width: 58px;
+        height: 58px;
+        border-radius: 17px;
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(8px);
+        color: #FCD34D;
+        margin: 1rem 0 0.75rem;
+        transition: transform 0.3s ease;
+    }
+    .cb-cat-feature:hover .cb-cat-feature-icon { transform: scale(1.08) rotate(-5deg); }
+    .cb-cat-feature-name {
+        position: relative;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 0.25rem;
+    }
+    .cb-cat-feature-count {
+        position: relative;
+        font-size: 0.82rem;
+        color: #A7F3D0;
+        margin-bottom: 1rem;
+    }
+    .cb-cat-feature-cta {
+        position: relative;
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #0F172A;
+        background: #F59E0B;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+        transition: gap 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cb-cat-feature:hover .cb-cat-feature-cta {
+        gap: 0.7rem;
+        box-shadow: 0 12px 24px rgba(245, 158, 11, 0.45);
+    }
+
+    /* small category cards */
+    .cb-cat-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-height: 104px;
+        padding: 1.05rem 1.1rem;
+        border-radius: 18px;
         background: #fff;
         border: 1px solid var(--cb-line);
         text-decoration: none;
+        position: relative;
+        overflow: hidden;
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .cb-cat:hover {
+    .cb-cat-card::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, #F59E0B, #0F766E);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.3s ease;
+    }
+    .cb-cat-card:hover {
         transform: translateY(-4px);
         border-color: #99F6E4;
-        box-shadow: 0 16px 34px rgba(15, 118, 110, 0.12);
+        box-shadow: 0 18px 38px rgba(15, 118, 110, 0.13);
     }
+    .cb-cat-card:hover::before { transform: scaleY(1); }
     .cb-cat-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
         display: grid;
         place-items: center;
-        font-size: 1.35rem;
-        margin-bottom: 0.4rem;
+        font-size: 1.25rem;
+        flex-shrink: 0;
         transition: transform 0.25s ease;
     }
-    .cb-cat:hover .cb-cat-icon { transform: scale(1.08) rotate(-4deg); }
+    .cb-cat-card:hover .cb-cat-icon { transform: scale(1.08) rotate(-4deg); }
+    .cb-cat-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        min-width: 0;
+    }
     .cb-cat-name {
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         font-weight: 700;
         color: var(--cb-ink);
-        line-height: 1.3;
+        line-height: 1.25;
     }
-    .cb-cat-count { font-size: 0.74rem; color: var(--cb-muted); }
+    .cb-cat-count {
+        font-size: 0.74rem;
+        color: var(--cb-muted);
+    }
+    .cb-cat-arrow {
+        margin-left: auto;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        background: #F8FAFC;
+        border: 1px solid var(--cb-line);
+        color: var(--cb-muted);
+        font-size: 0.85rem;
+        transition: all 0.25s ease;
+    }
+    .cb-cat-card:hover .cb-cat-arrow {
+        background: var(--cb-primary);
+        border-color: var(--cb-primary);
+        color: #fff;
+        transform: rotate(45deg);
+    }
+
+    @media (max-width: 991.98px) {
+        .cb-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cb-cat-feature { grid-column: span 2; min-height: 200px; }
+    }
+    @media (max-width: 575.98px) {
+        .cb-cat-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+        .cb-cat-feature { grid-column: auto; min-height: 0; padding: 1.35rem 1.25rem; }
+        .cb-cat-feature-icon { width: 48px; height: 48px; font-size: 1.3rem; border-radius: 14px; margin: 0.85rem 0 0.6rem; }
+        .cb-cat-feature-cta { margin-top: 0.35rem; }
+        .cb-cat-card { min-height: 0; padding: 0.85rem 0.9rem; }
+        .cb-cat-icon { width: 42px; height: 42px; font-size: 1.1rem; border-radius: 12px; }
+        .cb-cat-name { font-size: 0.88rem; }
+        .cb-cat-arrow { width: 28px; height: 28px; font-size: 0.78rem; }
+    }
 
     /* ---------- Tabs ---------- */
     .cb-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
