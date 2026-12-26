@@ -25,14 +25,19 @@
 
     <!-- ================= HERO ================= -->
     <section class="cb-hero">
-        <div class="cb-hero-glow cb-hero-glow--1"></div>
-        <div class="cb-hero-glow cb-hero-glow--2"></div>
+        <div class="cb-hero-bg" aria-hidden="true">
+            <span class="cb-orb cb-orb--1"></span>
+            <span class="cb-orb cb-orb--2"></span>
+            <span class="cb-orb cb-orb--3"></span>
+            <div class="cb-hero-grid"></div>
+        </div>
         <div class="container position-relative">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center g-4 g-lg-5">
 
                 <div class="col-lg-6">
                     <span class="cb-eyebrow">
-                        <i class="bi bi-stars"></i> Trusted by 12,000+ students
+                        <i class="bi bi-stars"></i>
+                        <span>Bangladesh's student marketplace</span>
                     </span>
 
                     <h1 class="cb-hero-title">
@@ -55,7 +60,7 @@
                                     <option value="{{ $cat->slug }}">{{ $cat->name }}</option>
                                 @endforeach
                             </select>
-                            <button type="submit">Search</button>
+                            <button type="submit"><i class="bi bi-arrow-right"></i><span>Search</span></button>
                         </div>
                         <div class="cb-search-tags">
                             <span>Popular:</span>
@@ -64,6 +69,15 @@
                             <a href="{{ route('shop.index', ['q' => 'Calculator']) }}">Calculator</a>
                         </div>
                     </form>
+
+                    <div class="cb-hero-cta">
+                        <a href="{{ route('shop.index') }}" class="cb-btn cb-btn--amber">
+                            <i class="bi bi-bag-check"></i> Shop now
+                        </a>
+                        <a href="{{ auth()->check() ? route('seller.create') : route('register') }}" class="cb-btn cb-btn--glass">
+                            <i class="bi bi-tag"></i> Sell an item
+                        </a>
+                    </div>
 
                     <div class="cb-stats">
                         <div class="cb-stat">
@@ -84,6 +98,7 @@
                 <div class="col-lg-6">
                     <div class="cb-hero-visual">
                         <div class="cb-hero-ring"></div>
+                        <div class="cb-hero-ring cb-hero-ring--2"></div>
 
                         @php $hero = $products->first(); @endphp
                         <div class="cb-showcase">
@@ -91,11 +106,11 @@
                                 <span class="cb-showcase-chip"><i class="bi bi-patch-check-fill"></i> Student seller</span>
                                 <span class="cb-showcase-dots"><i class="bi bi-three-dots"></i></span>
                             </div>
-                            <div class="cb-showcase-cover">
+                            <a href="{{ $hero ? route('shop.show', $hero) : route('shop.index') }}" class="cb-showcase-cover" aria-label="{{ $hero->title ?? 'Browse products' }}">
                                 <i class="bi {{ $hero->icon ?? 'bi-book-half' }}"></i>
-                            </div>
+                            </a>
                             <h3 class="cb-showcase-title">{{ $hero->title ?? 'Your first listing' }}</h3>
-                            <p class="cb-showcase-meta">{{ $hero->category->name ?? 'Sell your old books' }} &middot; {{ $hero->seller->name ?? 'Campus Bazar' }}</p>
+                            <p class="cb-showcase-meta">{{ $hero->category->name ?? 'Sell your old books' }} &middot; {{ $hero->location ?? 'Bangladesh' }}</p>
                             <div class="cb-showcase-foot">
                                 <span class="cb-showcase-price">৳ {{ number_format($hero->price ?? 0) }}</span>
                                 @if($hero && $hero->old_price)
@@ -114,7 +129,7 @@
                         </div>
 
                         <div class="cb-float cb-float--delivery">
-                            <div class="cb-float-icon cb-float-icon--green"><i class="bi bi-truck"></i></div>
+                            <div class="cb-float-icon cb-float-icon--teal"><i class="bi bi-truck"></i></div>
                             <div>
                                 <strong>Free delivery</strong>
                                 <small>Inside campus</small>
@@ -501,56 +516,82 @@
     .cb-hero {
         position: relative;
         overflow: hidden;
-        padding: 4.5rem 0 4rem;
+        padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
         background:
-            radial-gradient(1200px 500px at 85% -10%, #CCFBF1 0%, rgba(204, 251, 241, 0) 60%),
-            linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+            radial-gradient(900px 420px at 88% -10%, rgba(45, 212, 191, 0.3), transparent 60%),
+            radial-gradient(720px 380px at 6% 110%, rgba(245, 158, 11, 0.16), transparent 60%),
+            linear-gradient(150deg, #072A27 0%, #0B1220 55%, #0A2F2B 100%);
+        color: #fff;
     }
-    .cb-hero-glow {
+    .cb-hero-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .cb-orb {
         position: absolute;
         border-radius: 50%;
-        filter: blur(70px);
-        opacity: 0.55;
-        pointer-events: none;
+        filter: blur(80px);
+        opacity: 0.5;
     }
-    .cb-hero-glow--1 {
-        width: 380px; height: 380px;
-        background: #99F6E4;
-        top: -120px; right: 8%;
-    }
-    .cb-hero-glow--2 {
-        width: 300px; height: 300px;
-        background: #FDE9B5;
-        bottom: -140px; left: -60px;
+    .cb-orb--1 { width: 420px; height: 420px; background: #14B8A6; top: -180px; right: -80px; }
+    .cb-orb--2 { width: 360px; height: 360px; background: #F59E0B; bottom: -200px; left: -100px; opacity: 0.26; }
+    .cb-orb--3 { width: 260px; height: 260px; background: #0F766E; top: 30%; left: 42%; opacity: 0.22; }
+    .cb-hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%);
+        mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%);
     }
 
     .cb-eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 0.45rem;
-        padding: 0.42rem 0.85rem;
+        gap: 0.5rem;
+        padding: 0.4rem 0.95rem 0.4rem 0.45rem;
         border-radius: 999px;
-        background: #fff;
-        border: 1px solid var(--cb-line);
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
-        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        font-size: 0.78rem;
         font-weight: 600;
-        color: var(--cb-text);
+        color: #E2F5F2;
     }
-    .cb-eyebrow i { color: var(--cb-amber); }
+    .cb-eyebrow i {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        color: #0B1220;
+        font-size: 0.7rem;
+    }
 
     .cb-hero-title {
-        font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+        font-size: clamp(2.15rem, 4.8vw, 3.7rem);
         font-weight: 800;
-        line-height: 1.08;
-        color: var(--cb-ink);
-        margin: 1.1rem 0 1rem;
+        line-height: 1.06;
+        color: #fff;
+        margin: 1.25rem 0 1rem;
+        letter-spacing: -0.03em;
     }
     .cb-mark {
         position: relative;
         z-index: 0;
         display: inline-block;
-        color: var(--cb-primary);
+        background: linear-gradient(120deg, #FDE68A 0%, #F59E0B 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: #FBBF24;
         white-space: nowrap;
     }
     .cb-mark::after {
@@ -558,124 +599,154 @@
         position: absolute;
         left: 0;
         right: 0;
-        bottom: 0.06em;
-        height: 0.28em;
+        bottom: 0.02em;
+        height: 0.22em;
         border-radius: 4px;
-        background: rgba(251, 191, 36, 0.55);
+        background: linear-gradient(90deg, rgba(245, 158, 11, 0.55), rgba(45, 212, 191, 0.35));
         z-index: -1;
+        filter: blur(5px);
     }
 
     .cb-hero-sub {
-        font-size: 1.02rem;
-        line-height: 1.7;
-        color: var(--cb-muted);
-        max-width: 46ch;
-        margin-bottom: 1.75rem;
+        font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+        line-height: 1.75;
+        color: #C7D8D5;
+        max-width: 48ch;
+        margin-bottom: 1.9rem;
     }
 
     .cb-search-box {
         display: flex;
         align-items: center;
         gap: 0.4rem;
-        background: #fff;
-        border: 1px solid var(--cb-line);
-        border-radius: 16px;
-        padding: 0.45rem 0.45rem 0.45rem 1rem;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
-        max-width: 560px;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 18px;
+        padding: 0.5rem 0.5rem 0.5rem 1.05rem;
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        max-width: 580px;
     }
-    .cb-search-icon { color: var(--cb-muted); font-size: 1.05rem; }
+    .cb-search-icon { color: #64748B; font-size: 1.05rem; }
     .cb-search-box input {
         flex: 1;
         min-width: 0;
         border: 0;
         outline: none;
         font-size: 0.92rem;
-        padding: 0.55rem 0.4rem;
-        color: var(--cb-text);
+        padding: 0.58rem 0.45rem;
+        color: #1E293B;
         background: transparent;
     }
+    .cb-search-box input::placeholder { color: #94A3B8; }
     .cb-search-box select {
         border: 0;
-        border-left: 1px solid var(--cb-line);
+        border-left: 1px solid #E2E8F0;
         background: transparent;
-        padding: 0.4rem 0.5rem 0.4rem 0.75rem;
-        font-size: 0.85rem;
-        color: var(--cb-text);
+        padding: 0.42rem 0.5rem 0.42rem 0.8rem;
+        font-size: 0.84rem;
+        color: #334155;
         outline: none;
         max-width: 150px;
     }
     .cb-search-box button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
         border: 0;
-        border-radius: 12px;
-        padding: 0.7rem 1.2rem;
-        background: linear-gradient(135deg, var(--cb-primary), var(--cb-primary-dark));
-        color: #fff;
-        font-weight: 600;
+        border-radius: 13px;
+        padding: 0.74rem 1.25rem;
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        color: #0B1220;
+        font-weight: 700;
         font-size: 0.88rem;
-        transition: filter 0.2s ease;
+        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .cb-search-box button:hover { filter: brightness(1.08); }
+    .cb-search-box button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
+    }
 
     .cb-search-tags {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 0.5rem;
-        margin-top: 0.75rem;
-        font-size: 0.8rem;
-        color: var(--cb-muted);
+        margin-top: 0.85rem;
+        font-size: 0.78rem;
+        color: #9FB8B3;
     }
     .cb-search-tags a {
         text-decoration: none;
-        color: var(--cb-text);
-        background: #fff;
-        border: 1px solid var(--cb-line);
+        color: #E2F5F2;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 999px;
-        padding: 0.22rem 0.7rem;
+        padding: 0.24rem 0.72rem;
         transition: all 0.2s ease;
     }
     .cb-search-tags a:hover {
-        border-color: var(--cb-primary);
-        color: var(--cb-primary);
+        border-color: #F59E0B;
+        color: #FBBF24;
+        background: rgba(245, 158, 11, 0.1);
     }
+
+    .cb-hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 1.5rem;
+    }
+    .cb-hero .cb-btn--amber { color: #0B1220; }
+    .cb-btn--glass {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    .cb-btn--glass:hover { background: rgba(255, 255, 255, 0.16); }
 
     .cb-stats {
         display: flex;
-        gap: 2rem;
-        margin-top: 2.25rem;
+        gap: clamp(1.1rem, 3vw, 2.2rem);
+        margin-top: 2.2rem;
         padding-top: 1.5rem;
-        border-top: 1px solid var(--cb-line);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
         max-width: 520px;
     }
     .cb-stat strong {
         display: block;
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.3rem;
-        color: var(--cb-ink);
+        font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+        color: #fff;
         line-height: 1.2;
     }
-    .cb-stat span {
-        font-size: 0.78rem;
-        color: var(--cb-muted);
-    }
+    .cb-stat span { font-size: 0.76rem; color: #9FB8B3; }
 
     /* Hero visual */
     .cb-hero-visual {
         position: relative;
-        min-height: 430px;
+        min-height: 480px;
         display: grid;
         place-items: center;
     }
     .cb-hero-ring {
         position: absolute;
-        width: min(430px, 88%);
+        width: min(430px, 86%);
         aspect-ratio: 1;
         border-radius: 50%;
-        background: linear-gradient(145deg, #CCFBF1, #CCFBF1 55%, #FEF3C7);
-        box-shadow: inset 0 0 0 18px rgba(255, 255, 255, 0.65);
+        background: linear-gradient(145deg, rgba(45, 212, 191, 0.28), rgba(15, 118, 110, 0.18) 55%, rgba(245, 158, 11, 0.22));
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 80px rgba(20, 184, 166, 0.25);
         animation: cb-pulse 7s ease-in-out infinite;
     }
+    .cb-hero-ring--2 {
+        width: min(330px, 66%);
+        background: transparent;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        box-shadow: none;
+        animation: cb-spin 40s linear infinite;
+    }
+    @keyframes cb-spin { to { transform: rotate(360deg); } }
     @keyframes cb-pulse {
         0%, 100% { transform: scale(1); }
         50% { transform: scale(1.03); }
@@ -683,13 +754,14 @@
 
     .cb-showcase {
         position: relative;
-        width: min(300px, 78%);
+        width: min(290px, 74%);
         background: #fff;
-        border-radius: 22px;
-        padding: 1.1rem 1.2rem 1.25rem;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+        border-radius: 24px;
+        padding: 1.1rem 1.2rem 1.3rem;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
         transform: rotate(-3deg);
         animation: cb-float-card 6s ease-in-out infinite;
+        color: #1E293B;
     }
     @keyframes cb-float-card {
         0%, 100% { transform: rotate(-3deg) translateY(0); }
@@ -707,7 +779,7 @@
         gap: 0.3rem;
         font-size: 0.7rem;
         font-weight: 700;
-        color: var(--cb-green);
+        color: #15803D;
         background: #DCFCE7;
         border-radius: 999px;
         padding: 0.28rem 0.6rem;
@@ -722,6 +794,8 @@
         color: #5EEAD4;
         font-size: 3.4rem;
         margin-bottom: 0.9rem;
+        text-decoration: none;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
     .cb-showcase-title {
         font-size: 1.05rem;
@@ -765,10 +839,10 @@
         display: flex;
         align-items: center;
         gap: 0.6rem;
-        background: #fff;
+        background: rgba(255, 255, 255, 0.96);
         border-radius: 14px;
         padding: 0.6rem 0.85rem;
-        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
         font-size: 0.78rem;
         z-index: 2;
     }
@@ -783,20 +857,21 @@
         font-size: 0.95rem;
     }
     .cb-float-icon--amber { background: #FEF3C7; color: #B45309; }
+    .cb-float-icon--teal { background: #CCFBF1; color: #0F766E; }
     .cb-float-icon--green { background: #DCFCE7; color: #15803D; }
     .cb-float--rating {
-        top: -1%;
-        left: -8%;
+        top: 2%;
+        left: -4%;
         animation: cb-bob 5s ease-in-out infinite;
     }
     .cb-float--delivery {
-        bottom: 16%;
-        right: 0;
+        bottom: 18%;
+        right: -2%;
         animation: cb-bob 6s ease-in-out 0.8s infinite;
     }
     .cb-float--students {
-        bottom: 0;
-        left: 6%;
+        bottom: 4%;
+        left: 4%;
         flex-direction: column;
         align-items: flex-start;
         gap: 0.4rem;
@@ -1279,10 +1354,11 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 991.98px) {
-        .cb-hero { padding: 2.75rem 0 3rem; }
-        .cb-hero-visual { min-height: 400px; margin-top: 1rem; }
-        .cb-float--rating { top: -2%; left: -2%; }
-        .cb-float--delivery { right: 2%; }
+        .cb-hero { padding: 2.75rem 0 3.25rem; }
+        .cb-hero-visual { min-height: 440px; margin-top: 0.5rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+        .cb-float--rating { top: 2%; left: 2%; }
+        .cb-float--delivery { right: 2%; bottom: 16%; }
+        .cb-float--students { left: 2%; bottom: 2%; }
         .cb-section { padding: 3.25rem 0; }
         .cb-deal { padding: 2rem 1.5rem; }
         .cb-deal-card:nth-child(2) { transform: none; }
@@ -1290,20 +1366,36 @@
         .cb-deal-card { max-width: 200px; }
     }
 
+    @media (max-width: 767.98px) {
+        .cb-hero-visual { min-height: 400px; }
+        .cb-showcase { width: min(260px, 72%); }
+    }
+
     @media (max-width: 575.98px) {
+        .cb-hero { padding: 2.25rem 0 2.75rem; }
         .cb-hero-title { font-size: 2rem; }
-        .cb-search-box { flex-wrap: wrap; padding: 0.75rem; gap: 0.5rem; }
-        .cb-search-box input { width: 100%; flex: 1 0 100%; padding-left: 0.25rem; }
-        .cb-search-box select { flex: 1; max-width: none; border-left: 0; }
-        .cb-search-box button { flex: 1; }
+        .cb-mark { white-space: normal; }
+        .cb-hero-sub { margin-bottom: 1.4rem; }
+        .cb-search-box { flex-wrap: wrap; padding: 0.65rem; gap: 0.45rem; border-radius: 16px; }
+        .cb-search-box input { width: 100%; flex: 1 0 100%; padding: 0.55rem 0.45rem; }
+        .cb-search-box select { flex: 1; max-width: none; border-left: 0; padding: 0.5rem 0.4rem; }
+        .cb-search-box button { flex: 1; justify-content: center; padding: 0.7rem 1rem; }
         .cb-search-icon { display: none; }
-        .cb-stats { gap: 1.25rem; justify-content: space-between; }
+        .cb-hero-cta { gap: 0.5rem; margin-top: 1.25rem; }
+        .cb-hero-cta .cb-btn { flex: 1 1 calc(50% - 0.5rem); justify-content: center; padding: 0.7rem 0.9rem; font-size: 0.84rem; }
+        .cb-stats { gap: 1rem; justify-content: space-between; margin-top: 1.6rem; padding-top: 1.2rem; }
         .cb-stat strong { font-size: 1.1rem; }
-        .cb-hero-visual { min-height: 380px; }
-        .cb-showcase { width: 82%; }
+        .cb-hero-visual { min-height: 360px; margin-top: 0.25rem; }
+        .cb-showcase { width: min(230px, 70%); padding: 0.9rem 1rem 1.05rem; border-radius: 20px; }
+        .cb-showcase-cover { height: 120px; font-size: 2.8rem; }
+        .cb-showcase-title { font-size: 0.95rem; }
+        .cb-float { padding: 0.45rem 0.6rem; font-size: 0.72rem; }
+        .cb-float strong { font-size: 0.78rem; }
+        .cb-float small { font-size: 0.64rem; }
+        .cb-float-icon { width: 28px; height: 28px; font-size: 0.8rem; }
         .cb-float--students { display: none; }
-        .cb-float--rating { top: -2%; left: 0; }
-        .cb-float--delivery { bottom: 6%; }
+        .cb-float--rating { top: 0; left: 0; }
+        .cb-float--delivery { bottom: 2%; right: 0; }
         .cb-news { padding: 1.5rem; }
         .cb-news-form { flex-direction: column; }
         .cb-section-head { margin-bottom: 1.5rem; }
