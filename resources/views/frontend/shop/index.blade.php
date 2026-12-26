@@ -29,17 +29,25 @@
 
         <form method="GET" action="{{ route('shop.index') }}" class="mb-4">
             <div class="row g-2">
-                <div class="col-lg-5">
+                <div class="col-lg-4">
                     <input type="search" name="q" value="{{ request('q') }}" placeholder="Search products..."
                            class="form-control" style="border-radius:10px; padding:0.65rem 0.9rem; border-color:#E2E8F0;">
                 </div>
-                <div class="col-6 col-lg-3">
+                <div class="col-6 col-lg-2">
                     <select name="category" class="form-select" style="border-radius:10px; padding:0.65rem 0.9rem; border-color:#E2E8F0;">
                         <option value="">All categories</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->slug }}" @selected(request('category') === $cat->slug)>
                                 {{ $cat->name }} ({{ $cat->products_count }})
                             </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <select name="location" class="form-select" style="border-radius:10px; padding:0.65rem 0.9rem; border-color:#E2E8F0;">
+                        <option value="">All locations</option>
+                        @foreach ($locations as $loc)
+                            <option value="{{ $loc }}" @selected($selectedLocation === $loc)>{{ $loc }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -77,7 +85,8 @@
                                 <span class="cb-item-cat">{{ $product->category->name ?? 'General' }}</span>
                                 <h3 class="cb-item-title">{{ $product->title }}</h3>
                                 <div class="cb-item-meta">
-                                    <i class="bi bi-person"></i> {{ $product->seller->name ?? 'Campus Bazar' }}
+                                    <i class="bi bi-geo-alt"></i> {{ $product->location ?? 'Bangladesh' }}
+                                    &middot; <i class="bi bi-person"></i> {{ $product->seller->name ?? 'Campus Bazar' }}
                                 </div>
                                 <div class="cb-item-price">
                                     <strong>৳ {{ number_format($product->price) }}</strong>

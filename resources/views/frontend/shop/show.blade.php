@@ -50,6 +50,7 @@
                 <p style="color:#475569; line-height:1.75;">{{ $product->description }}</p>
 
                 <div class="d-flex flex-wrap gap-3 mb-3" style="font-size:0.85rem; color:#64748B;">
+                    <span><i class="bi bi-geo-alt"></i> {{ $product->location ?? 'Bangladesh' }}</span>
                     <span><i class="bi bi-box-seam"></i> {{ $product->stock }} in stock</span>
                     <span><i class="bi bi-truck"></i> {{ $product->price >= 1000 ? 'Free' : '৳ 60' }} campus delivery</span>
                     <span><i class="bi bi-cash-coin"></i> Cash on delivery</span>

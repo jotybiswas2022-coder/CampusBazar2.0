@@ -27,6 +27,10 @@ class ShopController extends Controller
             });
         }
 
+        if ($request->filled('location')) {
+            $query->where('location', $request->input('location'));
+        }
+
         match ($request->input('sort')) {
             'price_low' => $query->orderBy('price'),
             'price_high' => $query->orderByDesc('price'),
@@ -35,8 +39,10 @@ class ShopController extends Controller
 
         $products = $query->paginate(12)->withQueryString();
         $categories = Category::withCount('products')->orderBy('name')->get();
+        $locations = \App\Support\BangladeshLocations::all();
+        $selectedLocation = $request->input('location');
 
-        return view('frontend.shop.index', compact('products', 'categories'));
+        return view('frontend.shop.index', compact('products', 'categories', 'locations', 'selectedLocation'));
     }
 
     public function show(Product $product)

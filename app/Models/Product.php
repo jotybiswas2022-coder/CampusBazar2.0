@@ -19,6 +19,7 @@ class Product extends Model
         'stock',
         'condition',
         'icon',
+        'location',
         'status',
     ];
 

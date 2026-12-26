@@ -37,6 +37,7 @@
                             <th>Product</th>
                             <th>Seller</th>
                             <th>Category</th>
+                            <th>Location</th>
                             <th>Price</th>
                             <th>Stock</th>
                             <th>Status</th>
@@ -53,6 +54,7 @@
                                 </td>
                                 <td>{{ $product->seller->name ?? '-' }}</td>
                                 <td>{{ $product->category->name ?? '-' }}</td>
+                                <td>{{ $product->location ?? '-' }}</td>
                                 <td>৳ {{ number_format($product->price) }}</td>
                                 <td>{{ $product->stock }}</td>
                                 <td><span class="ad-pill ad-pill-{{ $product->status }}">{{ $product->status }}</span></td>

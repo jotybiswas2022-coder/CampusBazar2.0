@@ -90,6 +90,7 @@ class SellerProductController extends Controller
             'old_price' => ['nullable', 'integer', 'min:1', 'max:1000000', 'gte:price'],
             'stock' => ['required', 'integer', 'min:1', 'max:10000'],
             'condition' => ['required', 'in:new,used'],
+            'location' => ['required', 'string', 'in:' . implode(',', \App\Support\BangladeshLocations::all())],
             'icon' => ['nullable', 'string', 'max:50'],
         ]);
     }

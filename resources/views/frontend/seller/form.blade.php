@@ -61,6 +61,17 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="cb-field">
+                                    <label for="location">Location (Bangladesh)</label>
+                                    <select id="location" name="location" required>
+                                        <option value="">Choose your district</option>
+                                        @foreach (\App\Support\BangladeshLocations::all() as $loc)
+                                            <option value="{{ $loc }}" @selected(old('location', $product->location) === $loc)>{{ $loc }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="row">

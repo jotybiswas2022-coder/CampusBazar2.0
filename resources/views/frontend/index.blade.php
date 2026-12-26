@@ -220,7 +220,7 @@
                             <i class="bi {{ $p->icon }} cb-product-icon" style="color: {{ $tile['fg'] }};"></i>
                         </a>
                         <div class="cb-product-body">
-                            <span class="cb-product-cat">{{ $p->category->name ?? 'General' }}</span>
+                            <span class="cb-product-cat">{{ $p->category->name ?? 'General' }} &middot; {{ $p->location ?? 'Bangladesh' }}</span>
                             <h3 class="cb-product-title">
                                 <a href="{{ route('shop.show', $p) }}" style="color: inherit; text-decoration: none;">{{ $p->title }}</a>
                             </h3>
