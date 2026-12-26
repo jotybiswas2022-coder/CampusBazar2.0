@@ -22,7 +22,7 @@
                 <div class="ad-table-wrap">
                     <table class="ad-table">
                         <thead>
-                            <tr><th>Item</th><th>Seller</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+                            <tr><th>Item</th><th>Seller</th><th>Price</th><th>Qty</th><th>Total</th><th>Sale</th></tr>
                         </thead>
                         <tbody>
                             @foreach ($order->items as $item)
@@ -43,6 +43,15 @@
                                     <td>৳ {{ number_format($item->price) }}</td>
                                     <td>{{ $item->qty }}</td>
                                     <td>৳ {{ number_format($item->subtotal) }}</td>
+                                    <td>
+                                        @if ($item->isSold())
+                                            <span class="ad-pill ad-pill-delivered">Sold</span>
+                                        @elseif ($order->status === 'cancelled')
+                                            <span class="ad-pill ad-pill-cancelled">Cancelled</span>
+                                        @else
+                                            <span class="ad-pill ad-pill-pending">Seller pending</span>
+                                        @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -84,7 +93,7 @@
                     <button type="submit" class="ad-btn ad-btn-primary w-100">Update order</button>
                 </form>
                 <p style="font-size:0.75rem;color:#64748b;margin:0.75rem 0 0;">
-                    Cancel puts the stock back to the seller.
+                    A product becomes sold after its seller confirms the sale. Cancelling an order puts confirmed stock back to the seller.
                 </p>
             </div>
 

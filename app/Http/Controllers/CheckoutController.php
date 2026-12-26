@@ -91,11 +91,8 @@ class CheckoutController extends Controller
                     'subtotal' => $product->price * $qty,
                 ]);
 
-                $product->stock = max(0, $product->stock - $qty);
-                if ($product->stock === 0) {
-                    $product->status = 'sold';
-                }
-                $product->save();
+                // The item stays on sale until its seller confirms that it is sold.
+                // Stock and status change in OrderController::confirmSale().
             }
 
             return $order;

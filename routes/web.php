@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
 
     // Seller area
     Route::get('/sales', [OrderController::class, 'sales'])->name('orders.sales');
+    Route::post('/sales/{item}/confirm', [OrderController::class, 'confirmSale'])->name('sales.confirm');
     Route::get('/sell', [SellerProductController::class, 'index'])->name('seller.products');
     Route::get('/sell/create', [SellerProductController::class, 'create'])->name('seller.create');
     Route::post('/sell', [SellerProductController::class, 'store'])->name('seller.store');

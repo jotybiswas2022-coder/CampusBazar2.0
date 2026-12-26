@@ -21,7 +21,7 @@
         <div class="ad-stat">
             <div class="ad-stat-label"><i class="bi bi-box-seam"></i> Products</div>
             <div class="ad-stat-value">{{ $stats['products'] }}</div>
-            <div class="ad-stat-note">{{ $stats['pending_products'] }} waiting for approval</div>
+            <div class="ad-stat-note">{{ $stats['pending_products'] }} waiting for approval · {{ $stats['sold_products'] }} sold</div>
         </div>
         <div class="ad-stat">
             <div class="ad-stat-label"><i class="bi bi-receipt"></i> Orders</div>

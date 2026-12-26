@@ -32,6 +32,7 @@
                                 <th>Price</th>
                                 <th>Qty</th>
                                 <th>Total</th>
+                                <th>Sale</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -61,6 +62,26 @@
                                     <td>৳ {{ number_format($item->price) }}</td>
                                     <td>{{ $item->qty }}</td>
                                     <td style="font-weight:700;">৳ {{ number_format($item->subtotal) }}</td>
+                                    <td style="white-space:nowrap;">
+                                        @if ($order->status === 'cancelled')
+                                            <span class="cb-pill cb-pill-cancelled">Cancelled</span>
+                                        @elseif ($item->isSold())
+                                            <span class="cb-pill cb-pill-delivered"><i class="bi bi-patch-check-fill"></i> Sold</span>
+                                        @else
+                                            <span class="cb-pill cb-pill-pending">Pending</span>
+                                            @if (auth()->id() === $item->seller_id)
+                                                <form action="{{ route('sales.confirm', $item) }}" method="POST" class="mt-2"
+                                                      onsubmit="return confirm('Confirm that this product is sold? It will be counted as sold and removed from the shop.')">
+                                                    @csrf
+                                                    <button type="submit" class="cb-btn cb-btn-primary cb-btn-sm">
+                                                        <i class="bi bi-check2-circle"></i> Confirm sold
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <div style="font-size:0.7rem;color:#64748B;margin-top:3px;">Waiting for seller confirmation</div>
+                                            @endif
+                                        @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

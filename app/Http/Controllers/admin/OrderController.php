@@ -38,12 +38,17 @@ class OrderController extends Controller
 
         if ($data['status'] === 'cancelled' && $old !== 'cancelled') {
             foreach ($order->items as $item) {
-                if ($item->product) {
+                // Only items whose seller already confirmed the sale need stock restored.
+                if ($item->isSold() && $item->product) {
                     $item->product->stock += $item->qty;
                     if ($item->product->status === 'sold') {
                         $item->product->status = 'active';
                     }
                     $item->product->save();
+                }
+                if ($item->isSold()) {
+                    $item->sold_at = null;
+                    $item->save();
                 }
             }
         }

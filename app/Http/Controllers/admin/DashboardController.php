@@ -17,6 +17,7 @@ class DashboardController extends Controller
         $stats = [
             'products' => Product::count(),
             'pending_products' => Product::where('status', 'pending')->count(),
+            'sold_products' => Product::where('status', 'sold')->count(),
             'orders' => Order::count(),
             'pending_orders' => Order::where('status', 'pending')->count(),
             'revenue' => Order::where('status', 'delivered')->sum('total'),

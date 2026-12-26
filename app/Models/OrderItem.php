@@ -15,7 +15,17 @@ class OrderItem extends Model
         'price',
         'qty',
         'subtotal',
+        'sold_at',
     ];
+
+    protected $casts = [
+        'sold_at' => 'datetime',
+    ];
+
+    public function isSold(): bool
+    {
+        return $this->sold_at !== null;
+    }
 
     public function order(): BelongsTo
     {
