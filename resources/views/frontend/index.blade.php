@@ -309,36 +309,53 @@
     </section>
 
     <!-- ================= WHY US ================= -->
-    <section class="cb-section cb-section--soft">
+    <section class="cb-section cb-why-section" id="why-us">
         <div class="container">
-            <div class="cb-section-head cb-section-head--center">
-                <div>
-                    <span class="cb-kicker">Built for campus life</span>
-                    <h2 class="cb-h2">Why students pick Campus Bazar</h2>
-                    <p class="cb-sub">A shop that understands tight budgets and tight deadlines.</p>
-                </div>
-            </div>
-
-            <div class="row g-3 g-lg-4">
-                <div class="col-md-4">
-                    <div class="cb-why">
-                        <div class="cb-why-icon"><i class="bi bi-wallet2"></i></div>
-                        <h3>Student prices</h3>
-                        <p>Bundle discounts on full course sets. Show your student ID and get 5% back on every order.</p>
+            <div class="cb-why-panel">
+                <span class="cb-why-glow cb-why-glow--1"></span>
+                <span class="cb-why-glow cb-why-glow--2"></span>
+                <div class="cb-why-grid"></div>
+                <div class="row g-4 align-items-center position-relative">
+                    <div class="col-lg-5">
+                        <span class="cb-kicker cb-kicker--light">Built for campus life</span>
+                        <h2 class="cb-why-title">Why students pick Campus Bazar</h2>
+                        <p class="cb-why-sub">A shop that understands tight budgets and tight deadlines.</p>
+                        <div class="cb-why-cta">
+                            <a href="{{ route('shop.index') }}" class="cb-btn cb-btn--amber">
+                                <i class="bi bi-bag-check"></i> Shop now
+                            </a>
+                            <a href="{{ auth()->check() ? route('seller.create') : route('register') }}" class="cb-btn cb-btn--glass">
+                                <i class="bi bi-tag"></i> Sell an item
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="cb-why">
-                        <div class="cb-why-icon"><i class="bi bi-geo-alt"></i></div>
-                        <h3>Delivered to campus</h3>
-                        <p>Choose your hall, department or campus gate at checkout. Most orders reach in 24 hours.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="cb-why">
-                        <div class="cb-why-icon"><i class="bi bi-people"></i></div>
-                        <h3>Made by students</h3>
-                        <p>Our catalogue follows real syllabuses. Ask our team for the right edition before you buy.</p>
+                    <div class="col-lg-7">
+                        <div class="cb-why-list">
+                            <div class="cb-why-card">
+                                <span class="cb-why-num">01</span>
+                                <div class="cb-why-icon"><i class="bi bi-wallet2"></i></div>
+                                <div class="cb-why-body">
+                                    <h3>Student prices</h3>
+                                    <p>Bundle discounts on full course sets. Show your student ID and get 5% back on every order.</p>
+                                </div>
+                            </div>
+                            <div class="cb-why-card">
+                                <span class="cb-why-num">02</span>
+                                <div class="cb-why-icon"><i class="bi bi-geo-alt"></i></div>
+                                <div class="cb-why-body">
+                                    <h3>Delivered to campus</h3>
+                                    <p>Choose your hall, department or campus gate at checkout. Most orders reach in 24 hours.</p>
+                                </div>
+                            </div>
+                            <div class="cb-why-card">
+                                <span class="cb-why-num">03</span>
+                                <div class="cb-why-icon"><i class="bi bi-people"></i></div>
+                                <div class="cb-why-body">
+                                    <h3>Made by students</h3>
+                                    <p>Our catalogue follows real syllabuses. Ask our team for the right edition before you buy.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1387,40 +1404,132 @@
     }
 
     /* ---------- Why ---------- */
-    .cb-why {
-        height: 100%;
-        background: #fff;
-        border: 1px solid var(--cb-line);
-        border-radius: 18px;
-        padding: 1.9rem 1.6rem;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    .cb-why-section { padding: 3.25rem 0; }
+    .cb-why-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        padding: 2.75rem;
+        background: linear-gradient(135deg, #072A27 0%, #0B1220 55%, #0A2F2B 100%);
+        color: #fff;
+        box-shadow: 0 24px 60px rgba(7, 42, 39, 0.28);
     }
-    .cb-why:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+    .cb-why-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        pointer-events: none;
+    }
+    .cb-why-glow--1 { width: 340px; height: 340px; background: #14B8A6; opacity: 0.35; top: -140px; right: -80px; }
+    .cb-why-glow--2 { width: 300px; height: 300px; background: #F59E0B; opacity: 0.22; bottom: -160px; left: -90px; }
+    .cb-why-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 20%, transparent 75%);
+        mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 20%, transparent 75%);
+        pointer-events: none;
+    }
+    .cb-kicker--light { color: #FBBF24; }
+    .cb-why-title {
+        font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+        font-weight: 800;
+        color: #fff;
+        margin: 0 0 0.75rem;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
+    .cb-why-sub {
+        color: #C7D8D5;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin: 0 0 1.5rem;
+        max-width: 42ch;
+    }
+    .cb-why-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .cb-why-cta .cb-btn--amber { color: #0B1220; }
+
+    .cb-why-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .cb-why-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.05rem 1.15rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    .cb-why-card:hover {
+        transform: translateX(6px);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(245, 158, 11, 0.45);
+    }
+    .cb-why-num {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.9rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.08);
+        letter-spacing: -0.03em;
+        pointer-events: none;
     }
     .cb-why-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
         display: grid;
         place-items: center;
-        font-size: 1.35rem;
-        background: linear-gradient(135deg, #F0FDFA, #CCFBF1);
-        color: var(--cb-primary);
-        margin-bottom: 1rem;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #F59E0B, #D97706);
+        color: #0B1220;
+        box-shadow: 0 8px 18px rgba(245, 158, 11, 0.3);
     }
-    .cb-why h3 {
-        font-size: 1.05rem;
+    .cb-why-card:nth-child(2) .cb-why-icon {
+        background: linear-gradient(135deg, #2DD4BF, #0F766E);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(20, 184, 166, 0.3);
+    }
+    .cb-why-card:nth-child(3) .cb-why-icon {
+        background: linear-gradient(135deg, #FDE68A, #F59E0B);
+        color: #0F172A;
+    }
+    .cb-why-body h3 {
+        font-size: 1rem;
         font-weight: 700;
-        color: var(--cb-ink);
-        margin-bottom: 0.5rem;
+        color: #fff;
+        margin: 0 0 0.3rem;
     }
-    .cb-why p {
-        font-size: 0.88rem;
-        line-height: 1.7;
-        color: var(--cb-muted);
+    .cb-why-body p {
+        font-size: 0.84rem;
+        line-height: 1.65;
+        color: #A7C4BF;
         margin: 0;
+    }
+
+    @media (max-width: 991.98px) {
+        .cb-why-section { padding: 2.5rem 0; }
+        .cb-why-panel { padding: 2rem 1.6rem; border-radius: 22px; }
+    }
+    @media (max-width: 575.98px) {
+        .cb-why-section { padding: 2rem 0; }
+        .cb-why-panel { padding: 1.5rem 1.15rem; border-radius: 20px; }
+        .cb-why-cta .cb-btn { flex: 1 1 calc(50% - 0.3rem); justify-content: center; padding: 0.7rem 0.8rem; font-size: 0.84rem; }
+        .cb-why-card { padding: 0.85rem; gap: 0.75rem; border-radius: 14px; }
+        .cb-why-icon { width: 38px; height: 38px; font-size: 1.05rem; border-radius: 10px; }
+        .cb-why-body h3 { font-size: 0.9rem; }
+        .cb-why-body p { font-size: 0.78rem; }
+        .cb-why-num { font-size: 1.15rem; }
     }
 
     /* ---------- Reviews ---------- */
