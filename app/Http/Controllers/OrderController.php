@@ -11,12 +11,22 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $orders = Order::where('buyer_id', auth()->id())
+        $base = Order::where('buyer_id', auth()->id());
+
+        $stats = [
+            'total' => (clone $base)->count(),
+            'active' => (clone $base)->whereIn('status', ['pending', 'confirmed', 'shipped'])->count(),
+            'delivered' => (clone $base)->where('status', 'delivered')->count(),
+            'spent' => (int) (clone $base)->where('status', '!=', 'cancelled')->sum('total'),
+        ];
+
+        $orders = (clone $base)
+            ->with(['items.product'])
             ->withCount('items')
             ->latest()
             ->paginate(10);
 
-        return view('frontend.orders.index', compact('orders'));
+        return view('frontend.orders.index', compact('orders', 'stats'));
     }
 
     public function show(Order $order)
