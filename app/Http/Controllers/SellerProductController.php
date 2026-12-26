@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Http\Request;
+
+class SellerProductController extends Controller
+{
+    public function index()
+    {
+        $products = Product::where('seller_id', auth()->id())
+            ->with('category')
+            ->latest()
+            ->paginate(10);
+
+        return view('frontend.seller.index', compact('products'));
+    }
+
+    public function create()
+    {
+        $categories = Category::orderBy('name')->get();
+
+        return view('frontend.seller.form', ['product' => new Product(), 'categories' => $categories]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validated($request);
+
+        Product::create([
+            ...$data,
+            'seller_id' => auth()->id(),
+            'slug' => Product::makeSlug($data['title']),
+            'status' => auth()->user()->is_admin ? 'active' : 'pending',
+        ]);
+
+        return redirect()->route('seller.products')
+            ->with('success', auth()->user()->is_admin
+                ? 'Product published.'
+                : 'Product submitted. Admin will review it before it goes live.');
+    }
+
+    public function edit(Product $product)
+    {
+        abort_unless($product->seller_id === auth()->id(), 403);
+
+        return view('frontend.seller.form', [
+            'product' => $product,
+            'categories' => Category::orderBy('name')->get(),
+        ]);
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        abort_unless($product->seller_id === auth()->id(), 403);
+
+        $data = $this->validated($request);
+
+        if ($data['title'] !== $product->title) {
+            $data['slug'] = Product::makeSlug($data['title']);
+        }
+
+        if (! auth()->user()->is_admin) {
+            $data['status'] = 'pending';
+        }
+
+        $product->update($data);
+
+        return redirect()->route('seller.products')->with('success', 'Product updated.');
+    }
+
+    public function destroy(Product $product)
+    {
+        abort_unless($product->seller_id === auth()->id(), 403);
+
+        $product->delete();
+
+        return redirect()->route('seller.products')->with('success', 'Product deleted.');
+    }
+
+    protected function validated(Request $request): array
+    {
+        return $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'description' => ['required', 'string', 'max:2000'],
+            'price' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'old_price' => ['nullable', 'integer', 'min:1', 'max:1000000', 'gte:price'],
+            'stock' => ['required', 'integer', 'min:1', 'max:10000'],
+            'condition' => ['required', 'in:new,used'],
+            'icon' => ['nullable', 'string', 'max:50'],
+        ]);
+    }
+}
