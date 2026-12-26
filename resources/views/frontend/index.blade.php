@@ -182,7 +182,7 @@
     </section>
 
     <!-- ================= CATEGORIES ================= -->
-    <section class="cb-section" id="categories">
+    <section class="cb-section cb-section--cats" id="categories">
         <div class="container">
             <div class="cb-section-head">
                 <div>
@@ -946,22 +946,25 @@
     .cb-trust-item small { font-size: 0.73rem; color: var(--cb-muted); }
 
     /* ---------- Categories (bento) ---------- */
+    .cb-section--cats { padding: 3rem 0; }
+    .cb-section--cats .cb-section-head { margin-bottom: 1.35rem; }
     .cb-cat-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.1rem;
+        gap: 0.85rem;
     }
 
     /* feature card */
     .cb-cat-feature {
         grid-column: span 2;
+        grid-row: span 2;
         position: relative;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        min-height: 220px;
-        padding: 1.75rem 1.9rem;
+        min-height: 170px;
+        padding: 1.35rem 1.5rem;
         border-radius: 22px;
         text-decoration: none;
         background: linear-gradient(135deg, #0B1220 0%, #0F3D3A 55%, #0F766E 100%);
@@ -995,30 +998,30 @@
         text-transform: uppercase;
         color: #0F172A;
         background: linear-gradient(135deg, #F59E0B, #D97706);
-        padding: 0.3rem 0.65rem;
+        padding: 0.26rem 0.6rem;
         border-radius: 999px;
         box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
     }
     .cb-cat-feature-icon {
         position: relative;
-        width: 58px;
-        height: 58px;
-        border-radius: 17px;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
         display: grid;
         place-items: center;
-        font-size: 1.6rem;
+        font-size: 1.3rem;
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.22);
         backdrop-filter: blur(8px);
         color: #FCD34D;
-        margin: 1rem 0 0.75rem;
+        margin: 0.7rem 0 0.5rem;
         transition: transform 0.3s ease;
     }
     .cb-cat-feature:hover .cb-cat-feature-icon { transform: scale(1.08) rotate(-5deg); }
     .cb-cat-feature-name {
         position: relative;
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+        font-size: clamp(1.2rem, 1.9vw, 1.5rem);
         font-weight: 800;
         letter-spacing: -0.02em;
         color: #fff;
@@ -1027,9 +1030,9 @@
     }
     .cb-cat-feature-count {
         position: relative;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: #A7F3D0;
-        margin-bottom: 1rem;
+        margin-bottom: 0.7rem;
     }
     .cb-cat-feature-cta {
         position: relative;
@@ -1037,11 +1040,11 @@
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
         color: #0F172A;
         background: #F59E0B;
-        padding: 0.5rem 1rem;
+        padding: 0.42rem 0.9rem;
         border-radius: 999px;
         box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
         transition: gap 0.25s ease, box-shadow 0.25s ease;
@@ -1055,10 +1058,10 @@
     .cb-cat-card {
         display: flex;
         align-items: center;
-        gap: 0.85rem;
-        min-height: 104px;
-        padding: 1.05rem 1.1rem;
-        border-radius: 18px;
+        gap: 0.7rem;
+        min-height: 76px;
+        padding: 0.75rem 0.85rem;
+        border-radius: 16px;
         background: #fff;
         border: 1px solid var(--cb-line);
         text-decoration: none;
@@ -1083,12 +1086,12 @@
     }
     .cb-cat-card:hover::before { transform: scaleY(1); }
     .cb-cat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
         display: grid;
         place-items: center;
-        font-size: 1.25rem;
+        font-size: 1.1rem;
         flex-shrink: 0;
         transition: transform 0.25s ease;
     }
@@ -1111,8 +1114,8 @@
     }
     .cb-cat-arrow {
         margin-left: auto;
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
         display: grid;
         place-items: center;
@@ -1120,7 +1123,7 @@
         background: #F8FAFC;
         border: 1px solid var(--cb-line);
         color: var(--cb-muted);
-        font-size: 0.85rem;
+        font-size: 0.78rem;
         transition: all 0.25s ease;
     }
     .cb-cat-card:hover .cb-cat-arrow {
@@ -1132,17 +1135,19 @@
 
     @media (max-width: 991.98px) {
         .cb-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .cb-cat-feature { grid-column: span 2; min-height: 200px; }
+        .cb-cat-feature { grid-column: span 2; grid-row: span 2; min-height: 156px; }
     }
     @media (max-width: 575.98px) {
-        .cb-cat-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-        .cb-cat-feature { grid-column: auto; min-height: 0; padding: 1.35rem 1.25rem; }
-        .cb-cat-feature-icon { width: 48px; height: 48px; font-size: 1.3rem; border-radius: 14px; margin: 0.85rem 0 0.6rem; }
-        .cb-cat-feature-cta { margin-top: 0.35rem; }
-        .cb-cat-card { min-height: 0; padding: 0.85rem 0.9rem; }
-        .cb-cat-icon { width: 42px; height: 42px; font-size: 1.1rem; border-radius: 12px; }
-        .cb-cat-name { font-size: 0.88rem; }
-        .cb-cat-arrow { width: 28px; height: 28px; font-size: 0.78rem; }
+        .cb-section--cats { padding: 2.25rem 0; }
+        .cb-section--cats .cb-section-head { margin-bottom: 1rem; }
+        .cb-cat-grid { grid-template-columns: 1fr; gap: 0.55rem; }
+        .cb-cat-feature { grid-column: auto; grid-row: auto; min-height: 0; padding: 1.05rem 1.1rem; }
+        .cb-cat-feature-icon { width: 40px; height: 40px; font-size: 1.15rem; border-radius: 11px; margin: 0.55rem 0 0.4rem; }
+        .cb-cat-feature-cta { margin-top: 0.3rem; padding: 0.38rem 0.8rem; font-size: 0.76rem; }
+        .cb-cat-card { min-height: 0; padding: 0.62rem 0.72rem; }
+        .cb-cat-icon { width: 36px; height: 36px; font-size: 1rem; border-radius: 10px; }
+        .cb-cat-name { font-size: 0.86rem; }
+        .cb-cat-arrow { width: 26px; height: 26px; font-size: 0.74rem; }
     }
 
     /* ---------- Tabs ---------- */
