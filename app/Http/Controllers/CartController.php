@@ -71,16 +71,55 @@ class CartController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $qty = (int) $request->input('qty', 1);
+        $requested = (int) $request->input('qty', 1);
+        $max = max(1, (int) $product->stock);
         $cart = static::cart();
 
-        if ($qty < 1) {
+        if ($requested < 1) {
             unset($cart[$product->id]);
+            $qty = 0;
         } else {
-            $cart[$product->id] = min($qty, max(1, $product->stock));
+            $qty = min($requested, $max);
+            $cart[$product->id] = $qty;
         }
 
         session()->put('cart', $cart);
+
+        if ($request->expectsJson()) {
+            $subtotal = 0;
+            $pieces = 0;
+            $products = Product::whereIn('id', array_keys($cart))->get()->keyBy('id');
+
+            foreach ($cart as $id => $q) {
+                if ($prod = $products->get($id)) {
+                    $subtotal += $prod->price * $q;
+                    $pieces += $q;
+                }
+            }
+
+            $delivery = static::deliveryFee($subtotal);
+            $capped = $requested > $max;
+
+            return response()->json([
+                'ok' => true,
+                'product_id' => $product->id,
+                'qty' => $qty,
+                'max' => $max,
+                'line' => $product->price * $qty,
+                'line_formatted' => number_format($product->price * $qty),
+                'pieces' => $pieces,
+                'subtotal' => $subtotal,
+                'subtotal_formatted' => number_format($subtotal),
+                'delivery' => $delivery,
+                'total' => $subtotal + $delivery,
+                'total_formatted' => number_format($subtotal + $delivery),
+                'capped' => $capped,
+                'message' => $capped
+                    ? 'Only ' . $max . ' item(s) left in stock.'
+                    : 'Cart updated.',
+                'message_type' => $capped ? 'warning' : 'success',
+            ]);
+        }
 
         return redirect()->route('cart.index')->with('success', 'Cart updated.');
     }

@@ -29,9 +29,9 @@
                     <h1 class="cb-cart-h1">Your <span>cart</span></h1>
                     <p class="cb-cart-sub">Review your items before checkout. Pay cash on delivery.</p>
                     <div class="cb-cart-stats">
-                        <span><i class="bi bi-box-seam"></i> <b>{{ $pieces }}</b> {{ \Illuminate\Support\Str::plural('item', $pieces) }}</span>
-                        <span><i class="bi bi-cash-stack"></i> ৳ <b>{{ number_format($subtotal) }}</b> subtotal</span>
-                        <span><i class="bi bi-truck"></i> {{ $delivery === 0 ? 'Free delivery' : '৳ ' . number_format($delivery) . ' delivery' }}</span>
+                        <span><i class="bi bi-box-seam"></i> <b data-cart="pieces">{{ $pieces }}</b> <span data-cart="piece-word">{{ \Illuminate\Support\Str::plural('item', $pieces) }}</span></span>
+                        <span><i class="bi bi-cash-stack"></i> ৳ <b data-cart="subtotal-num">{{ number_format($subtotal) }}</b> subtotal</span>
+                        <span><i class="bi bi-truck"></i> <span data-cart="hero-delivery">{{ $delivery === 0 ? 'Free delivery' : '৳ ' . number_format($delivery) . ' delivery' }}</span></span>
                     </div>
                 </div>
 
@@ -80,7 +80,7 @@
                     <h2>Shopping bag</h2>
                 </div>
                 <p class="cb-cart-count">
-                    <strong>{{ $pieces }}</strong> {{ \Illuminate\Support\Str::plural('item', $pieces) }} in your cart
+                    <strong data-cart="pieces">{{ $pieces }}</strong> <span data-cart="piece-word">{{ \Illuminate\Support\Str::plural('item', $pieces) }}</span> in your cart
                 </p>
             </div>
 
@@ -113,7 +113,8 @@
                                 </div>
 
                                 <div class="cb-cart-item-side">
-                                    <form action="{{ route('cart.update', $product) }}" method="POST" class="cb-cart-qty-form">
+                                    <form action="{{ route('cart.update', $product) }}" method="POST" class="cb-cart-qty-form"
+                                          data-product="{{ $product->id }}" data-price="{{ $product->price }}">
                                         @csrf
                                         @method('PATCH')
                                         <div class="cb-cart-qty">
@@ -123,7 +124,7 @@
                                         </div>
                                     </form>
 
-                                    <strong class="cb-cart-line">৳ {{ number_format($item['line']) }}</strong>
+                                    <strong class="cb-cart-line" data-cart="line">৳ {{ number_format($item['line']) }}</strong>
 
                                     <form action="{{ route('cart.remove', $product) }}" method="POST" class="cb-cart-remove-form"
                                           data-title="{{ $product->title }}">
@@ -152,25 +153,23 @@
 
                         <div class="cb-cart-row">
                             <span>Subtotal</span>
-                            <strong>৳ {{ number_format($subtotal) }}</strong>
+                            <strong data-cart="subtotal">৳ {{ number_format($subtotal) }}</strong>
                         </div>
                         <div class="cb-cart-row">
                             <span>Delivery</span>
-                            <strong class="{{ $delivery === 0 ? 'is-free' : '' }}">
+                            <strong data-cart="delivery" class="{{ $delivery === 0 ? 'is-free' : '' }}">
                                 {{ $delivery === 0 ? 'Free' : '৳ ' . number_format($delivery) }}
                             </strong>
                         </div>
 
-                        @if ($delivery === 0)
-                            <div class="cb-cart-free cb-cart-free--done">
-                                <i class="bi bi-check-circle-fill"></i>
-                                You get free campus delivery on this order.
-                            </div>
-                        @endif
+                        <div class="cb-cart-free cb-cart-free--done" data-cart="free-note" @if ($delivery !== 0) style="display:none" @endif>
+                            <i class="bi bi-check-circle-fill"></i>
+                            You get free campus delivery on this order.
+                        </div>
 
                         <div class="cb-cart-total">
                             <span>Total</span>
-                            <strong>৳ {{ number_format($total) }}</strong>
+                            <strong data-cart="total">৳ {{ number_format($total) }}</strong>
                         </div>
 
                         <a href="{{ auth()->check() ? route('checkout.index') : route('login') }}"
@@ -286,7 +285,7 @@
         max-width: 48ch;
     }
     .cb-cart-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .cb-cart-stats span {
+    .cb-cart-stats > span {
         display: inline-flex;
         align-items: center;
         gap: 0.32rem;
@@ -299,8 +298,8 @@
         padding: 0.3rem 0.68rem;
         white-space: nowrap;
     }
-    .cb-cart-stats i { font-size: 0.68rem; color: #5EEAD4; }
-    .cb-cart-stats b { color: #fff; font-weight: 800; }
+    .cb-cart-stats > span > i { font-size: 0.68rem; color: #5EEAD4; }
+    .cb-cart-stats > span > b { color: #fff; font-weight: 800; }
 
     .cb-cart-hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
     .cb-cart-cta {
@@ -753,7 +752,7 @@
         .cb-cart-hero { padding: 1.3rem 1.15rem; border-radius: 18px; }
         .cb-cart-h1 { font-size: 1.55rem; }
         .cb-cart-sub { font-size: 0.82rem; margin-bottom: 0.8rem; }
-        .cb-cart-stats span { font-size: 0.66rem; padding: 0.26rem 0.55rem; }
+        .cb-cart-stats > span { font-size: 0.66rem; padding: 0.26rem 0.55rem; }
         .cb-cart-head { margin: 1.15rem 0 0.75rem; }
         .cb-cart-count { font-size: 0.76rem; }
         .cb-cart-item { padding: 0.8rem 0.85rem; border-radius: 18px; flex-wrap: wrap; gap: 0.6rem; }
@@ -769,7 +768,7 @@
     }
     @media (max-width: 575.98px) {
         .cb-cart-page .container { padding-left: 1.1rem; padding-right: 1.1rem; }
-        .cb-cart-stats span:nth-child(3) { display: none; }
+        .cb-cart-stats > span:nth-child(3) { display: none; }
         .cb-cart-cta { height: 42px; font-size: 0.78rem; padding: 0 0.75rem 0 0.4rem; border-radius: 13px; gap: 0.35rem; }
         .cb-cart-cta-ico { width: 30px; height: 30px; font-size: 0.84rem; border-radius: 9px; }
         .cb-cart-item { padding: 0.75rem 0.8rem; border-radius: 16px; }
@@ -797,33 +796,123 @@
             });
         }
 
-        // Quantity stepper: changing quantity submits the update form
+        function money(n) {
+            return '৳ ' + Number(n).toLocaleString('en-US');
+        }
+
+        function toast(type, title) {
+            if (!window.Swal) return;
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: type,
+                title: title,
+                showConfirmButton: false,
+                timer: 2600,
+                timerProgressBar: true,
+                customClass: { popup: 'cb-cart-swal-toast' }
+            });
+        }
+
+        // Update all cart totals on the page from the JSON response
+        function applyCart(data, form) {
+            var item = form.closest('.cb-cart-item');
+            if (item) {
+                var line = item.querySelector('[data-cart="line"]');
+                if (line) line.textContent = money(data.line);
+            }
+            var pieceWord = data.pieces === 1 ? 'item' : 'items';
+            document.querySelectorAll('[data-cart="pieces"]').forEach(function (el) { el.textContent = data.pieces; });
+            document.querySelectorAll('[data-cart="piece-word"]').forEach(function (el) { el.textContent = pieceWord; });
+            document.querySelectorAll('[data-cart="subtotal-num"]').forEach(function (el) {
+                el.textContent = Number(data.subtotal).toLocaleString('en-US');
+            });
+            document.querySelectorAll('[data-cart="subtotal"]').forEach(function (el) { el.textContent = money(data.subtotal); });
+            document.querySelectorAll('[data-cart="total"]').forEach(function (el) { el.textContent = money(data.total); });
+            document.querySelectorAll('[data-cart="delivery"]').forEach(function (el) {
+                el.textContent = data.delivery === 0 ? 'Free' : money(data.delivery);
+                el.classList.toggle('is-free', data.delivery === 0);
+            });
+            document.querySelectorAll('[data-cart="hero-delivery"]').forEach(function (el) {
+                el.textContent = data.delivery === 0 ? 'Free delivery' : money(data.delivery) + ' delivery';
+            });
+            document.querySelectorAll('[data-cart="free-note"]').forEach(function (el) {
+                el.style.display = data.delivery === 0 ? 'flex' : 'none';
+            });
+            document.querySelectorAll('.cb-cart-btn .cb-cart-count, .nav-link .cb-cart-count:not(.cb-unread-count)').forEach(function (el) {
+                el.textContent = data.pieces;
+                el.style.display = data.pieces > 0 ? '' : 'none';
+            });
+        }
+
+        // Quantity stepper: updates the cart in place (no page reload)
         document.querySelectorAll('.cb-cart-qty-form').forEach(function (form) {
             var input = form.querySelector('input[name="qty"]');
             if (!input) return;
+            var buttons = form.querySelectorAll('button[data-step]');
+            var busy = false;
+            var saved = input.value;
 
-            function clamp(value) {
-                var max = parseInt(input.max, 10) || 99;
-                return Math.min(max, Math.max(1, value));
-            }
+            function getMax() { return parseInt(input.max, 10) || 99; }
 
-            function submitIfChanged(next) {
-                next = clamp(next);
-                if (String(next) !== String(input.value)) {
-                    input.value = next;
-                    form.submit();
+            function update(next) {
+                var max = getMax();
+                next = Math.min(max, Math.max(1, next));
+                if (busy) return;
+
+                if (String(next) === String(saved)) {
+                    if ((parseInt(saved, 10) || 1) >= max) {
+                        toast('info', 'Only ' + max + ' in stock.');
+                    } else {
+                        toast('info', 'Minimum quantity is 1.');
+                    }
+                    input.value = saved;
+                    return;
                 }
+
+                busy = true;
+                buttons.forEach(function (b) { b.disabled = true; });
+
+                fetch(form.action, {
+                    method: 'PATCH',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: new URLSearchParams({ qty: next }),
+                    credentials: 'same-origin'
+                })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function (data) {
+                    saved = String(data.qty);
+                    input.value = saved;
+                    input.max = data.max;
+                    applyCart(data, form);
+                    toast(data.message_type || 'success', data.message || 'Cart updated.');
+                })
+                .catch(function () {
+                    input.value = saved;
+                    toast('error', 'Could not update the cart. Refresh the page and try again.');
+                })
+                .finally(function () {
+                    busy = false;
+                    buttons.forEach(function (b) { b.disabled = false; });
+                });
             }
 
-            form.querySelectorAll('button[data-step]').forEach(function (btn) {
+            buttons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var current = parseInt(input.value, 10) || 1;
-                    submitIfChanged(current + (btn.dataset.step === 'up' ? 1 : -1));
+                    update(current + (btn.dataset.step === 'up' ? 1 : -1));
                 });
             });
 
             input.addEventListener('change', function () {
-                submitIfChanged(parseInt(input.value, 10) || 1);
+                update(parseInt(input.value, 10) || 1);
             });
         });
 
