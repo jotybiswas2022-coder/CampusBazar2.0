@@ -12,12 +12,21 @@ class SellerProductController extends Controller
 {
     public function index()
     {
-        $products = Product::where('seller_id', auth()->id())
+        $base = Product::where('seller_id', auth()->id());
+
+        $stats = [
+            'total' => (clone $base)->count(),
+            'active' => (clone $base)->where('status', 'active')->count(),
+            'pending' => (clone $base)->where('status', 'pending')->count(),
+            'sold' => (clone $base)->where('status', 'sold')->count(),
+        ];
+
+        $products = (clone $base)
             ->with('category')
             ->latest()
-            ->paginate(10);
+            ->paginate(9);
 
-        return view('frontend.seller.index', compact('products'));
+        return view('frontend.seller.index', compact('products', 'stats'));
     }
 
     public function create()
