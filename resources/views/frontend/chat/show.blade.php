@@ -503,20 +503,14 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 991.98px) {
-        .cb-chat-shell {
-            grid-template-columns: 260px minmax(0, 1fr);
-        }
-    }
-    @media (max-width: 767.98px) {
-        .cb-page.cb-chat-page { padding: 0.5rem 0 1rem; }
-        .cb-chat-page .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .cb-page.cb-chat-page { padding: 0.75rem 0 1.5rem; }
 
         /* hide the name list while chatting; chat takes the full height */
         .cb-chat-crumb { display: none; }
         .cb-chat-shell {
             display: block;
-            height: calc(100vh - 120px);
-            height: calc(100dvh - 120px);
+            height: calc(100vh - 135px);
+            height: calc(100dvh - 135px);
             min-height: 420px;
             max-height: none;
             border-radius: 18px;
@@ -524,6 +518,14 @@
         .cb-chat-side { display: none; }
         .cb-chat-thread { height: 100%; }
         .cb-page .cb-chat-back { display: inline-grid; }
+    }
+    @media (max-width: 767.98px) {
+        .cb-page.cb-chat-page { padding: 0.5rem 0 1rem; }
+        .cb-chat-page .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .cb-chat-shell {
+            height: calc(100vh - 120px);
+            height: calc(100dvh - 120px);
+        }
         .cb-chat-head { padding: 0.6rem 0.7rem; }
         .cb-chat-head .cb-chat-avatar { width: 34px; height: 34px; border-radius: 10px; font-size: 0.76rem; }
         .cb-chat-head-info strong { font-size: 0.85rem; }
