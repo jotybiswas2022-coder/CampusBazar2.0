@@ -5,16 +5,16 @@ use Illuminate\Support\Str;
 <!-- Top Navbar -->
 <nav class="top-navbar">
     <div class="top-nav-inner">
+        <button class="sidebar-toggle" type="button" id="sidebarToggle" aria-label="Toggle navigation menu">
+            <i class="bi bi-list"></i>
+        </button>
+
         <a class="top-nav-brand" href="/admin">
             <i class="bi bi-speedometer2"></i>
             <span>Admin Dashboard</span>
         </a>
 
-        <button class="nav-toggler" type="button" onclick="document.getElementById('navbarTopNav').classList.toggle('show')">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="top-nav-links" id="navbarTopNav">
+        <div class="top-nav-links" id="topNavLinks">
             <a class="nav-link-custom {{ request()->is('/') ? 'active' : '' }}" href="/">
                 <i class="bi bi-house-door"></i> Home
             </a>
@@ -44,12 +44,13 @@ use Illuminate\Support\Str;
 </nav>
 
 <!-- Sidebar -->
-<aside class="sidebar">
+<aside class="sidebar" id="adminSidebar">
     <div class="sidebar-brand">
         <i class="bi bi-layout-sidebar"></i>
         <span>Navigation</span>
     </div>
-            <ul class="sidebar-menu">
+
+    <ul class="sidebar-menu">
         <li>
             <a href="{{ route('admin.dashboard') }}"
                class="{{ request()->is('admin') ? 'active' : '' }}">
@@ -100,19 +101,73 @@ use Illuminate\Support\Str;
             </a>
         </li>
     </ul>
+
+    <div class="sidebar-account">
+        <a href="/" class="sidebar-account-link">
+            <i class="bi bi-house-door"></i> Home
+        </a>
+        @auth
+            @if(auth()->user()->is_admin == 1)
+                <a href="/admin" class="sidebar-account-link">
+                    <i class="bi bi-speedometer2"></i> Admin Panel
+                </a>
+            @endif
+            <form action="{{ route('logout') }}" method="POST" class="sidebar-logout-form">
+                @csrf
+                <button type="submit" class="sidebar-account-link sidebar-logout-btn">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
+        @else
+            <a href="/login" class="sidebar-account-link">
+                <i class="bi bi-person-circle"></i> Login
+            </a>
+            <a href="/register" class="sidebar-account-link">
+                <i class="bi bi-person-plus"></i> Signup
+            </a>
+        @endauth
+    </div>
+
     <div class="sidebar-footer">
         <span class="sidebar-version">Campus Bazar v1.0</span>
     </div>
 </aside>
+
+<!-- Overlay for mobile drawer -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script>
+(function () {
+    var sidebar = document.getElementById('adminSidebar');
+    var overlay = document.getElementById('sidebarOverlay');
+    var toggle = document.getElementById('sidebarToggle');
+    if (!sidebar) return;
+    function open() {
+        sidebar.classList.add('open');
+        if (overlay) overlay.classList.add('show');
+        document.body.classList.add('sidebar-open');
+    }
+    function close() {
+        sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('show');
+        document.body.classList.remove('sidebar-open');
+    }
+    if (toggle) toggle.addEventListener('click', open);
+    if (overlay) overlay.addEventListener('click', close);
+    sidebar.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (window.innerWidth < 992) close();
+        });
+    });
+})();
+</script>
 
 <style>
 /* ─── Top Navbar (Dark Theme) ─── */
 .top-navbar {
     background: linear-gradient(135deg, #0F172A 0%, #0F3D3A 100%);
     border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding: 10px 24px;
-    position: sticky;
-    top: 0;
+    padding: 10px 20px;
     z-index: 100;
 }
 .top-nav-inner {
@@ -120,7 +175,8 @@ use Illuminate\Support\Str;
     align-items: center;
     justify-content: space-between;
     max-width: 100%;
-    gap: 16px;
+    gap: 12px;
+    height: 44px;
 }
 .top-nav-brand {
     display: flex;
@@ -131,21 +187,29 @@ use Illuminate\Support\Str;
     font-size: 1rem;
     text-decoration: none;
     letter-spacing: -0.3px;
+    flex: 1;
+    min-width: 0;
 }
 .top-nav-brand i {
     font-size: 1.3rem;
     color: #2DD4BF;
 }
-.nav-toggler {
+.top-nav-brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sidebar-toggle {
     display: none;
     background: transparent;
-    border: none;
+    border: 1px solid rgba(255,255,255,0.15);
     color: #94a3b8;
-    font-size: 1.3rem;
-    padding: 4px;
+    font-size: 1.2rem;
+    padding: 6px 10px;
+    border-radius: 8px;
     cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
 }
-.nav-toggler:focus { outline: none; }
+.sidebar-toggle:hover { color: #2DD4BF; border-color: rgba(45,212,191,0.4); }
+.sidebar-toggle:focus { outline: none; }
 
 .top-nav-links {
     display: flex;
@@ -163,6 +227,7 @@ use Illuminate\Support\Str;
     text-decoration: none;
     border-radius: 8px;
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 .nav-link-custom:hover {
     color: #2DD4BF;
@@ -186,6 +251,7 @@ use Illuminate\Support\Str;
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
+    white-space: nowrap;
 }
 .nav-link-btn:hover {
     background: rgba(248,113,113,0.1);
@@ -204,14 +270,12 @@ use Illuminate\Support\Str;
 
 /* ─── Sidebar (Dark Theme) ─── */
 .sidebar {
-    width: 250px;
-    min-width: 250px;
-    background: linear-gradient(180deg, #0a0f1e 0%, #0F172A 100%);
-    border-right: 1px solid rgba(255,255,255,0.05);
+    width: 260px;
+    min-width: 260px;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    max-height: calc(100vh - 57px);
+    max-height: calc(100vh - 64px);
 }
 .sidebar-brand {
     display: flex;
@@ -224,6 +288,7 @@ use Illuminate\Support\Str;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     border-bottom: 1px solid rgba(255,255,255,0.04);
+    flex-shrink: 0;
 }
 .sidebar-brand i {
     font-size: 0.9rem;
@@ -264,9 +329,45 @@ use Illuminate\Support\Str;
     border: 1px solid rgba(15,118,110,0.12);
     box-shadow: 0 2px 8px rgba(15,118,110,0.08);
 }
+
+/* Account links in sidebar (mobile only) */
+.sidebar-account {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+}
+.sidebar-account-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    padding: 9px 14px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+.sidebar-account-link:hover {
+    color: #2DD4BF;
+    background: rgba(15,118,110,0.08);
+}
+.sidebar-logout-btn { color: #f87171; }
+.sidebar-logout-btn:hover { color: #ef4444; background: rgba(248,113,113,0.1); }
+.sidebar-logout-form { margin: 0; }
+
 .sidebar-footer {
     padding: 14px 20px;
     border-top: 1px solid rgba(255,255,255,0.04);
+    flex-shrink: 0;
 }
 .sidebar-version {
     font-size: 0.65rem;
@@ -281,30 +382,18 @@ use Illuminate\Support\Str;
 .sidebar::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.12); border-radius: 10px; }
 
 /* ─── Responsive ─── */
-@media (max-width: 768px) {
-    .nav-toggler { display: block; }
-    .top-nav-links {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 8px 0;
-        gap: 2px;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #0F172A;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-        z-index: 99;
-    }
-    .top-nav-links.show {
-        display: flex;
-    }
-    .sidebar { width: 100%; min-width: 100%; max-height: none; flex-direction: row; flex-wrap: wrap; }
-    .sidebar-brand { display: none; }
-    .sidebar-menu { display: flex; flex-wrap: wrap; padding: 8px; gap: 4px; }
-    .sidebar-menu li { margin-bottom: 0; }
-    .sidebar-menu a { font-size: 0.82rem; padding: 8px 12px; }
-    .sidebar-footer { display: none; }
+@media (max-width: 991.98px) {
+    .sidebar-toggle { display: inline-flex; align-items: center; }
+
+    /* hide inline top links on mobile; show in sidebar footer */
+    .top-nav-links { display: none; }
+    .sidebar-account { display: flex; }
+
+    .top-nav-brand { flex: 0 1 auto; }
+    .top-nav-brand span { font-size: 0.95rem; }
+}
+
+@media (min-width: 992px) {
+    .sidebar-account { display: none; }
 }
 </style>

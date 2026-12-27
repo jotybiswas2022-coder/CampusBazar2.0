@@ -116,5 +116,16 @@
     @media (max-width: 767.98px) {
         .ad-page { padding: 1rem; }
         .ad-title { font-size: 1.2rem; }
+        .ad-head { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+        .ad-card { padding: 1rem; border-radius: 12px; }
+        .ad-card-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        .ad-table { font-size: 0.78rem; }
+        .ad-table th, .ad-table td { padding: 0.55rem 0.5rem; }
+        .ad-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+        .ad-btn { font-size: 0.78rem; }
+    }
+    @media (max-width: 480px) {
+        .ad-page { padding: 0.75rem; }
+        .ad-stat-value { font-size: 1.3rem; }
     }
 </style>
