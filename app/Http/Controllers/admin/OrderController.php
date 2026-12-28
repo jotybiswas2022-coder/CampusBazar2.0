@@ -18,7 +18,13 @@ class OrderController extends Controller
 
         $orders = $query->paginate(15)->withQueryString();
 
-        return view('backend.orders.index', compact('orders'));
+        $statusCounts = [];
+        foreach (Order::STATUSES as $status) {
+            $statusCounts[$status] = Order::where('status', $status)->count();
+        }
+        $statusCounts[''] = Order::count();
+
+        return view('backend.orders.index', compact('orders', 'statusCounts'));
     }
 
     public function show(Order $order)
