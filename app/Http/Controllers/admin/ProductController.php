@@ -25,7 +25,15 @@ class ProductController extends Controller
         $products = $query->paginate(15)->withQueryString();
         $categories = Category::orderBy('name')->get();
 
-        return view('backend.products.index', compact('products', 'categories'));
+        $statusCounts = [
+            '' => Product::count(),
+            'pending' => Product::where('status', 'pending')->count(),
+            'active' => Product::where('status', 'active')->count(),
+            'inactive' => Product::where('status', 'inactive')->count(),
+            'sold' => Product::where('status', 'sold')->count(),
+        ];
+
+        return view('backend.products.index', compact('products', 'categories', 'statusCounts'));
     }
 
     public function update(Request $request, Product $product)
